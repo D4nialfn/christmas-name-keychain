@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas name keychain</title>
+<meta name="claude:search" content="A designer for 3D-printable Christmas name keychains. Type a name, pick a lettering font, add a festive charm such as a star, tree, snowflake, candy cane, bauble, wreath, snowman, gift, Santa hat, bell, holly, stocking, mitten, gingerbread man, reindeer or candle, with filled colour areas and carved details, joined to the letters or with the name set inside a round bauble, snow globe, tree, wreath, snowflake medallion or cookie badge with icing borders and a name that auto-fits or takes a chosen size, rotated to any angle, tune the size and thickness, and download a print-ready STL file. A live 3D preview on a pine-green, snowy stage shows the raised letters on an outlined base with a key ring hole, printed in two filament colours, with the raised colour joined into one piece for easy lining up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2e22;--deep:#071f17;--card:#0f3b2c;--ink:#fbf7ef;--soft:#c3d8cb;--red:#d0142f;--gold:#f3c34b;--line:#2b5c49}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-top:26px}
+header div,main,footer>div{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(34px,5vw,50px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 6px}
+header p{margin:0;color:var(--soft);max-width:62ch}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;padding-top:20px;padding-bottom:36px}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:22px;overflow:hidden;height:clamp(340px,62vh,620px);touch-action:none;cursor:grab;
+ background:
+ radial-gradient(circle at 12% 18%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 78% 12%,#fff8 0 3px,#0000 4px),
+ radial-gradient(circle at 34% 8%,#fff6 0 2px,#0000 3px),radial-gradient(circle at 90% 40%,#fff7 0 2px,#0000 3px),
+ radial-gradient(circle at 6% 62%,#fff6 0 3px,#0000 4px),radial-gradient(circle at 60% 22%,#fff5 0 2px,#0000 3px),
+ radial-gradient(circle at 47% 90%,#fff3 0 2px,#0000 3px),radial-gradient(circle at 85% 78%,#fff5 0 3px,#0000 4px),
+ radial-gradient(ellipse at 50% 110%,#f3c34b33,#0000 60%),linear-gradient(#155440,#0a2a1f)}
+.stage:active{cursor:grabbing}
+#view{width:100%;height:100%;display:block}
+.dims{position:absolute;left:16px;bottom:14px;margin:0;font-weight:800;font-size:15px;background:#071f17cc;padding:6px 12px;border-radius:999px}
+.hint{position:absolute;right:16px;bottom:14px;margin:0;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+#busy{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--soft);pointer-events:none}
+.panel{display:grid;gap:20px;align-content:start}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,label{font-weight:800;font-size:15px;color:var(--soft);padding:0}
+input[type=text]{width:100%;min-height:52px;font:800 20px Nunito,sans-serif;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--deep);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
+.chips button:disabled{opacity:.35;cursor:default}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:#1a5540}
+.chips canvas{width:30px;height:30px}
+.fonts button{font-size:22px;line-height:1;padding:6px 14px;max-width:100%;overflow:hidden;white-space:nowrap}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 20px}
+.sl[hidden]{display:none}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.sl output{font-weight:800}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;accent-color:var(--gold);margin:0}
+.cols{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;background:conic-gradient(var(--a) 0 50%,var(--b) 0)}
+.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+input[type=color]{width:48px;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--deep);padding:4px;cursor:pointer}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:50px;padding:0 22px;border-radius:999px;font:800 16px Nunito,sans-serif;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-size:18px}
+.btn:disabled{opacity:.5;cursor:default}
+#status{min-height:1.5em;margin:0;color:var(--gold);font-weight:800}
+footer{background:var(--deep);padding-block:30px 40px}
+footer h2{font:700 30px/1.1 "Mountains of Christmas",Georgia,serif;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
+.steps b{display:block;color:var(--gold)}
+.steps span{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="band"><div>
+ <h1>Christmas name keychain</h1>
+ <p>Type a name, choose the lettering and a festive charm, then download a print-ready STL.</p>
+</div></header>
+
+<main class="band">
+ <section class="stage" id="stage" aria-label="3D preview of the keychain">
+  <canvas id="view"></canvas>
+  <p id="busy">Loading the 3D preview…</p>
+  <p class="dims" id="dims"></p>
+  <p class="hint">Drag to turn · scroll to zoom</p>
+ </section>
+
+ <form class="panel" id="form" autocomplete="off">
+  <fieldset>
+   <label for="name">Name</label>
+   <input type="text" id="name" maxlength="20" value="Holly">
+  </fieldset>
+  <fieldset><legend>Lettering</legend><div class="chips fonts" id="fonts"></div></fieldset>
+  <fieldset><legend>Charm</legend>
+   <div class="chips" id="modes">
+    <button type="button" data-mode="beside">Charm beside name</button>
+    <button type="button" data-mode="inside">Name inside charm</button>
+   </div>
+   <div class="chips" id="charms"></div>
+   <div class="chips" id="fitrow"><button type="button" id="fit">Fit name inside charm</button></div>
+   <div class="chips" id="rims" aria-label="Icing border">
+    <button type="button" data-rim="dots">Dotted icing</button>
+    <button type="button" data-rim="wave">Wavy icing</button>
+    <button type="button" data-rim="double">Double line</button>
+    <button type="button" data-rim="line">Plain edge</button>
+   </div>
+   <div class="chips" id="sides">
+    <button type="button" data-side="left">Charm before name</button>
+    <button type="button" data-side="right">Charm after name</button>
+   </div>
+  </fieldset>
+  <fieldset><legend>Size and thickness, in mm</legend><div class="sliders" id="sliders"></div></fieldset>
+  <fieldset><legend>Two filament colours: base and raised</legend>
+   <div class="cols" id="cols">
+    <input type="color" id="cBase" aria-label="Base colour (first filament)">
+    <input type="color" id="cText" aria-label="Raised colour for letters and details (second filament)">
+   </div>
+   <div class="chips"><button type="button" id="join">Join raised parts into one piece</button></div>
+  </fieldset>
+  <fieldset>
+   <div class="dl">
+    <button type="button" class="btn main" id="dlAll">Download STL</button>
+    <button type="button" class="btn" id="dlBase">Base only</button>
+    <button type="button" class="btn" id="dlText">Letters only</button>
+    <button type="button" class="btn" id="reset">Reset</button>
+   </div>
+   <p id="status" role="status"></p>
+  </fieldset>
+ </form>
+</main>
+
+<footer class="band"><div>
+ <h2>Printing it</h2>
+ <ul class="steps" id="steps">
+  <li><b>Lay it flat</b><span>Import the STL as is: the flat back sits on the bed, no supports needed.</span></li>
+  <li><b>Two colours, one nozzle</b><span id="pauseTip">Add a filament change at the top of the base so the letters print in a second colour.</span></li>
+  <li><b>Printing the colours apart</b><span>With Join raised parts on, Letters only is a single connected piece, so it lines up on the base in one go.</span></li>
+  <li><b>Multi-colour printer</b><span>Download Base only and Letters only, import both together as parts of one object, and give each its own filament.</span></li>
+  <li><b>Settings</b><span>0.2 mm layers, 3 walls and 20% infill make a sturdy tag. PLA or PETG both work.</span></li>
+ </ul>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const FONTS = [
+ {id:'pacifico', fam:'Pacifico', w:400},
+ {id:'lobster', fam:'Lobster', w:400},
+ {id:'dancing', fam:'Dancing Script', w:700},
+ {id:'berkshire', fam:'Berkshire Swash', w:400},
+ {id:'mountains', fam:'Mountains of Christmas', w:700},
+ {id:'titan', fam:'Titan One', w:400},
+ {id:'fredoka', fam:'Fredoka', w:700},
+ {id:'sniglet', fam:'Sniglet', w:800}
+];
+
+const TAU = Math.PI * 2;
+// charms are drawn in a 100 x 100 box. f: filled shapes [svg path, rounding], s: strokes [path, width],
+// c: detail lines carved into the raised layer [path, width], cf: carved filled shapes.
+const n2 = v => +v.toFixed(2);
+const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const ell = (x, y, rx, ry, deg = 0) => { const a = deg*Math.PI/180, c = Math.cos(a), s = Math.sin(a); let d = '';
+ for (let i = 0; i < 40; i++){ const t = i/40*TAU, px = rx*Math.cos(t), py = ry*Math.sin(t); d += (i ? 'L' : 'M') + n2(x + px*c - py*s) + ' ' + n2(y + px*s + py*c); } return d + 'Z'; };
+const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+const starD = (x, y, R, r, n = 5) => { let d = ''; for (let i = 0; i < 2*n; i++){ const a = -Math.PI/2 + i*Math.PI/n, q = i % 2 ? r : R; d += (i ? 'L' : 'M') + n2(x + q*Math.cos(a)) + ' ' + n2(y + q*Math.sin(a)); } return d + 'Z'; };
+const leaf = (x0, y0, x1, y1, wd, n) => { // spiky holly leaf from stem to tip
+ const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy/L, ny = dx/L;
+ const P = (t, o) => n2(x0 + dx*t + nx*o) + ' ' + n2(y0 + dy*t + ny*o), w = t => wd*Math.sin(Math.PI*t)**.8;
+ let d = 'M' + P(0, 0);
+ for (const sd of [1, -1]){ const ts = Array.from({length:n + 1}, (_, i) => i/n); if (sd < 0) ts.reverse();
+  for (let i = 1; i < ts.length; i++){ const t = ts[i], m = (ts[i-1] + t)/2; d += ` Q${P(m, sd*w(m)*.5)} ${P(t, sd*w(t))}`; } }
+ return d + 'Z'; };
+const flake = () => { let d = ''; for (let k = 0; k < 6; k++){ const a = (k*60 - 90)*Math.PI/180, c = Math.cos(a), s = Math.sin(a);
+ d += `M50 50L${n2(50 + 44*c)} ${n2(50 + 44*s)}`;
+ for (const [r, l] of [[20, 13], [32, 10]]) for (const t of [-.7, .7]){ const bx = 50 + r*c, by = 50 + r*s; d += `M${n2(bx)} ${n2(by)}L${n2(bx + l*Math.cos(a + t))} ${n2(by + l*Math.sin(a + t))}`; } }
+ return d; };
+const hex = r => { let d = ''; for (let i = 0; i < 6; i++){ const a = i*Math.PI/3; d += (i ? 'L' : 'M') + n2(50 + r*Math.cos(a)) + ' ' + n2(50 + r*Math.sin(a)); } return d + 'Z'; };
+const wreathCuts = () => { const out = []; for (let k = 0; k < 14; k++){ const deg = k*360/14 + 8; if (deg > 50 && deg < 130) continue;
+ const a = deg*Math.PI/180, b = a + .28, P = (r, t) => n2(50 + r*Math.cos(t)) + ' ' + n2(47 + r*Math.sin(t));
+ out.push([`M${P(24, a)}Q${P(31, a + .02)} ${P(36, b)}`, 3.5]); } return out; };
+const caneCuts = () => { const out = [52, 66, 80, 94].map(y => [`M50 ${y}L70 ${y - 12}`, 5]);
+ for (const deg of [-15, -65, -115, -165]){ const a = deg*Math.PI/180; out.push([`M${n2(43 + 6*Math.cos(a))} ${n2(36 + 6*Math.sin(a))}L${n2(43 + 30*Math.cos(a + .3))} ${n2(36 + 30*Math.sin(a + .3))}`, 5]); }
+ return out; };
+
+const CHARMS = {
+ none: {label:'None'},
+ star: {label:'Star', f:[[starD(50, 54, 46, 20), 8]], c:[[starD(50, 54, 25, 11), 4]], cf:[circ(50, 54, 4)]},
+ tree: {label:'Tree',
+  f:[['M50 14L72 40Q61 45 50 40Q39 45 28 40Z', 3], ['M50 30L80 64Q72 69 65 64Q57 69 50 64Q43 69 35 64Q28 69 20 64Z', 3],
+     ['M50 52L90 86Q80 91 70 86Q60 91 50 86Q40 91 30 86Q20 91 10 86Z', 3], [rr(43, 84, 14, 14, 2), 0], [starD(50, 11, 10, 4.5), 2]],
+  c:[['M34 51Q52 58 70 47', 3.5], ['M22 77Q50 85 82 70', 3.5]],
+  cf:[circ(43, 33, 3), circ(61, 61, 3.4), circ(36, 63, 3.4), circ(56, 79, 3.4), circ(73, 81, 3), circ(30, 82, 3)]},
+ snowflake: {label:'Snowflake', s:[[flake(), 7], [hex(13), 5]], cf:[circ(50, 50, 4.5)]},
+ ornament: {label:'Bauble', f:[[circ(50, 60, 37), 0], [rr(40, 14, 20, 12, 2), 0]], s:[[circ(50, 9, 5), 4]],
+  c:[['M8 56L18 49L26 56L34 49L42 56L50 49L58 56L66 49L74 56L82 49L92 56', 4], ['M8 72Q30 81 50 72Q70 63 92 72', 4], ['M26 44Q28 34 39 29', 4.5], ['M36 26H64', 3]],
+  cf:[circ(34, 85, 3), circ(50, 88, 3), circ(66, 85, 3)]},
+ wreath: {label:'Wreath', s:[[circ(50, 47, 30), 20]],
+  f:[[ell(38, 84, 12, 7, -25), 0], [ell(62, 84, 12, 7, 25), 0], [circ(50, 84, 6), 0], ['M46 86L37 99L45 97L49 88Z', 2], ['M54 86L63 99L55 97L51 88Z', 2]],
+  c:wreathCuts(),
+  cf:[ell(38, 84, 5, 2.5, -25), ell(62, 84, 5, 2.5, 25), circ(26, 30, 3.2), circ(74, 30, 3.2), circ(50, 18, 3.2)]},
+ hat: {label:'Santa hat',
+  f:[['M14 80C18 40 42 12 66 12C86 12 94 28 88 42L78 42C80 32 74 26 66 28C70 46 80 62 86 80Z', 0],
+     [circ(84, 44, 10), 0], [circ(78, 37, 6.5), 0], [circ(90, 37, 6.5), 0], [circ(90, 51, 6.5), 0], [circ(78, 51, 6.5), 0],
+     [rr(8, 74, 84, 16, 8), 0], ...[16, 28, 40, 52, 64, 76, 88].map(x => [circ(x, 88, 7), 0])],
+  c:[['M4 71H96', 4], [circ(84, 44, 14.5), 3.5], ['M30 60Q40 44 56 34', 4]],
+  cf:[circ(22, 82, 2.5), circ(46, 84, 2.5), circ(70, 82, 2.5)]},
+ bell: {label:'Bell',
+  f:[['M50 18C70 18 74 38 74 56C74 68 82 74 88 80L12 80C18 74 26 68 26 56C26 38 30 18 50 18Z', 0], [rr(8, 77, 84, 11, 5.5), 0],
+     [circ(50, 92, 7), 0], [ell(37, 12, 12, 7, -20), 0], [ell(63, 12, 12, 7, 20), 0], [circ(50, 15, 5.5), 0]],
+  c:[['M10 79H90', 3], ['M27 58Q50 65 73 58', 3.5], ['M39 28Q33 38 33 50', 4.5], ['M42 88Q50 86 58 88', 3]],
+  cf:[ell(37, 12, 5, 2.5, -20), ell(63, 12, 5, 2.5, 20)]},
+ holly: {label:'Holly',
+  f:[[leaf(50, 58, 5, 82, 17, 4), 1], [leaf(50, 58, 95, 82, 17, 4), 1], [circ(40, 44, 10.5), 0], [circ(60, 44, 10.5), 0], [circ(50, 27, 10.5), 0]],
+  c:[['M50 58L10 80', 3.5], ['M50 58L90 80', 3.5], ['M26 71L22 62M36 66L34 58M74 71L78 62M64 66L66 58', 3]],
+  cf:[circ(36.5, 40.5, 3), circ(56.5, 40.5, 3), circ(46.5, 23.5, 3)]},
+ cane: {label:'Candy cane', s:[['M60 96V36A17 17 0 0 0 26 36V46', 15]], c:caneCuts()},
+ gift: {label:'Gift',
+  f:[[rr(16, 46, 68, 50, 3), 0], [rr(10, 33, 80, 15, 3), 0], [ell(36, 23, 16, 10, -20), 0], [ell(64, 23, 16, 10, 20), 0], [circ(50, 29, 7), 0]],
+  c:[['M12 48H88', 3.5], ['M43 34V97', 3.5], ['M57 34V97', 3.5]],
+  cf:[ell(36, 23, 7, 3.5, -20), ell(64, 23, 7, 3.5, 20), circ(29, 62, 3.2), circ(71, 62, 3.2), circ(29, 82, 3.2), circ(71, 82, 3.2)]},
+ stocking: {label:'Stocking',
+  f:[['M30 24H70V60C70 82 60 96 38 96H22C6 96 6 72 22 68L30 64Z', 0], [rr(22, 6, 56, 21, 7), 0]],
+  c:[['M24 28H76', 3.5], ['M31 70Q38 83 31 96', 3.5], ['M70 70Q57 72 56 88', 3.5]],
+  cf:[starD(50, 46, 10, 4.5), circ(30, 16, 2.6), circ(42, 16, 2.6), circ(54, 16, 2.6), circ(66, 16, 2.6)]},
+ mitten: {label:'Mitten',
+  f:[['M30 86V40C30 8 80 8 80 40V86Z', 0], [ell(21, 54, 10, 18, -25), 0], [rr(25, 76, 60, 21, 5), 0]],
+  c:[['M27 76H83', 3.5], ['M31 68Q22 56 30 42', 3]],
+  cf:['M55 58C45 50 41 42 47 38C51 35 55 38 55 42C55 38 59 35 63 38C69 42 65 50 55 58Z', circ(35, 87, 2.6), circ(47, 87, 2.6), circ(59, 87, 2.6), circ(71, 87, 2.6)]},
+ snowman: {label:'Snowman',
+  f:[[circ(50, 75, 23), 0], [circ(50, 41, 16), 0], [rr(37, 5, 26, 21, 2), 0], [rr(29, 23, 42, 6, 3), 0],
+     ['M33 53Q50 61 67 53L67 60Q50 68 33 60Z', 1], ['M57 58L66 78L58 80L51 61Z', 1]],
+  s:[['M30 68L12 55M17 58L11 62M70 68L88 55M83 58L89 50', 4.5]],
+  c:[['M38 20H62', 3.5], ['M33 61.5Q50 69.5 67 61.5', 3], ['M33 51.5Q50 59.5 67 51.5', 3]],
+  cf:[circ(44, 38, 2.6), circ(56, 38, 2.6), 'M50 42L63 45L50 47Z', circ(50, 75, 3), circ(50, 86, 3)]},
+ ginger: {label:'Gingerbread',
+  f:[[circ(50, 21, 16), 0], [ell(50, 58, 18, 22), 0]],
+  s:[['M50 48L14 40M50 48L86 40', 16], ['M44 70L31 91M56 70L69 91', 16]],
+  c:[['M44 26Q50 31 56 26', 3], ['M20 33Q25 40 21 48', 3], ['M80 33Q75 40 79 48', 3], ['M26 80Q34 87 42 85', 3], ['M74 80Q66 87 58 85', 3]],
+  cf:[circ(44, 18, 2.8), circ(56, 18, 2.8), circ(50, 47, 3), circ(50, 58, 3), circ(50, 69, 3)]},
+ reindeer: {label:'Reindeer',
+  f:[[ell(50, 58, 19, 25), 0], [ell(50, 76, 15, 12), 0], [ell(27, 46, 11, 5, -30), 0], [ell(73, 46, 11, 5, 30), 0], [circ(50, 80, 9), 0]],
+  s:[['M43 38C40 24 33 16 26 6M35 20L19 18M38 29L24 31M57 38C60 24 67 16 74 6M65 20L81 18M62 29L76 31', 6]],
+  c:[[circ(50, 80, 11), 3], [ell(27, 46, 5, 1.5, -30), 2.5], [ell(73, 46, 5, 1.5, 30), 2.5]],
+  cf:[circ(42, 56, 3), circ(58, 56, 3), circ(47, 77, 2.5)]},
+ candle: {label:'Candle',
+  f:[[rr(34, 36, 32, 58, 5), 0], [rr(48, 28, 4, 10, 1), 0], ['M50 3C66 20 62 32 50 32C38 32 34 20 50 3Z', 0],
+     [leaf(50, 94, 14, 86, 8, 3), 1], [leaf(50, 94, 86, 86, 8, 3), 1], [circ(44, 89, 5), 0], [circ(56, 89, 5), 0]],
+  c:[['M34 45Q38 51 42 45Q46 55 50 47Q54 51 58 45Q62 53 66 45', 3.5], ['M30 63L70 51', 4.5], ['M30 79L70 67', 4.5]],
+  cf:['M50 14C57 22 55 28 50 28C45 28 43 22 50 14Z']},
+ house: {label:'Gingerbread house',
+  f:[['M16 96V44L50 16L84 44V96Z', 0], ['M4 46L50 6L96 46L88 54L50 21L12 54Z', 3], [rr(66, 9, 11, 22, 1.5), 0], [rr(64, 6, 15, 6, 3), 0]],
+  c:[['M14 57L50 25L86 57', 3], ['M41 96V83A9 9 0 0 1 59 83V96', 3.5], [circ(50, 37, 5.5), 3], ['M50 31.5V42.5M44.5 37H55.5', 2.5], ['M20 96V62M80 96V62', 3]],
+  cf:[circ(22, 38, 2.6), circ(34, 28, 2.6), circ(66, 28, 2.6), circ(78, 38, 2.6), circ(55, 88, 1.8)]},
+ globe: {label:'Snow globe',
+  f:[[circ(50, 44, 38), 0], ['M24 76H76L84 96H16Z', 2], [rr(12, 90, 76, 8, 3), 0]],
+  c:[['M20 86H80', 3], ['M22 70Q50 62 78 70', 3], ['M24 30Q28 18 40 12', 3.5]],
+  cf:['M26 73L31 60L36 73Z', 'M64 73L69 60L74 73Z', circ(46, 14, 2.2), circ(60, 15, 2.2), circ(71, 23, 2.2), circ(36, 27, 2), circ(62, 28, 2), circ(78, 36, 2), circ(50, 24, 2)]},
+ sweater: {label:'Sweater',
+  f:[['M22 18L38 11Q50 22 62 11L78 18L97 44L84 54L78 46V94H22V46L16 54L3 44Z', 4]],
+  c:[['M38 11Q50 26 62 11', 3.5], ['M22 86H78', 3.5], ['M91 38L80 47', 3], ['M9 38L20 47', 3],
+     ['M25 33L30 27L35 33L40 27L45 33L50 27L55 33L60 27L65 33L70 27L75 33', 3]],
+  cf:[circ(30, 90, 2.3), circ(40, 90, 2.3), circ(50, 90, 2.3), circ(60, 90, 2.3), circ(70, 90, 2.3)]},
+ tag: {label:'Gift tag',
+  f:[['M26 6H94V94H26L4 64V36Z', 10]],
+  c:[['M31 13H87V87H31L13 62V38Z', 3]],
+  cf:[starD(80, 22, 5, 2.2), starD(80, 78, 5, 2.2), starD(36, 22, 3.5, 1.5), starD(36, 78, 3.5, 1.5)]},
+ banner: {label:'Holly banner',
+  f:[[rr(14, 32, 72, 36, 3), 0], ['M14 40H3L10 52L3 64H14Z', 2], ['M86 40H97L90 52L97 64H86Z', 2],
+     [leaf(50, 30, 22, 15, 8, 3), 1], [leaf(50, 30, 78, 15, 8, 3), 1], [circ(44.5, 25, 4.8), 0], [circ(55.5, 25, 4.8), 0], [circ(50, 17, 4.8), 0]],
+  c:[['M17 37H83', 2.5], ['M17 63H83', 2.5], ['M14 42V62M86 42V62', 3], ['M50 30L27 18M50 30L73 18', 2.5]],
+  cf:[circ(43, 23.5, 1.6), circ(54, 23.5, 1.6), circ(48.5, 15.5, 1.6)]},
+ mug: {label:'Cocoa mug',
+  f:[[rr(14, 32, 60, 62, 9), 0], [circ(24, 32, 9), 0], [circ(38, 26, 11), 0], [circ(54, 26, 11), 0], [circ(66, 31, 9), 0]],
+  s:[['M74 46C93 44 93 78 74 76', 9], ['M60 24V9A6 6 0 0 0 48 9V13', 5]],
+  c:[['M14 42H74', 3], ['M56 21L64 17M56 13L64 9', 2.5]],
+  cf:[circ(26, 87, 2.4), circ(36, 87, 2.4), circ(46, 87, 2.4), circ(56, 87, 2.4), circ(66, 87, 2.4)]}
+};
+// filled colour areas (fl) and small cut-outs inside them (hl), each [svg path, stroke width or 0 to fill].
+// They print in the raised colour on a badge and in the base colour on a charm beside the name.
+const facets = () => Array.from({length:5}, (_, i) => { const a = -Math.PI/2 + i*2*Math.PI/5, b = a + Math.PI/5;
+ return [`M50 54L${n2(50 + 46*Math.cos(a))} ${n2(54 + 46*Math.sin(a))}L${n2(50 + 20*Math.cos(b))} ${n2(54 + 20*Math.sin(b))}Z`, 0]; });
+const wreathLeaves = () => { const out = []; for (let k = 0; k < 12; k++){ const deg = k*30 + 15; if (deg > 55 && deg < 125) continue;
+ const a = deg*Math.PI/180; out.push([ell(n2(50 + 30*Math.cos(a)), n2(47 + 30*Math.sin(a)), 7.5, 3.4, deg + 115), 0]); } return out; };
+const F0 = d => [d, 0];
+const miniFlake = (x, y, r) => { let d = ''; for (let k = 0; k < 6; k++){ const a = k*Math.PI/3 - Math.PI/2, c = Math.cos(a), sn = Math.sin(a);
+ d += `M${x} ${y}L${n2(x + r*c)} ${n2(y + r*sn)}`; const bx = x + .55*r*c, by = y + .55*r*sn;
+ for (const t of [-.7, .7]) d += `M${n2(bx)} ${n2(by)}L${n2(bx + .38*r*Math.cos(a + t))} ${n2(by + .38*r*Math.sin(a + t))}`; } return d; };
+CHARMS.medallion = {label:'Snowflake medallion', f:[[circ(50, 50, 46), 0]],
+ c:[[circ(50, 50, 40.5), 2.5], ...[45, 135, 225, 315].map(d => { const a = d*Math.PI/180; return [`M${n2(50 + 40*Math.cos(a))} ${n2(50 + 40*Math.sin(a))}L${n2(50 + 45*Math.cos(a))} ${n2(50 + 45*Math.sin(a))}`, 2.5]; })],
+ fl:[[miniFlake(50, 20, 11), 2.8], [miniFlake(50, 80, 11), 2.8], F0(starD(15.5, 50, 6, 2.5)), F0(starD(84.5, 50, 6, 2.5)),
+     ['M24 32Q30 22 40 17', 2.6], ['M76 32Q70 22 60 17', 2.6], ['M24 68Q30 78 40 83', 2.6], ['M76 68Q70 78 60 83', 2.6]],
+ hl:[F0(circ(50, 20, 1.6)), F0(circ(50, 80, 1.6))]};
+const drizzle = (a0, a1) => { let d = ''; const n = 10; for (let i = 0; i <= n; i++){ const a = (a0 + (a1 - a0)*i/n)*Math.PI/180, r = i === 0 || i === n ? 37 : (i % 2 ? 27 : 33);
+ d += (i ? 'L' : 'M') + n2(50 + r*Math.cos(a)) + ' ' + n2(50 + r*Math.sin(a)); } return d; };
+const drizzleDots = (a0, a1) => { const out = []; for (let i = 1; i < 10; i += 2){ const a = (a0 + (a1 - a0)*i/10)*Math.PI/180; out.push(F0(circ(n2(50 + 27*Math.cos(a)), n2(50 + 27*Math.sin(a)), 2.8))); } return out; };
+CHARMS.cookie = {label:'Round cookie', f:[[circ(50, 50, 40), 0], ...Array.from({length:16}, (_, i) => [circ(n2(50 + 41*Math.cos(i*TAU/16)), n2(50 + 41*Math.sin(i*TAU/16)), 8), 0])],
+ c:[[circ(50, 50, 38), 2.6]],
+ fl:[[drizzle(222, 318), 3.2], [drizzle(42, 138), 3.2], ...drizzleDots(222, 318), ...drizzleDots(42, 138),
+     F0('M50 20C46 15 40 18 44 23L50 28L56 23C60 18 54 15 50 20Z'), F0('M50 80C46 75 40 78 44 83L50 88L56 83C60 78 54 75 50 80Z')],
+ hl:[]};
+Object.assign(CHARMS.star, {c:[], cf:[], fl:facets(), hl:[F0(circ(50, 54, 3.5))]});
+Object.assign(CHARMS.tree, {c:[], cf:[], fl:[F0(starD(50, 11, 10, 4.5)), F0(rr(43, 84, 14, 14, 2)),
+ ['M33 35Q51 40 67 31', 4], F0(circ(50, 39.5, 3)), ['M34 46Q52 53 68 42', 5], F0(circ(45, 53, 3.4)), F0(circ(59.5, 50.5, 3.4)),
+ ['M12 83Q50 91 88 80', 5], F0(circ(34, 86.5, 3.6)), F0(circ(50, 88.5, 3.6)), F0(circ(67, 85.5, 3.6))]});
+Object.assign(CHARMS.snowflake, {cf:[], fl:[F0(hex(9))], hl:[F0(circ(50, 50, 3.5))]});
+Object.assign(CHARMS.ornament, {c:[['M8 41L16 34L24 41L32 34L40 41L48 34L56 41L64 34L72 41L80 34L92 41', 3.5]], cf:[],
+ fl:[F0(rr(40, 14, 20, 12, 2)), ['M14 30Q50 22 86 30', 3], F0('M8 78H92V85H8Z'), F0(circ(36, 88.5, 3.2)), F0(circ(50, 90.5, 3.2)), F0(circ(64, 88.5, 3.2))],
+ hl:[22, 34, 46, 58, 70, 82].map(x => F0(circ(x, 81.5, 1.9)))});
+const vine = (a0, a1) => { let d = ''; for (let i = 0; i <= 12; i++){ const a = (a0 + (a1 - a0)*i/12)*Math.PI/180; d += (i ? 'L' : 'M') + n2(50 + 30*Math.cos(a)) + ' ' + n2(47 + 30*Math.sin(a)); } return d; };
+const vineLeaves = () => { const out = []; for (const deg of [122, 144, 214, 236, 258, 282, 304, 326, 36, 58]){ const a = deg*Math.PI/180;
+ for (const sd of [-1, 1]){ const r = 30 + sd*5.5; out.push(F0(ell(n2(50 + r*Math.cos(a)), n2(47 + r*Math.sin(a)), 6.5, 2.8, deg + 90 + sd*35))); } } return out; };
+Object.assign(CHARMS.wreath, {c:[],
+ fl:[[vine(112, 152), 2.6], [vine(208, 270), 2.6], [vine(270, 332), 2.6], [vine(28, 68), 2.6], ...vineLeaves(), F0(ell(38, 84, 12, 7, -25)), F0(ell(62, 84, 12, 7, 25)), F0(circ(50, 84, 6)), ['M46 86L37 99L45 97L49 88Z', 2], ['M54 86L63 99L55 97L51 88Z', 2],
+     F0(circ(31, 24.5, 3.4)), F0(circ(69, 24.5, 3.4)), F0(circ(50, 17, 3.4))],
+ hl:[F0(ell(38, 84, 5, 2.5, -25)), F0(ell(62, 84, 5, 2.5, 25))], cf:[]});
+Object.assign(CHARMS.hat, {c:[['M30 60Q40 44 56 34', 4]], cf:[],
+ fl:[F0(rr(8, 74, 84, 16, 8)), ...[16, 28, 40, 52, 64, 76, 88].map(x => F0(circ(x, 88, 7))), F0(circ(84, 44, 10)), F0(circ(78, 37, 6.5)), F0(circ(90, 37, 6.5)), F0(circ(90, 51, 6.5)), F0(circ(78, 51, 6.5))],
+ hl:[F0(circ(22, 82, 2.4)), F0(circ(46, 84, 2.4)), F0(circ(70, 82, 2.4)), F0(circ(34, 90, 2)), F0(circ(58, 90, 2)), F0(circ(82, 89, 2))]});
+Object.assign(CHARMS.bell, {c:[['M27 58Q50 65 73 58', 3.5], ['M39 28Q33 38 33 50', 4.5]], cf:[],
+ fl:[F0(rr(8, 77, 84, 11, 5.5)), F0(circ(50, 92, 7)), F0(ell(37, 12, 12, 7, -20)), F0(ell(63, 12, 12, 7, 20)), F0(circ(50, 15, 5.5))],
+ hl:[F0(ell(37, 12, 5, 2.5, -20)), F0(ell(63, 12, 5, 2.5, 20)), F0(circ(22, 82.5, 2)), F0(circ(36, 82.5, 2)), F0(circ(64, 82.5, 2)), F0(circ(78, 82.5, 2))]});
+Object.assign(CHARMS.holly, {cf:[], fl:[F0(circ(40, 44, 10.5)), F0(circ(60, 44, 10.5)), F0(circ(50, 27, 10.5))],
+ hl:[F0(circ(36.5, 40.5, 3)), F0(circ(56.5, 40.5, 3)), F0(circ(46.5, 23.5, 3))]});
+Object.assign(CHARMS.cane, {c:[], fl:caneCuts().map(([d]) => [d, 8.5])});
+Object.assign(CHARMS.gift, {c:[['M12 48H88', 3.5]],
+ fl:[F0(rr(43, 33, 14, 64, 1)), F0(ell(36, 23, 16, 10, -20)), F0(ell(64, 23, 16, 10, 20)), F0(circ(50, 29, 7)), ['M45 32L38 44M55 32L62 44', 4]],
+ hl:[F0(ell(36, 23, 7, 3.5, -20)), F0(ell(64, 23, 7, 3.5, 20)), ['M43 48H57', 2.5]]});
+Object.assign(CHARMS.stocking, {c:[], cf:[starD(50, 46, 10, 4.5)],
+ fl:[F0(rr(22, 6, 56, 21, 7)), F0('M31 66Q38 81 31 98H22C4 98 4 70 22 66Z'), F0('M71 68Q56 72 54 98H64C70 92 72 84 71 76Z')],
+ hl:[30, 42, 54, 66].map(x => F0(circ(x, 16, 2.6)))});
+Object.assign(CHARMS.mitten, {c:[['M31 68Q24 56 30 42', 3]],
+ fl:[F0(rr(25, 76, 60, 21, 5)), ['M36 30L44 24L52 30L60 24L68 30L74 26', 4]],
+ hl:[35, 47, 59, 71].map(x => F0(circ(x, 87, 2.6))), cf:['M55 58C45 50 41 42 47 38C51 35 55 38 55 42C55 38 59 35 63 38C69 42 65 50 55 58Z']});
+Object.assign(CHARMS.snowman, {c:[],
+ fl:[F0(rr(37, 5, 26, 21, 2)), F0(rr(29, 23, 42, 6, 3)), ['M33 53Q50 61 67 53L67 60Q50 68 33 60Z', 1], ['M57 58L66 78L58 80L51 61Z', 1]],
+ hl:[['M38 19H62', 4], ['M58 74L65 72', 2]]});
+Object.assign(CHARMS.ginger, {fl:[F0('M41 34L50 37.5L59 34V41L50 37.5L41 41Z')]});
+Object.assign(CHARMS.reindeer, {c:[], cf:[circ(42, 56, 3), circ(58, 56, 3)],
+ fl:[F0(ell(50, 76, 15, 12)), F0(ell(27, 46, 6, 2.2, -30)), F0(ell(73, 46, 6, 2.2, 30))], hl:[F0(circ(50, 79, 9.5))]});
+Object.assign(CHARMS.candle, {cf:[], c:[['M34 45Q38 51 42 45Q46 55 50 47Q54 51 58 45Q62 53 66 45', 3.5]],
+ fl:[F0('M50 3C66 20 62 32 50 32C38 32 34 20 50 3Z'), ['M30 63L70 51', 7], ['M30 80L70 68', 7], F0(leaf(50, 94, 14, 86, 8, 3)), F0(leaf(50, 94, 86, 86, 8, 3))],
+ hl:[F0('M50 14C57 22 55 28 50 28C45 28 43 22 50 14Z'), F0(circ(44, 89, 5)), F0(circ(56, 89, 5))]});
+Object.assign(CHARMS.house, {c:[['M20 96V62M80 96V62', 3]], cf:[],
+ fl:[F0('M4 46L50 6L96 46L88 54L50 21L12 54Z'), F0(rr(64, 6, 15, 6, 3)), F0('M41 96V83A9 9 0 0 1 59 83V96Z'), F0(circ(50, 37, 6))],
+ hl:[F0(circ(22, 38, 2.6)), F0(circ(34, 28, 2.6)), F0(circ(66, 28, 2.6)), F0(circ(78, 38, 2.6)), ['M50 31V43M44 37H56', 2.2], F0(circ(55, 89, 1.7)), ['M50 82V96', 1.6]]});
+Object.assign(CHARMS.globe, {c:[], cf:[],
+ fl:[F0('M8 69Q50 61 92 69V99H8Z'), F0('M15 69L21.5 55L28 69Z'), F0('M72 69L78.5 55L85 69Z'), F0('M40 66L44 58L48 66Z'), F0('M52 66L56 58L60 66Z'),
+     ['M34 4V14M50 4V10M66 4V14', 2.2], [miniFlake(34, 18.5, 5), 2.2], [miniFlake(50, 14.5, 5), 2.2], [miniFlake(66, 18.5, 5), 2.2]],
+ hl:[['M8 69Q50 61 92 69', 2], ['M14 78H86', 2.5]]});
+Object.assign(CHARMS.sweater, {c:[['M25 33L30 27L35 33L40 27L45 33L50 27L55 33L60 27L65 33L70 27L75 33', 3]], cf:[],
+ fl:[F0('M38 11Q50 22 62 11L67 13Q50 31 33 13Z'), F0('M22 84H78V95H22Z'), F0('M97 44L84 54L79 48L92 37Z'), F0('M3 44L16 54L21 48L8 37Z')],
+ hl:[30, 40, 50, 60, 70].map(x => F0(circ(x, 89.5, 2.3)))});
+Object.assign(CHARMS.tag, {fl:[F0('M26 2V98L2 64V36Z')], hl:[['M22 20V80', 2]]});
+Object.assign(CHARMS.banner, {c:[['M17 37H83', 2.5], ['M17 63H83', 2.5]],
+ fl:[F0('M14 40H3L10 52L3 64H14Z'), F0('M86 40H97L90 52L97 64H86Z'), F0(leaf(50, 30, 22, 15, 8, 3)), F0(leaf(50, 30, 78, 15, 8, 3))],
+ hl:[F0(circ(44.5, 25, 5.2)), F0(circ(55.5, 25, 5.2)), F0(circ(50, 17, 5.2)), ['M50 30L27 18M50 30L73 18', 2]], cf:[]});
+Object.assign(CHARMS.mug, {c:[['M14 42H74', 3], ['M56 21L64 17M56 13L64 9', 2.5]],
+ fl:[F0(circ(24, 32, 9)), F0(circ(38, 26, 11)), F0(circ(54, 26, 11)), F0(circ(66, 31, 9)), ['M74 46C93 44 93 78 74 76', 9]],
+ hl:[['M26 33Q36 25 46 32Q56 24 66 32', 2.4]]});
+
+const BADGE = { // name-inside shapes: round ones only
+ ornament:{box:[16, 45, 68, 29], at:[50, 3]}, globe:{box:[21, 30, 58, 22], at:[50, 6]},
+ tree:{box:[26, 57, 48, 18], at:[50, 2]}, wreath:{box:[22, 35, 56, 24], at:[50, 8], solid:circ(50, 47, 24)},
+ medallion:{box:[17, 35, 66, 30], at:[50, 4]}, cookie:{box:[17, 36, 66, 28], at:[50, 2]}
+};
+const charmCache = {};
+function charmDef(k){
+ const c = CHARMS[k]; if (!c || k === 'none') return null;
+ return charmCache[k] || (charmCache[k] = {
+  f:(c.f || []).map(([d, r]) => [new Path2D(d), r]), s:(c.s || []).map(([d, w]) => [new Path2D(d), w]),
+  c:(c.c || []).map(([d, w]) => [new Path2D(d), w]), cf:(c.cf || []).map(d => new Path2D(d)),
+  fl:(c.fl || []).map(([d, w]) => [new Path2D(d), w]), hl:(c.hl || []).map(([d, w]) => [new Path2D(d), w])});
+}
+
+const SLIDERS = [
+ {id:'height', label:'Letter height', min:8, max:30, step:.5, def:14},
+ {id:'base', label:'Base thickness', min:1.6, max:6, step:.2, def:3},
+ {id:'raise', label:'Letter raise', min:.4, max:4, step:.2, def:1.6},
+ {id:'border', label:'Border around letters', min:1.5, max:6, step:.25, def:3},
+ {id:'hole', label:'Ring hole diameter', min:3, max:8, step:.5, def:4.5},
+ {id:'bold', label:'Letter boldness', min:0, max:1, step:.05, def:.3},
+ {id:'csize', label:'Charm size, × letter height', min:.9, max:2.2, step:.05, def:1.4},
+ {id:'badge', label:'Badge height', min:35, max:90, step:1, def:55},
+ {id:'rot', label:'Charm rotation', min:-180, max:180, step:5, def:0, unit:'°'}
+];
+const PAIRS = [['#d0142f','#fbf7ef','Red and snow'],['#1f6b45','#f3c34b','Pine and gold'],['#fbf7ef','#d0142f','Snow and red'],['#f3c34b','#0e4a33','Gold and pine'],['#2a4d9b','#fbf7ef','Night blue and snow']];
+const DEF = {name:'Holly', font:'pacifico', charm:'star', side:'right', mode:'beside', rim:'dots', join:true, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
+SLIDERS.forEach(s => DEF[s.id] = s.def);
+const KEY = 'xmasKeychain.v1';
+let st = {...DEF};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+if (st.mode === 'inside' && !BADGE[st.charm]) st.charm = 'ornament';
+
+/* ---------- controls ---------- */
+$('fonts').innerHTML = FONTS.map(f => `<button type="button" data-font="${f.id}" style="font-family:'${f.fam}';font-weight:${f.w}" aria-label="${f.fam}"></button>`).join('');
+$('charms').innerHTML = Object.entries(CHARMS).map(([k, c]) => `<button type="button" data-charm="${k}">${k === 'none' ? '' : '<canvas width="60" height="60" aria-hidden="true"></canvas>'}${c.label}</button>`).join('');
+$('sliders').innerHTML = SLIDERS.map(s => `<div class="sl"><label for="${s.id}">${s.label}</label><output id="o-${s.id}" for="${s.id}"></output><input type="range" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join('');
+$('cols').insertAdjacentHTML('afterbegin', PAIRS.map((p, i) => `<button type="button" class="sw" data-pair="${i}" style="--a:${p[0]};--b:${p[1]}" aria-label="${p[2]}"></button>`).join(''));
+
+function drawCharm(ctx, kind, x, y, S, grow, rot){
+ const c = charmDef(kind); if (!c) return;
+ const g = grow*100/S, a = (rot ?? (+st.rot || 0))*Math.PI/180;
+ ctx.save(); ctx.translate(x + S/2, y + S/2); if (a) ctx.rotate(a); ctx.translate(-S/2, -S/2); ctx.scale(S/100, S/100);
+ for (const [p, r] of c.f){ ctx.fill(p); if (r + 2*g > 0){ ctx.lineWidth = r + 2*g; ctx.stroke(p); } }
+ for (const [p, w] of c.s){ ctx.lineWidth = w + 2*g; ctx.stroke(p); }
+ ctx.restore();
+}
+// the charm's detail lines kept inside its own outline: carved out (beside mode) or raised (badge mode)
+function charmDetails(ctx, kind, x, y, S, grow, mode, skip, rot){
+ const c = charmDef(kind); if (!c || !(c.c.length || c.cf.length || c.fl.length)) return;
+ const a = (rot ?? (+st.rot || 0))*Math.PI/180;
+ const m = Math.ceil(grow + 4 + S*.25), t = document.createElement('canvas'); t.width = t.height = Math.ceil(S + 2*m);
+ const q = t.getContext('2d'); q.fillStyle = q.strokeStyle = '#000'; q.lineJoin = q.lineCap = 'round';
+ drawCharm(q, kind, m, m, S, grow, rot);
+ const u = document.createElement('canvas'); u.width = u.height = t.width;
+ const v = u.getContext('2d'); v.fillStyle = v.strokeStyle = '#000'; v.lineJoin = v.lineCap = 'round';
+ v.translate(m + S/2, m + S/2); if (a) v.rotate(a); v.translate(-S/2, -S/2); v.scale(S/100, S/100);
+ c.c.forEach(([p, w], i) => { if (!skip || !skip.has('c' + i)){ v.lineWidth = w; v.stroke(p); } });
+ c.cf.forEach((p, i) => { if (!skip || !skip.has('f' + i)) v.fill(p); });
+ c.fl.forEach(([p, w], i) => { if (skip && skip.has('l' + i)) return; if (w){ v.lineWidth = w; v.stroke(p); } else v.fill(p); });
+ v.globalCompositeOperation = 'destination-out';
+ for (const [p, w] of c.hl){ if (w){ v.lineWidth = w; v.stroke(p); } else v.fill(p); }
+ q.globalCompositeOperation = 'source-in'; q.drawImage(u, 0, 0);
+ ctx.save(); ctx.globalCompositeOperation = mode === 'raise' ? 'source-over' : 'destination-out'; ctx.drawImage(t, x - m, y - m); ctx.restore();
+}
+const carveCharm = (ctx, kind, x, y, S, grow, rot) => charmDetails(ctx, kind, x, y, S, grow, 'carve', null, rot);
+// details that would run into the name (rect in the 100-unit box) are left out in badge mode
+function detailsHitting(kind, r){
+ const c = charmDef(kind), out = new Set(); if (!c) return out;
+ const x = document.createElement('canvas').getContext('2d');
+ const pts = []; for (let px = r[0] - 4; px <= r[0] + r[2] + 4; px += 2.5) for (let py = r[1] - 4; py <= r[1] + r[3] + 4; py += 2.5) pts.push([px, py]);
+ c.c.forEach(([p, w], i) => { x.lineWidth = w; if (pts.some(([a, b]) => x.isPointInStroke(p, a, b))) out.add('c' + i); });
+ c.cf.forEach((p, i) => { if (pts.some(([a, b]) => x.isPointInPath(p, a, b))) out.add('f' + i); });
+ c.fl.forEach(([p, w], i) => { x.lineWidth = w; if (pts.some(([a, b]) => w ? x.isPointInStroke(p, a, b) : x.isPointInPath(p, a, b))) out.add('l' + i); });
+ return out;
+}
+for (const cv of document.querySelectorAll('#charms canvas')){
+ const k = cv.parentNode.dataset.charm, x = cv.getContext('2d');
+ x.fillStyle = x.strokeStyle = '#fbf7ef'; x.lineCap = x.lineJoin = 'round';
+ drawCharm(x, k, 4, 4, 52, 0, 0); carveCharm(x, k, 4, 4, 52, 0, 0);
+}
+
+function syncUI(){
+ $('name').value = st.name;
+ for (const b of document.querySelectorAll('[data-font]')){ b.textContent = st.name.trim() || 'Noel'; b.setAttribute('aria-pressed', b.dataset.font === st.font); }
+ const inside = st.mode === 'inside';
+ for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === st.mode);
+ for (const b of document.querySelectorAll('[data-charm]')){ b.setAttribute('aria-pressed', b.dataset.charm === st.charm); b.disabled = inside && !BADGE[b.dataset.charm]; }
+ $('sides').hidden = inside;
+ $('height').closest('.sl').hidden = false; $('fitrow').hidden = !inside; $('fit').setAttribute('aria-pressed', !!st.fit); $('csize').closest('.sl').hidden = inside; $('badge').closest('.sl').hidden = !inside;
+ $('border').previousElementSibling.previousElementSibling.textContent = inside ? 'Base edge around charm' : 'Border around letters';
+ for (const b of document.querySelectorAll('[data-side]')){ b.setAttribute('aria-pressed', b.dataset.side === st.side); b.disabled = st.charm === 'none'; }
+ $('height').previousElementSibling.previousElementSibling.textContent = inside ? 'Name letter height' : 'Letter height';
+ for (const s of SLIDERS){ $(s.id).value = st[s.id]; $('o-' + s.id).textContent = s.unit ? `${+st[s.id]}${s.unit}` : (+st[s.id]).toFixed(s.step < .1 ? 2 : 1); }
+ if (inside && st.fit) $('o-height').textContent = 'auto';
+ $('join').setAttribute('aria-pressed', !!st.join);
+ for (const b of document.querySelectorAll('[data-rim]')) b.setAttribute('aria-pressed', b.dataset.rim === st.rim);
+ $('rims').hidden = st.mode !== 'inside';
+ $('cBase').value = st.cBase; $('cText').value = st.cText;
+ for (const b of document.querySelectorAll('[data-pair]')){ const p = PAIRS[b.dataset.pair]; b.setAttribute('aria-pressed', p[0] === st.cBase && p[1] === st.cText); }
+}
+
+/* ---------- 2D layout and rasterising ---------- */
+// per-row ink extents of a small drawing, used to slide the charm until it touches the letters
+function inkRows(w, h, draw){
+ const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h));
+ const x = c.getContext('2d', {willReadFrequently:true});
+ x.fillStyle = x.strokeStyle = '#000'; x.lineJoin = x.lineCap = 'round'; draw(x);
+ const d = x.getImageData(0, 0, c.width, c.height).data, L = [], R = [];
+ for (let y = 0; y < c.height; y++){ L[y] = R[y] = null;
+  for (let i = 0; i < c.width; i++) if (d[(y*c.width + i)*4 + 3] > 127){ if (L[y] === null) L[y] = i; R[y] = i + 1; } }
+ return {L, R};
+}
+function layout(s){
+ if (st.mode === 'inside' && BADGE[st.charm]) return layoutBadge(s);
+ const F = FONTS.find(f => f.id === st.font) || FONTS[0];
+ const pc = document.createElement('canvas').getContext('2d');
+ pc.font = `${F.w} 200px "${F.fam}", cursive`;
+ const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
+ const cap = st.height * s;
+ const font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
+ pc.font = font;
+ const name = st.name.trim();
+ const m = name ? pc.measureText(name) : null;
+ const S = st.charm !== 'none' && CHARMS[st.charm] ? cap*(+st.csize || 1.4) : 0;
+ if (!m && !S) return null;
+ const th = (+st.rot || 0)*Math.PI/180, E = S*(Math.abs(Math.cos(th)) + Math.abs(Math.sin(th))), off = (E - S)/2;
+ const bd = st.border*s, g = (st.border + st.bold)*s, pad = g + 8, bw = st.bold*s;
+ const hr = st.hole/2*s, R = hr + 3*s;
+ const asc = m ? m.actualBoundingBoxAscent : 0, desc = m ? m.actualBoundingBoxDescent : 0;
+ const abl = m ? m.actualBoundingBoxLeft : 0, tw = m ? abl + m.actualBoundingBoxRight : 0;
+ const cTop = -cap*.75 - E/2;            // charm centre sits above the middle of the capitals
+ let xt = 0, xc = 0;                     // ink-left of text, box-left of the (rotated) charm
+ if (m && S){
+  const mg = Math.ceil(bw + 2), ov = Math.max(.7*s, cap*.05);
+  const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
+  const cr = inkRows(E + 2*mg, E + 2*mg, x => drawCharm(x, st.charm, mg + off, mg + off, S, bw));
+  let best = null;
+  for (let y = 0; y < cr.L.length; y++){
+   if (cr.L[y] === null) continue;
+   const ty = Math.round(cTop + y + asc);
+   if (ty < 0 || ty >= tr.L.length || tr.L[ty] === null) continue;
+   const need = st.side === 'left' ? cr.R[y] - tr.L[ty] : tr.R[ty] - cr.L[y];
+   if (best === null || need > best) best = need;
+  }
+  if (st.side === 'left'){ xc = 0; xt = (best === null ? E : best) - ov; }
+  else { xt = 0; xc = (best === null ? tw : best) - ov; }
+ }
+ const minX = Math.min(m ? xt : Infinity, S ? xc : Infinity);
+ const maxX = Math.max(m ? xt + tw : -Infinity, S ? xc + E : -Infinity);
+ const mid = m ? -cap/2 : cTop + E/2;
+ const top = Math.min(-asc, S ? cTop : 0, mid - R);
+ const bot = Math.max(desc, S ? cTop + E : 0, mid + R);
+ const by = pad - top;
+ const ringX = pad + R;
+ const left = ringX + Math.max(.35*R + bd, hr + 1.5*s);
+ const tx = left + xt - minX + abl, cx = left + xc - minX + off;
+ const W = Math.ceil(left + maxX - minX + pad), H = Math.ceil(by + bot + pad);
+ return {W, H, s, ring:{x:ringX, y:by + mid, R, hr, inset:.8*s, bx:left + bd, by:by + mid},
+  draw(ctx, grow, carve){
+   if (m){ ctx.font = font; ctx.fillText(name, tx, by); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, tx, by); } }
+   if (S){ drawCharm(ctx, st.charm, cx, by + cTop + off, S, grow); if (carve) carveCharm(ctx, st.charm, cx, by + cTop + off, S, grow); }
+  }};
+}
+
+function paint(W, H, fn){
+ const c = document.createElement('canvas'); c.width = W; c.height = H;
+ const x = c.getContext('2d', {willReadFrequently:true});
+ x.fillStyle = x.strokeStyle = '#000'; x.lineJoin = x.lineCap = 'round'; x.textBaseline = 'alphabetic';
+ fn(x);
+ const d = x.getImageData(0, 0, W, H).data, A = new Float32Array(W*H);
+ for (let i = 0; i < A.length; i++) A[i] = d[i*4 + 3]/255;
+ return A;
+}
+// the key ring: a 3 mm wall, a neck as wide as the ring, and a raised collar so it is full thickness
+function ringAndHole(x, r, part){
+ if (part === 'base'){
+  x.beginPath(); x.arc(r.x, r.y, r.R, 0, TAU); x.fill();
+  x.lineWidth = r.R*1.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(r.x, r.y); x.lineTo(r.bx, r.by); x.stroke();
+ } else if (part === 'raised'){ x.beginPath(); x.arc(r.x, r.y, r.R - r.inset, 0, TAU); x.fill(); }
+ x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(r.x, r.y, r.hr, 0, TAU); x.fill(); x.restore();
+}
+// distance (in pixels) from each inside pixel to the outside, for the raised rim
+function insideDist(A, W, H){
+ const D = new Float32Array(W*H), q = 1.4142;
+ for (let i = 0; i < D.length; i++) D[i] = A[i] >= .5 ? 1e9 : 0;
+ for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++){ const i = y*W + x; if (D[i])
+  D[i] = Math.min(D[i], D[i - 1] + 1, D[i - W] + 1, D[i - W - 1] + q, D[i - W + 1] + q); }
+ for (let y = H - 2; y > 0; y--) for (let x = W - 2; x > 0; x--){ const i = y*W + x; if (D[i])
+  D[i] = Math.min(D[i], D[i + 1] + 1, D[i + W] + 1, D[i + W + 1] + q, D[i + W - 1] + q); }
+ return D;
+}
+// icing decorations that follow the badge outline a little way in: dots, a wave or a second line
+function rimDeco(x, A, W, H, s, style, avoid){
+ if (style === 'line') return;
+ const inA = q => { const i = (q[1] | 0)*W + (q[0] | 0); return A[i] >= .5; };
+ const skip = q => !inA(q) || (avoid && q[0] > avoid[0] && q[0] < avoid[0] + avoid[2] && q[1] > avoid[1] && q[1] < avoid[1] + avoid[3]);
+ const d = (style === 'dots' ? 1.35 : style === 'wave' ? 1.7 : 2.1)*s, step = (style === 'dots' ? 2.2 : .5)*s;
+ for (const lp of march(A, W, H)){
+  const n = lp.length, cum = [0];
+  for (let i = 1; i <= n; i++){ const a = lp[i - 1], b = lp[i % n]; cum[i] = cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  const P = cum[n]; if (P < 15*s) continue;
+  const cnt = Math.max(8, Math.round(P/step)), sp = P/cnt, pts = [];
+  for (let k = 0, j = 0; k < cnt; k++){ const t = k*sp; while (cum[j + 1] < t) j++;
+   const a = lp[j], b = lp[(j + 1) % n], u = (t - cum[j])/((cum[j + 1] - cum[j]) || 1); pts.push([a[0] + (b[0] - a[0])*u, a[1] + (b[1] - a[1])*u]); }
+  const K = Math.max(1, Math.round(1.2*s/sp));
+  const out = pts.map((p, k) => { const a = pts[(k - K + cnt) % cnt], b = pts[(k + K) % cnt];
+   let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+   const dd = style === 'wave' ? d + .9*s*Math.sin(TAU*k*sp/(4.5*s)) : d;
+   return [p[0] - ty*dd, p[1] + tx*dd]; });
+  if (style === 'dots'){ for (const q of out) if (!skip(q)){ x.beginPath(); x.arc(q[0], q[1], .6*s, 0, TAU); x.fill(); } }
+  else {
+   x.lineWidth = (style === 'wave' ? .8 : .65)*s; x.beginPath(); let pen = false;
+   for (const q of out.concat([out[0]])){ if (skip(q)){ pen = false; continue; } pen ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); pen = true; }
+   x.stroke();
+   if (style === 'double'){ // stitch ties from the edge to the inner line, so the line is one piece with the border
+    const every = Math.max(1, Math.round(6*s/sp)); x.lineWidth = .65*s;
+    for (let k = 0; k < cnt; k += every){ const q = out[k]; if (skip(q)) continue; x.beginPath(); x.moveTo(pts[k][0] + (q[0] - pts[k][0])*.2, pts[k][1] + (q[1] - pts[k][1])*.2); x.lineTo(q[0], q[1]); x.stroke(); }
+   }
+  }
+ }
+}
+// remove crumbs smaller than minPx pixels (too small to print once decorations are trimmed)
+function dropSpecks(M, W, H, minPx){
+ const lab = new Int32Array(W*H).fill(-1), q = new Int32Array(W*H);
+ for (let i = 0; i < M.length; i++){
+  if (M[i] < .5 || lab[i] >= 0) continue;
+  let qh = 0, qt = 0; q[qt++] = i; lab[i] = i;
+  while (qh < qt){ const c = q[qh++], x = c % W;
+   for (const n of [x > 0 ? c - 1 : -1, x < W - 1 ? c + 1 : -1, c - W, c + W]) if (n >= 0 && n < M.length && M[n] >= .5 && lab[n] < 0){ lab[n] = i; q[qt++] = n; } }
+  if (qt < minPx) for (let k = 0; k < qt; k++){ const c = q[k]; M[c] = 0; for (const n of [c - 1, c + 1, c - W, c + W]) if (n >= 0 && n < M.length && M[n] < .5) M[n] = 0; }
+ }
+}
+function drawBadge(x, kind, B, cx, cy, S, grow){
+ drawCharm(x, kind, cx, cy, S, grow);
+ if (!B.solid) return;
+ x.save(); x.translate(cx + S/2, cy + S/2); x.rotate((+st.rot || 0)*Math.PI/180); x.translate(-S/2, -S/2); x.scale(S/100, S/100);
+ const p = new Path2D(B.solid); x.fill(p); if (grow > 0){ x.lineWidth = 2*grow*100/S; x.stroke(p); }
+ x.restore();
+}
+function layoutBadge(s){
+ const F = FONTS.find(f => f.id === st.font) || FONTS[0], B = BADGE[st.charm], kind = st.charm;
+ const th = (+st.rot || 0)*Math.PI/180, co = Math.cos(th), si = Math.sin(th);
+ const S = st.badge*s, E = S*(Math.abs(co) + Math.abs(si));
+ const bd = st.border*s, bw = st.bold*s, hr = st.hole/2*s, R = hr + 3*s;
+ const rot = (u, v) => { const x = (u - 50)*S/100, y = (v - 50)*S/100; return [x*co - y*si, x*si + y*co]; };
+ const name = st.name.trim();
+ const pc = document.createElement('canvas').getContext('2d');
+ pc.font = `${F.w} 200px "${F.fam}", cursive`;
+ const m = name ? pc.measureText(name) : null;
+ // ring hangs from the badge's attach point, turned with the charm
+ const ang = (B.at[2] ?? -90)*Math.PI/180 + th;
+ const [ax, ay] = rot(B.at[0], B.at[1]);
+ const rx = ax + .7*R*Math.cos(ang), ry = ay + .7*R*Math.sin(ang);
+ // the name stays level, sized to fit the turned name area
+ const [bcx, bcy] = rot(B.box[0] + B.box[2]/2, B.box[1] + B.box[3]/2);
+ const bwid = B.box[2]*S/100, bh = B.box[3]*S/100;
+ let font = '', abl = 0, tw = 0, asc = 0, desc = 0;
+ if (m){
+  const w0 = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h0 = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  const ac = Math.abs(co), as = Math.abs(si), a = w0/h0;
+  let k;
+  if (st.fit) k = Math.min((bwid - 2*bw)/(a*ac + as), (bh - 2*bw)/(a*as + ac))/h0;
+  else k = st.height*s/(pc.measureText('H').actualBoundingBoxAscent || 140);   // chosen size: may spill past the charm
+  font = `${F.w} ${200*k}px "${F.fam}", cursive`;
+  abl = m.actualBoundingBoxLeft*k; tw = w0*k; asc = m.actualBoundingBoxAscent*k; desc = m.actualBoundingBoxDescent*k;
+ }
+ const tl = bcx - tw/2, tt = bcy - (asc + desc)/2;
+ const minX = Math.min(-E/2, rx - R, m ? tl : Infinity), maxX = Math.max(E/2, rx + R, m ? tl + tw : -Infinity);
+ const minY = Math.min(-E/2, ry - R, m ? tt : Infinity), maxY = Math.max(E/2, ry + R, m ? tt + asc + desc : -Infinity);
+ const pad = bd + bw + 8, Ox = pad - minX, Oy = pad - minY;
+ const W = Math.ceil(maxX - minX + 2*pad), H = Math.ceil(maxY - minY + 2*pad);
+ const cx = Ox - S/2, cy = Oy - S/2, tx = Ox + tl + abl, tby = Oy + tt + asc;
+ const ring = {x:Ox + rx, y:Oy + ry, R, hr, inset:.8*s, bx:Ox + ax - .6*R*Math.cos(ang), by:Oy + ay - .6*R*Math.sin(ang)};
+ const text = (x, grow) => { if (!m) return; x.font = font; x.fillText(name, tx, tby); if (grow > 0){ x.lineWidth = 2*grow; x.strokeText(name, tx, tby); } };
+ return {W, H, s, ring,
+  baseMask(){ return paint(W, H, x => { drawBadge(x, kind, B, cx, cy, S, bd); text(x, bd + bw); ringAndHole(x, ring, 'base'); }); },
+  textMask(){
+   const A = paint(W, H, x => drawBadge(x, kind, B, cx, cy, S, 0));
+   const D = insideDist(A, W, H), edge = (st.rim === 'line' ? 1.3 : .8)*s;
+   const T = paint(W, H, x => { text(x, bw); ringAndHole(x, ring, 'raised'); });
+   // decorations and the icing border run up to the name and stop 1 mm short of it, as if the name sits on top
+   const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null); rimDeco(x, A, W, H, s, st.rim, null); });
+   const Hm = m ? paint(W, H, x => text(x, bw + s)) : null;
+   for (let i = 0; i < Dc.length; i++){
+    const r = Math.max(A[i]*Math.max(0, Math.min(1, edge + .5 - D[i])), Dc[i]*A[i]);
+    Dc[i] = Hm ? r*(1 - Hm[i]) : r;
+   }
+   dropSpecks(Dc, W, H, 2.2*s*s);
+   for (let i = 0; i < T.length; i++) if (Dc[i] > T[i]) T[i] = Dc[i];
+   return T;
+  }};
+}
+function raster(L, grow, withRing){
+ const c = document.createElement('canvas'); c.width = L.W; c.height = L.H;
+ const x = c.getContext('2d', {willReadFrequently:true});
+ x.fillStyle = x.strokeStyle = '#000'; x.lineJoin = x.lineCap = 'round'; x.textBaseline = 'alphabetic';
+ L.draw(x, grow, !withRing);
+ ringAndHole(x, L.ring, withRing ? 'base' : 'raised');
+ const d = x.getImageData(0, 0, L.W, L.H).data, A = new Float32Array(L.W*L.H);
+ for (let i = 0; i < A.length; i++) A[i] = d[i*4 + 3]/255;
+ return A;
+}
+
+/* ---------- join raised islands into one piece ---------- */
+// Prim-style: from the biggest raised part, search across the base for the nearest separate part,
+// lay a 1 mm bridge along that shortest route, and repeat until every part is connected.
+function joinParts(T, Bm, W, H, s){
+ const once = joinPass(T, Bm, W, H, s, 2);
+ return once.left > 0 ? joinPass(once.out, Bm, W, H, s, 1).out : once.out;
+}
+function joinPass(T, Bm, W, H, s, f){
+ const w = Math.floor(W/f), h = Math.floor(H/f), N = w*h;
+ const inT = new Uint8Array(N), ok = new Uint8Array(N);
+ for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+  let t = 0, b = 1;
+  for (let dy = 0; dy < f; dy++) for (let dx = 0; dx < f; dx++){ const i = (y*f + dy)*W + x*f + dx; t += T[i]; if (Bm[i] < b) b = Bm[i]; }
+  t /= f*f; inT[y*w + x] = t >= .5; ok[y*w + x] = b >= .5 || t >= .5;
+ }
+ const comp = new Int32Array(N).fill(-1), sizes = [], q = new Int32Array(N);
+ const nb = [-1, 1, -w, w, -w - 1, -w + 1, w - 1, w + 1];
+ for (let i = 0; i < N; i++){
+  if (!inT[i] || comp[i] >= 0) continue;
+  const id = sizes.length; let qh = 0, qt = 0; q[qt++] = i; comp[i] = id;
+  while (qh < qt){ const c = q[qh++], cx = c % w;   // 4-connected: parts touching only at a corner count as separate
+   for (let k = 0; k < 4; k++){ const n = c + nb[k], nx = n % w; if (n < 0 || n >= N || Math.abs(nx - cx) > 1 || !inT[n] || comp[n] >= 0) continue; comp[n] = id; q[qt++] = n; } }
+  sizes.push(qt);
+ }
+ if (sizes.length < 2) return {out:T, left:0};
+ const root = sizes.indexOf(Math.max(...sizes)), linked = new Uint8Array(sizes.length); linked[root] = 1;
+ const par = new Int32Array(N), seen = new Uint8Array(N), paths = []; let unreached = 0;
+ for (let left = sizes.length - 1; left > 0; left--){
+  seen.fill(0); let qh = 0, qt = 0, hit = -1, from = -1;
+  for (let i = 0; i < N; i++) if (comp[i] >= 0 && linked[comp[i]]){ seen[i] = 1; par[i] = -1; q[qt++] = i; }
+  search: while (qh < qt){ const c = q[qh++], cx = c % w;
+   for (const d of nb){ const n = c + d, nx = n % w;
+    if (n < 0 || n >= N || Math.abs(nx - cx) > 1 || seen[n] || !ok[n]) continue;
+    if (comp[n] >= 0 && !linked[comp[n]]){ hit = n; from = c; break search; }
+    seen[n] = 1; par[n] = c; q[qt++] = n; } }
+  if (hit < 0){ unreached = left; break; }  // nothing else reachable over the base
+  const id = comp[hit]; linked[id] = 1;
+  const path = [hit]; for (let c = from; c >= 0; c = par[c]){ path.push(c); if (comp[c] >= 0 && comp[c] !== id && linked[comp[c]] && par[c] < 0) break; }
+  for (const c of path) if (comp[c] < 0) comp[c] = root;
+  paths.push(path.map(c => [(c % w)*f + f/2, Math.floor(c/w)*f + f/2]));
+ }
+ const Bg = paint(W, H, x => { x.lineWidth = 1.15*s; paths.forEach((P, k) => drawBridge(x, P, Bm, W, H, k, f)); });
+ const out = new Float32Array(T.length);
+ for (let i = 0; i < T.length; i++) out[i] = Math.max(T[i], Math.min(Bg[i], Bm[i]));
+ return {out, left: f > 1 ? 1 : unreached};
+}
+// a bridge drawn as a gentle arc (or a smooth spline when it has to bend round something), kept on the base
+function drawBridge(x, P, Bm, W, H, k, f){
+ const onBase = (px, py) => { const i = Math.round(py)*W + Math.round(px); return px >= 0 && py >= 0 && px < W && py < H && Bm[i] >= .5; };
+ const Q = P.length > 2 ? simplifyOpen(P, f*1.2) : P.slice();
+ if (Q.length === 1) Q.push([Q[0][0] + .5, Q[0][1]]);
+ const a = Q[0], b = Q[Q.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+ x.beginPath(); x.moveTo(a[0], a[1]);
+ if (Q.length === 2){
+  const nx = -(b[1] - a[1])/L, ny = (b[0] - a[0])/L, sg = k % 2 ? 1 : -1;
+  for (const bulge of [.3*sg, -.3*sg, .16*sg, -.16*sg, 0]){
+   const cx = (a[0] + b[0])/2 + nx*bulge*L, cy = (a[1] + b[1])/2 + ny*bulge*L;
+   let fine = true;
+   for (let i = 1; i < 24 && fine; i++){ const t = i/24, u = 1 - t; fine = onBase(u*u*a[0] + 2*u*t*cx + t*t*b[0], u*u*a[1] + 2*u*t*cy + t*t*b[1]); }
+   if (fine || bulge === 0){ x.quadraticCurveTo(cx, cy, b[0], b[1]); break; }
+  }
+ } else {
+  for (let i = 0; i < Q.length - 1; i++){ // Catmull-Rom through the route
+   const p0 = Q[Math.max(0, i - 1)], p1 = Q[i], p2 = Q[i + 1], p3 = Q[Math.min(Q.length - 1, i + 2)];
+   x.bezierCurveTo(p1[0] + (p2[0] - p0[0])/6, p1[1] + (p2[1] - p0[1])/6, p2[0] - (p3[0] - p1[0])/6, p2[1] - (p3[1] - p1[1])/6, p2[0], p2[1]);
+  }
+ }
+ x.stroke();
+}
+function simplifyOpen(P, tol){
+ const keep = new Uint8Array(P.length); keep[0] = keep[P.length - 1] = 1;
+ const st2 = [[0, P.length - 1]];
+ while (st2.length){ const [a, b] = st2.pop(); let md = -1, mi = -1;
+  for (let i = a + 1; i < b; i++){ const d = segDist(P[i], P[a], P[b]); if (d > md){ md = d; mi = i; } }
+  if (md > tol){ keep[mi] = 1; st2.push([a, mi], [mi, b]); } }
+ return P.filter((_, i) => keep[i]);
+}
+
+/* ---------- marching squares -> polygons ---------- */
+// loops are reversed after flipping y so outer loops run counter-clockwise and holes clockwise.
+const T = 0, Rr = 1, B = 2, Lf = 3;
+const CASES = {1:[[Lf,B]],2:[[B,Rr]],3:[[Lf,Rr]],4:[[Rr,T]],6:[[B,T]],7:[[Lf,T]],8:[[T,Lf]],9:[[T,B]],11:[[T,Rr]],12:[[Rr,Lf]],13:[[Rr,B]],14:[[B,Lf]]};
+function march(A, W, H){
+ const v = (x, y) => A[y*W + x], NH = (W + 1)*(H + 1), th = .5;
+ const seg = new Map();
+ const edge = (e, x, y) => {
+  if (e === B){ e = T; y++; } else if (e === Rr){ e = Lf; x++; }
+  if (e === T){ const a = v(x, y), b = v(x + 1, y); return [y*(W + 1) + x, x + (th - a)/(b - a), y]; }
+  const a = v(x, y), b = v(x, y + 1); return [NH + y*(W + 1) + x, x, y + (th - a)/(b - a)];
+ };
+ for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++){
+  const c = (v(x, y) >= th)*8 | (v(x + 1, y) >= th)*4 | (v(x + 1, y + 1) >= th)*2 | (v(x, y + 1) >= th);
+  if (c === 0 || c === 15) continue;
+  let list = CASES[c];
+  if (c === 5 || c === 10){
+   const mid = (v(x, y) + v(x + 1, y) + v(x + 1, y + 1) + v(x, y + 1))/4 >= th;
+   list = c === 5 ? (mid ? [[Lf,T],[Rr,B]] : [[Lf,B],[Rr,T]]) : (mid ? [[T,Rr],[B,Lf]] : [[T,Lf],[B,Rr]]);
+  }
+  for (const [e1, e2] of list){ const a = edge(e1, x, y), b = edge(e2, x, y); seg.set(a[0], {to:b[0], x:a[1], y:a[2], used:0}); }
+ }
+ const loops = [];
+ for (const [k0, s0] of seg){
+  if (s0.used) continue;
+  const lp = []; let k = k0;
+  for (;;){ const s = seg.get(k); if (!s || s.used) break; s.used = 1; lp.push([s.x, s.y]); k = s.to; }
+  if (lp.length >= 3) loops.push(lp);
+ }
+ return loops;
+}
+const area = P => { let a = 0; for (let i = 0, n = P.length; i < n; i++){ const p = P[i], q = P[(i + 1) % n]; a += p[0]*q[1] - q[0]*p[1]; } return a/2; };
+function segDist(p, a, b){
+ const dx = b[0] - a[0], dy = b[1] - a[1], l = dx*dx + dy*dy;
+ let t = l ? ((p[0] - a[0])*dx + (p[1] - a[1])*dy)/l : 0; t = Math.max(0, Math.min(1, t));
+ return Math.hypot(p[0] - a[0] - t*dx, p[1] - a[1] - t*dy);
+}
+function simplify(P, tol){
+ const n = P.length; if (n < 8) return P;
+ let far = 0, fd = -1;
+ for (let i = 1; i < n; i++){ const d = (P[i][0] - P[0][0])**2 + (P[i][1] - P[0][1])**2; if (d > fd){ fd = d; far = i; } }
+ const keep = new Uint8Array(n); keep[0] = keep[far] = 1;
+ const stack = [[0, far], [far, n]];
+ while (stack.length){
+  const [a, b] = stack.pop(); let md = -1, mi = -1;
+  for (let i = a + 1; i < b; i++){ const d = segDist(P[i], P[a], P[b % n]); if (d > md){ md = d; mi = i; } }
+  if (md > tol){ keep[mi] = 1; stack.push([a, mi], [mi, b]); }
+ }
+ return P.filter((_, i) => keep[i]);
+}
+function inside(pt, P){
+ let c = false;
+ for (let i = 0, j = P.length - 1; i < P.length; j = i++){
+  const a = P[i], b = P[j];
+  if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0])*(pt[1] - a[1])/(b[1] - a[1]) + a[0]) c = !c;
+ }
+ return c;
+}
+function shapes(A, W, H, res){
+ const outers = [], holes = [];
+ for (const lp of march(A, W, H)){
+  const P = simplify(lp.map(p => [p[0]*res, (H - p[1])*res]).reverse(), .025);
+  if (P.length < 3) continue;
+  const a = area(P);
+  if (Math.abs(a) < .02) continue;
+  (a > 0 ? outers : holes).push({P, a:Math.abs(a), holes:[]});
+ }
+ for (const h of holes){
+  let best = null;
+  for (const o of outers) if (o.a > h.a && (!best || o.a < best.a) && inside(h.P[0], o.P)) best = o;
+  if (best) best.holes.push(h.P);
+ }
+ return outers;
+}
+
+/* ---------- extrusion and STL ---------- */
+function extrude(outers, z0, z1, out){
+ const tri = (a, b, c) => out.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+ for (const o of outers){
+  const all = [o.P, ...o.holes];
+  const pts = all.flat();
+  const faces = THREE.ShapeUtils.triangulateShape(o.P.map(p => new THREE.Vector2(p[0], p[1])), o.holes.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))));
+  for (let [a, b, c] of faces){
+   const A = pts[a], Bq = pts[b], C = pts[c];
+   if ((Bq[0] - A[0])*(C[1] - A[1]) - (Bq[1] - A[1])*(C[0] - A[0]) < 0){ const t = b; b = c; c = t; }
+   const p = i => pts[i];
+   tri([p(a)[0], p(a)[1], z1], [p(b)[0], p(b)[1], z1], [p(c)[0], p(c)[1], z1]);
+   tri([p(a)[0], p(a)[1], z0], [p(c)[0], p(c)[1], z0], [p(b)[0], p(b)[1], z0]);
+  }
+  for (const L of all){
+   for (let i = 0, n = L.length; i < n; i++){
+    const a = L[i], b = L[(i + 1) % n];
+    tri([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1]);
+    tri([a[0], a[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]);
+   }
+  }
+ }
+ return out;
+}
+function stl(tris){
+ const n = tris.length/9, buf = new ArrayBuffer(84 + n*50), dv = new DataView(buf);
+ const head = 'Christmas name keychain';
+ for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
+ dv.setUint32(80, n, true);
+ let o = 84;
+ for (let i = 0; i < tris.length; i += 9){
+  const ux = tris[i+3] - tris[i], uy = tris[i+4] - tris[i+1], uz = tris[i+5] - tris[i+2];
+  const vx = tris[i+6] - tris[i], vy = tris[i+7] - tris[i+1], vz = tris[i+8] - tris[i+2];
+  let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx; const l = Math.hypot(nx, ny, nz) || 1;
+  dv.setFloat32(o, nx/l, true); dv.setFloat32(o + 4, ny/l, true); dv.setFloat32(o + 8, nz/l, true); o += 12;
+  for (let k = 0; k < 9; k++){ dv.setFloat32(o, tris[i + k], true); o += 4; }
+  dv.setUint16(o, 0, true); o += 2;
+ }
+ return buf;
+}
+
+/* ---------- 3D preview ---------- */
+const view = $('view'), stage = $('stage');
+let renderer = null, scene, camera, group, baseMesh, textMesh, dist = 120, rotX = -.3, rotY = -.15;
+if (window.THREE){
+ renderer = new THREE.WebGLRenderer({canvas:view, antialias:true, alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+ scene = new THREE.Scene();
+ camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+ scene.add(new THREE.HemisphereLight(0xffffff, 0x223322, .75));
+ const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(-60, 120, 160); scene.add(sun);
+ const rim = new THREE.DirectionalLight(0xf3c34b, .3); rim.position.set(100, -60, 40); scene.add(rim);
+ group = new THREE.Group(); scene.add(group);
+ baseMesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({roughness:.5, metalness:0}));
+ textMesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({roughness:.45, metalness:0}));
+ group.add(baseMesh, textMesh);
+ $('busy').textContent = '';
+} else $('busy').textContent = 'The 3D preview could not load, but downloads still work.';
+
+function render(){
+ if (!renderer) return;
+ group.rotation.set(rotX, rotY, 0);
+ camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
+ renderer.render(scene, camera);
+}
+const ro = new ResizeObserver(() => {
+ if (!renderer) return;
+ const w = stage.clientWidth, h = stage.clientHeight;
+ renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); render();
+});
+ro.observe(stage);
+let drag = null;
+stage.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => {
+ if (!drag) return;
+ rotY += (e.clientX - drag[0])*.01; rotX = Math.max(-1.5, Math.min(1.5, rotX + (e.clientY - drag[1])*.01));
+ drag = [e.clientX, e.clientY]; render();
+});
+stage.addEventListener('pointerup', () => drag = null);
+stage.addEventListener('pointercancel', () => drag = null);
+stage.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(20, Math.min(1200, dist*(1 + Math.sign(e.deltaY)*.1))); render(); }, {passive:false});
+
+function setGeom(mesh, tris, cx, cy){
+ const g = new THREE.BufferGeometry();
+ g.setAttribute('position', new THREE.Float32BufferAttribute(tris, 3));
+ g.translate(-cx, -cy, 0); g.computeVertexNormals();
+ mesh.geometry.dispose(); mesh.geometry = g;
+}
+
+/* ---------- build ---------- */
+let model = null, job = 0;
+async function build(){
+ const my = ++job;
+ const F = FONTS.find(f => f.id === st.font) || FONTS[0];
+ try { await document.fonts.load(`${F.w} 100px "${F.fam}"`, st.name || 'H'); } catch (e) {}
+ if (my !== job) return;
+ let L = layout(10);
+ if (!L){ model = null; $('dims').textContent = 'Type a name or pick a charm'; setButtons(); return; }
+ if (L.W > 2600) L = layout(10*2600/L.W);
+ const res = 1/L.s;
+ const bA = L.baseMask ? L.baseMask() : raster(L, (st.border + st.bold)*L.s, true);
+ let tA = L.textMask ? L.textMask() : raster(L, st.bold*L.s, false);
+ if (st.join) tA = joinParts(tA, bA, L.W, L.H, L.s);
+ const bS = shapes(bA, L.W, L.H, res), tS = shapes(tA, L.W, L.H, res);
+ const base = +st.base, top = base + +st.raise;
+ const bT = extrude(bS, 0, base, []), tT = extrude(tS, base, top, []);
+ let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+ for (let i = 0; i < bT.length; i += 3){ x0 = Math.min(x0, bT[i]); x1 = Math.max(x1, bT[i]); y0 = Math.min(y0, bT[i+1]); y1 = Math.max(y1, bT[i+1]); }
+ model = {bS, tS, bT, tT, base, top};
+ $('dims').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${top.toFixed(1)} mm`;
+ $('pauseTip').textContent = `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) so the letters print in a second colour.`;
+ if (renderer){
+  setGeom(baseMesh, bT, (x0 + x1)/2, (y0 + y1)/2); setGeom(textMesh, tT, (x0 + x1)/2, (y0 + y1)/2);
+  group.position.z = -top/2;
+  baseMesh.material.color.set(st.cBase); textMesh.material.color.set(st.cText);
+  const fit = Math.max((x1 - x0)/(camera.aspect || 1), y1 - y0);
+  dist = fit/(2*Math.tan(camera.fov*Math.PI/360))*1.3;
+  render();
+ }
+ setButtons();
+}
+function setButtons(){ for (const id of ['dlAll', 'dlBase', 'dlText']) $(id).disabled = !model; }
+
+let timer = 0;
+function changed(now){
+ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+ syncUI(); clearTimeout(timer); timer = setTimeout(build, now ? 0 : 180);
+}
+
+$('name').addEventListener('input', e => { st.name = e.target.value; changed(); });
+for (const s of SLIDERS) $(s.id).addEventListener('input', e => { st[s.id] = +e.target.value; if (s.id === 'height' && st.mode === 'inside') st.fit = false; changed(); });
+$('form').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ if (b.dataset.font){ st.font = b.dataset.font; changed(true); }
+ else if (b.dataset.charm){ st.charm = b.dataset.charm; changed(true); }
+ else if (b.id === 'fit'){ st.fit = !st.fit; changed(true); }
+ else if (b.id === 'join'){ st.join = !st.join; changed(true); }
+ else if (b.dataset.rim){ st.rim = b.dataset.rim; changed(true); }
+ else if (b.dataset.mode){ st.mode = b.dataset.mode; if (st.mode === 'inside' && !BADGE[st.charm]) st.charm = 'ornament'; changed(true); }
+ else if (b.dataset.side){ st.side = b.dataset.side; changed(true); }
+ else if (b.dataset.pair){ [st.cBase, st.cText] = PAIRS[b.dataset.pair]; recolor(); }
+});
+function recolor(){
+ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+ syncUI();
+ if (renderer){ baseMesh.material.color.set(st.cBase); textMesh.material.color.set(st.cText); render(); }
+}
+$('cBase').addEventListener('input', e => { st.cBase = e.target.value; recolor(); });
+$('cText').addEventListener('input', e => { st.cText = e.target.value; recolor(); });
+$('reset').addEventListener('click', () => { st = {...DEF}; rotX = -.55; rotY = -.25; changed(true); });
+$('form').addEventListener('submit', e => e.preventDefault());
+
+/* ---------- downloads ---------- */
+const dlP = window.claude && window.claude.use ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : null;
+const say = t => $('status').textContent = t;
+const fileBase = () => (st.name.trim() || st.charm).replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'keychain';
+async function save(filename, tris){
+ const data = new Blob([stl(tris)]);
+ if (dlP){
+  const dl = await dlP;
+  if (!dl){ say('Downloading isn’t available in this view. Open the page in Claude to save the STL.'); return; }
+  try { await dl.save({filename, data}); say(`Saved ${filename}`); }
+  catch (e){ say(e && e.code === 'declined' ? 'Download cancelled.' : e && e.code === 'rate_limited' ? 'A download is already waiting for you to confirm.' : 'The STL could not be saved here.'); }
+  return;
+ }
+ const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename;
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+ say(`Saved ${filename}`);
+}
+$('dlAll').addEventListener('click', () => {
+ if (!model) return;
+ // letters sink 0.2 mm into the base so the two shells overlap and slice as one solid
+ save(`${fileBase()}-keychain.stl`, model.bT.concat(extrude(model.tS, model.base - .2, model.top, [])));
+});
+$('dlBase').addEventListener('click', () => model && save(`${fileBase()}-base.stl`, model.bT));
+$('dlText').addEventListener('click', () => model && save(`${fileBase()}-letters.stl`, model.tT));
+
+syncUI();
+build();
+document.fonts.ready.then(() => { syncUI(); build(); });
+}
+</script>
+</body>
+</html>
