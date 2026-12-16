@@ -1,14 +1,21 @@
-# Christmas name keychain
+# Name keychain studio
 
-A browser tool for designing 3D-printable Christmas name keychains and downloading them as STL files.
+Design a two-colour 3D-printable name keychain in your browser and download the STL.
 
-**Open it:** https://d4nialfn.github.io/christmas-name-keychain/
+**Website:** https://d4nialfn.github.io/christmas-name-keychain/
 
-## What it does
+## Styles
 
-- Type a name, pick one of 8 lettering fonts, and add a festive charm beside the name, or set the name inside a round badge (bauble, snow globe, tree, wreath, snowflake medallion or cookie).
-- Adjust letter height, base thickness, letter raise, border, ring hole size, boldness, charm size, badge height and charm rotation.
-- Everything prints in two filament colours: the base, and the raised letters and details.
-- **Download STL** saves the whole keychain. **Base only** and **Letters only** save the two colours separately. With *Join raised parts into one piece* on, the letters file is a single connected part.
+- **Charm on name** – a script name with a charm on the first letter: Santa hat, crown, bow, party hat, heart, daisy, star or graduation cap, with a hanging tab on top.
+- **Vertical name** – bubble letters reading top to bottom, capped by a flower, heart, star, butterfly, bow or snowflake that carries the key ring.
+- **Name in a shape** – candy cane, gingerbread person, leafy bauble, scribble tree, heart or flower, with an optional edge decoration.
+- **Bold name tag** – chunky varsity letters on an outlined base.
 
-Everything runs in the browser; nothing is uploaded. The page loads its fonts from Google Fonts and three.js from cdnjs, so it needs an internet connection.
+## Features
+
+- Nine fonts, colour presets or your own two colours, and sliders for size and thickness
+- Live 3D preview
+- Download the whole keychain, or the base and raised layers separately for multi-colour printers
+- The raised colour can be joined into one piece so it lines up easily when printed apart
+
+Everything runs in the browser; nothing is uploaded.

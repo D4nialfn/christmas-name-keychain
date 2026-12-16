@@ -3,33 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas name keychain</title>
-<meta name="claude:search" content="A designer for 3D-printable Christmas name keychains. Type a name, pick a lettering font, add a festive charm such as a star, tree, snowflake, candy cane, bauble, wreath, snowman, gift, Santa hat, bell, holly, stocking, mitten, gingerbread man, reindeer or candle, with filled colour areas and carved details, joined to the letters or with the name set inside a round bauble, snow globe, tree, wreath, snowflake medallion or cookie badge with icing borders and a name that auto-fits or takes a chosen size, rotated to any angle, tune the size and thickness, and download a print-ready STL file. A live 3D preview on a pine-green, snowy stage shows the raised letters on an outlined base with a key ring hole, printed in two filament colours, with the raised colour joined into one piece for easy lining up.">
+<title>Name keychain studio</title>
+<meta name="claude:search" content="A designer for 3D-printable two-colour name keychains in four styles: a script name with a charm such as a Santa hat, crown, bow, party hat, heart, daisy, star or graduation cap perched on the first letter; a vertical bubble-letter name capped by a flower, heart, star, butterfly, bow or snowflake that carries the key ring; a name inside a shape such as a striped candy cane, gingerbread person, leafy bauble, scribble tree, heart or flower; and a bold outlined varsity name tag. Pick fonts and colours, tune sizes, preview in 3D and download print-ready STL files">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Graduate&family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b2e22;--deep:#071f17;--card:#0f3b2c;--ink:#fbf7ef;--soft:#c3d8cb;--red:#d0142f;--gold:#f3c34b;--line:#2b5c49}
+:root{color-scheme:dark;--bg:#1d1a26;--deep:#14121b;--card:#26222f;--ink:#fbf7ef;--soft:#cdc6d9;--red:#e2456b;--gold:#f3c34b;--line:#3b3549}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{padding-top:26px}
 header div,main,footer>div{max-width:1240px;margin:0 auto}
-h1{font:700 clamp(34px,5vw,50px)/1.05 "Mountains of Christmas",Georgia,serif;margin:0 0 6px}
+h1{font:400 clamp(34px,5vw,50px)/1.05 "Lilita One",Nunito,sans-serif;margin:0 0 6px}
 header p{margin:0;color:var(--soft);max-width:62ch}
 main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;padding-top:20px;padding-bottom:36px}
 @media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;border-radius:22px;overflow:hidden;height:clamp(340px,62vh,620px);touch-action:none;cursor:grab;
- background:
- radial-gradient(circle at 12% 18%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 78% 12%,#fff8 0 3px,#0000 4px),
- radial-gradient(circle at 34% 8%,#fff6 0 2px,#0000 3px),radial-gradient(circle at 90% 40%,#fff7 0 2px,#0000 3px),
- radial-gradient(circle at 6% 62%,#fff6 0 3px,#0000 4px),radial-gradient(circle at 60% 22%,#fff5 0 2px,#0000 3px),
- radial-gradient(circle at 47% 90%,#fff3 0 2px,#0000 3px),radial-gradient(circle at 85% 78%,#fff5 0 3px,#0000 4px),
- radial-gradient(ellipse at 50% 110%,#f3c34b33,#0000 60%),linear-gradient(#155440,#0a2a1f)}
+ background:radial-gradient(ellipse at 50% 115%,#f3c34b2e,#0000 60%),radial-gradient(circle at 15% 10%,#e2456b22,#0000 40%),linear-gradient(#2c2739,#16141d)}
 .stage:active{cursor:grabbing}
 #view{width:100%;height:100%;display:block}
-.dims{position:absolute;left:16px;bottom:14px;margin:0;font-weight:800;font-size:15px;background:#071f17cc;padding:6px 12px;border-radius:999px}
+.dims{position:absolute;left:16px;bottom:14px;margin:0;font-weight:800;font-size:15px;background:#14121bcc;padding:6px 12px;border-radius:999px}
 .hint{position:absolute;right:16px;bottom:14px;margin:0;font-size:14px;color:var(--soft)}
 [hidden]{display:none!important}
 #busy{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--soft);pointer-events:none}
@@ -41,7 +36,8 @@ input[type=text]{width:100%;min-height:52px;font:800 20px Nunito,sans-serif;padd
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
 .chips button:disabled{opacity:.35;cursor:default}
-.chips button[aria-pressed=true]{border-color:var(--gold);background:#1a5540}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:#3a3150}
+.styles button{font-size:15px;font-weight:800;min-height:52px}
 .chips canvas{width:30px;height:30px}
 .fonts button{font-size:22px;line-height:1;padding:6px 14px;max-width:100%;overflow:hidden;white-space:nowrap}
 .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 20px}
@@ -59,7 +55,7 @@ input[type=color]{width:48px;height:48px;border:2px solid var(--line);border-rad
 .btn:disabled{opacity:.5;cursor:default}
 #status{min-height:1.5em;margin:0;color:var(--gold);font-weight:800}
 footer{background:var(--deep);padding-block:30px 40px}
-footer h2{font:700 30px/1.1 "Mountains of Christmas",Georgia,serif;margin:0 0 14px}
+footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
 .steps b{display:block;color:var(--gold)}
 .steps span{color:var(--soft)}
@@ -67,8 +63,8 @@ footer h2{font:700 30px/1.1 "Mountains of Christmas",Georgia,serif;margin:0 0 14
 </head>
 <body>
 <header class="band"><div>
- <h1>Christmas name keychain</h1>
- <p>Type a name, choose the lettering and a festive charm, then download a print-ready STL.</p>
+ <h1>Name keychain studio</h1>
+ <p>Pick a style, type a name, choose a charm and two colours, then download a print-ready STL.</p>
 </div></header>
 
 <main class="band">
@@ -80,33 +76,28 @@ footer h2{font:700 30px/1.1 "Mountains of Christmas",Georgia,serif;margin:0 0 14
  </section>
 
  <form class="panel" id="form" autocomplete="off">
+  <fieldset><legend>Style</legend><div class="chips styles" id="styles"></div></fieldset>
   <fieldset>
    <label for="name">Name</label>
    <input type="text" id="name" maxlength="20" value="Debbie">
   </fieldset>
   <fieldset><legend>Lettering</legend><div class="chips fonts" id="fonts"></div></fieldset>
-  <fieldset><legend>Charm</legend>
-   <div class="chips" id="modes">
-    <button type="button" data-mode="beside">Charm beside name</button>
-    <button type="button" data-mode="inside">Name inside charm</button>
-   </div>
+  <fieldset id="charmset"><legend id="charmLegend">Charm</legend>
    <div class="chips" id="charms"></div>
-   <div class="chips" id="fitrow"><button type="button" id="fit">Fit name inside charm</button></div>
-   <div class="chips" id="rims" aria-label="Icing border">
-    <button type="button" data-rim="dots">Dotted icing</button>
-    <button type="button" data-rim="wave">Wavy icing</button>
+   <div class="chips" id="fitrow"><button type="button" id="fit">Fit name inside shape</button></div>
+   <div class="chips" id="rims" aria-label="Edge decoration">
+    <button type="button" data-rim="line">Inner line</button>
+    <button type="button" data-rim="dots">Dotted</button>
+    <button type="button" data-rim="wave">Wavy</button>
     <button type="button" data-rim="double">Double line</button>
-    <button type="button" data-rim="line">Plain edge</button>
+    <button type="button" data-rim="none">No edge</button>
    </div>
-   <div class="chips" id="sides">
-    <button type="button" data-side="left">Charm before name</button>
-    <button type="button" data-side="right">Charm after name</button>
-    <button type="button" data-side="top">Charm on first letter</button>
-    <button type="button" id="flip">Mirror charm</button>
-   </div>
-   <div class="chips" id="rings" aria-label="Key ring position">
-    <button type="button" data-ring="left">Ring at the side</button>
+   <div class="chips" id="sides"><button type="button" id="flip">Mirror charm</button></div>
+  </fieldset>
+  <fieldset id="ringset"><legend>Key ring</legend>
+   <div class="chips" id="rings">
     <button type="button" data-ring="top">Hanging tab on top</button>
+    <button type="button" data-ring="left">Ring at the side</button>
    </div>
   </fieldset>
   <fieldset><legend>Size and thickness, in mm</legend><div class="sliders" id="sliders"></div></fieldset>
@@ -135,7 +126,7 @@ footer h2{font:700 30px/1.1 "Mountains of Christmas",Georgia,serif;margin:0 0 14
   <li><b>Lay it flat</b><span>Import the STL as is: the flat back sits on the bed, no supports needed.</span></li>
   <li><b>Two colours, one nozzle</b><span id="pauseTip">Add a filament change at the top of the base so the letters print in a second colour.</span></li>
   <li><b>Printing the colours apart</b><span>With Join raised parts on, Letters only is a single connected piece, so it lines up on the base in one go.</span></li>
-  <li><b>Multi-colour printer</b><span>Download Base only and Letters only, import both together as parts of one object, and give each its own filament. With a charm on the first letter, the raised charm body is in the base file, so it prints in the base colour.</span></li>
+  <li><b>Multi-colour printer</b><span>Download Base only and Letters only, import both together as parts of one object, and give each its own filament. Raised parts in the base colour, like the Santa hat body or the scribble tree's name, are in the base file.</span></li>
   <li><b>Settings</b><span>0.2 mm layers, 3 walls and 20% infill make a sturdy tag. PLA or PETG both work.</span></li>
  </ul>
 </div></footer>
@@ -150,10 +141,11 @@ const FONTS = [
  {id:'lobster', fam:'Lobster', w:400},
  {id:'dancing', fam:'Dancing Script', w:700},
  {id:'berkshire', fam:'Berkshire Swash', w:400},
- {id:'mountains', fam:'Mountains of Christmas', w:700},
- {id:'titan', fam:'Titan One', w:400},
  {id:'fredoka', fam:'Fredoka', w:700},
- {id:'sniglet', fam:'Sniglet', w:800}
+ {id:'lilita', fam:'Lilita One', w:400},
+ {id:'sniglet', fam:'Sniglet', w:800},
+ {id:'titan', fam:'Titan One', w:400},
+ {id:'graduate', fam:'Graduate', w:400}
 ];
 
 const TAU = Math.PI * 2;
@@ -177,194 +169,101 @@ const flake = () => { let d = ''; for (let k = 0; k < 6; k++){ const a = (k*60 -
  for (const [r, l] of [[20, 13], [32, 10]]) for (const t of [-.7, .7]){ const bx = 50 + r*c, by = 50 + r*s; d += `M${n2(bx)} ${n2(by)}L${n2(bx + l*Math.cos(a + t))} ${n2(by + l*Math.sin(a + t))}`; } }
  return d; };
 const hex = r => { let d = ''; for (let i = 0; i < 6; i++){ const a = i*Math.PI/3; d += (i ? 'L' : 'M') + n2(50 + r*Math.cos(a)) + ' ' + n2(50 + r*Math.sin(a)); } return d + 'Z'; };
-const wreathCuts = () => { const out = []; for (let k = 0; k < 14; k++){ const deg = k*360/14 + 8; if (deg > 50 && deg < 130) continue;
- const a = deg*Math.PI/180, b = a + .28, P = (r, t) => n2(50 + r*Math.cos(t)) + ' ' + n2(47 + r*Math.sin(t));
- out.push([`M${P(24, a)}Q${P(31, a + .02)} ${P(36, b)}`, 3.5]); } return out; };
-const caneCuts = () => { const out = [52, 66, 80, 94].map(y => [`M50 ${y}L70 ${y - 12}`, 5]);
- for (const deg of [-15, -65, -115, -165]){ const a = deg*Math.PI/180; out.push([`M${n2(43 + 6*Math.cos(a))} ${n2(36 + 6*Math.sin(a))}L${n2(43 + 30*Math.cos(a + .3))} ${n2(36 + 30*Math.sin(a + .3))}`, 5]); }
+const F0 = d => [d, 0];
+const heartD = 'M50 90C22 70 5 52 5 32C5 16 17 7 30 7C40 7 46 13 50 21C54 13 60 7 70 7C83 7 95 16 95 32C95 52 78 70 50 90Z';
+const mirrorX = d => d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (_, a, b) => `${n2(100 - a)} ${b}`);
+const pol = (cx, cy, r, deg) => [n2(cx + r*Math.cos(deg*Math.PI/180)), n2(cy + r*Math.sin(deg*Math.PI/180))];
+// a leafy sprig: a stem along an arc with leaves alternating either side
+const sprig = (cx, cy, r, a0, a1, n) => {
+ const pts = [pol(cx, cy, r + 8, a0)]; for (let i = 0; i <= n; i++) pts.push(pol(cx, cy, r, a0 + (a1 - a0)*i/n));
+ const out = [['M' + pts.map(p => p.join(' ')).join('L'), 3.2]];
+ for (let i = 1; i < pts.length; i++){ const [x, y] = pts[i], [px, py] = pts[i - 1], a = Math.atan2(y - py, x - px), sd = i % 2 ? 1 : -1;
+  out.push(F0(ell(n2(x + sd*5*Math.cos(a + Math.PI/2)), n2(y + sd*5*Math.sin(a + Math.PI/2)), 6, 3, a*180/Math.PI + sd*35))); }
  return out; };
+// the scribble tree: one thick zig-zag line sweeping side to side, wider towards the bottom
+const scribble = () => { let d = 'M50 19'; for (let i = 0; i <= 9; i++){ const y = 24 + i*6.2, hw = 8 + i*4.2, x = i % 2 ? 50 + hw : 50 - hw; d += `Q50 ${n2(y - 4)} ${n2(x)} ${n2(y)}`; } return d; };
+const caneStripes = () => [168, 232, 296, 352].map(a => { const p = pol(42, 36, 4, a - 14), q = pol(42, 36, 38, a + 14); return [`M${p.join(' ')}L${q.join(' ')}`, 10.5]; });
 
+/* Charms. Each is drawn in a 100 x 100 box.
+   f: filled outline shapes [svg path, rounding]; s: outline strokes [path, width]  -> the charm's silhouette
+   fl: areas in the second colour [path, width or 0 = fill]; hl: cut-outs from those areas
+   c / cf: lines and shapes carved out of a raised charm (vertical style) */
 const CHARMS = {
  none: {label:'None'},
- star: {label:'Star', f:[[starD(50, 54, 46, 20), 8]], c:[[starD(50, 54, 25, 11), 4]], cf:[circ(50, 54, 4)]},
- tree: {label:'Tree',
-  f:[['M50 14L72 40Q61 45 50 40Q39 45 28 40Z', 3], ['M50 30L80 64Q72 69 65 64Q57 69 50 64Q43 69 35 64Q28 69 20 64Z', 3],
-     ['M50 52L90 86Q80 91 70 86Q60 91 50 86Q40 91 30 86Q20 91 10 86Z', 3], [rr(43, 84, 14, 14, 2), 0], [starD(50, 11, 10, 4.5), 2]],
-  c:[['M34 51Q52 58 70 47', 3.5], ['M22 77Q50 85 82 70', 3.5]],
-  cf:[circ(43, 33, 3), circ(61, 61, 3.4), circ(36, 63, 3.4), circ(56, 79, 3.4), circ(73, 81, 3), circ(30, 82, 3)]},
- snowflake: {label:'Snowflake', s:[[flake(), 7], [hex(13), 5]], cf:[circ(50, 50, 4.5)]},
- ornament: {label:'Bauble', f:[[circ(50, 60, 37), 0], [rr(40, 14, 20, 12, 2), 0]], s:[[circ(50, 9, 5), 4]],
-  c:[['M8 56L18 49L26 56L34 49L42 56L50 49L58 56L66 49L74 56L82 49L92 56', 4], ['M8 72Q30 81 50 72Q70 63 92 72', 4], ['M26 44Q28 34 39 29', 4.5], ['M36 26H64', 3]],
-  cf:[circ(34, 85, 3), circ(50, 88, 3), circ(66, 85, 3)]},
- wreath: {label:'Wreath', s:[[circ(50, 47, 30), 20]],
-  f:[[ell(38, 84, 12, 7, -25), 0], [ell(62, 84, 12, 7, 25), 0], [circ(50, 84, 6), 0], ['M46 86L37 99L45 97L49 88Z', 2], ['M54 86L63 99L55 97L51 88Z', 2]],
-  c:wreathCuts(),
-  cf:[ell(38, 84, 5, 2.5, -25), ell(62, 84, 5, 2.5, 25), circ(26, 30, 3.2), circ(74, 30, 3.2), circ(50, 18, 3.2)]},
- hat: {label:'Santa hat',
+ // --- charms that sit on the first letter: the body is raised in the base colour, fl is the second colour
+ hat: {label:'Santa hat', sit:82, rot:-15, flip:true,
   f:[['M14 80C16 42 38 10 62 10C82 10 94 26 92 54L80 56C82 38 76 26 64 28C70 46 76 62 80 78Z', 0],
      [circ(86, 62, 10.5), 0], [circ(79, 56, 6.5), 0], [circ(93, 56, 6.5), 0], [circ(93, 68, 6.5), 0], [circ(79, 68, 6.5), 0],
      [rr(8, 74, 84, 16, 8), 0], ...[16, 28, 40, 52, 64, 76, 88].map(x => [circ(x, 88, 7), 0])],
-  c:[['M4 71H96', 4], [circ(84, 44, 14.5), 3.5], ['M30 60Q40 44 56 34', 4]],
-  cf:[circ(22, 82, 2.5), circ(46, 84, 2.5), circ(70, 82, 2.5)]},
- bell: {label:'Bell',
-  f:[['M50 18C70 18 74 38 74 56C74 68 82 74 88 80L12 80C18 74 26 68 26 56C26 38 30 18 50 18Z', 0], [rr(8, 77, 84, 11, 5.5), 0],
-     [circ(50, 92, 7), 0], [ell(37, 12, 12, 7, -20), 0], [ell(63, 12, 12, 7, 20), 0], [circ(50, 15, 5.5), 0]],
-  c:[['M10 79H90', 3], ['M27 58Q50 65 73 58', 3.5], ['M39 28Q33 38 33 50', 4.5], ['M42 88Q50 86 58 88', 3]],
-  cf:[ell(37, 12, 5, 2.5, -20), ell(63, 12, 5, 2.5, 20)]},
- holly: {label:'Holly',
-  f:[[leaf(50, 58, 5, 82, 17, 4), 1], [leaf(50, 58, 95, 82, 17, 4), 1], [circ(40, 44, 10.5), 0], [circ(60, 44, 10.5), 0], [circ(50, 27, 10.5), 0]],
-  c:[['M50 58L10 80', 3.5], ['M50 58L90 80', 3.5], ['M26 71L22 62M36 66L34 58M74 71L78 62M64 66L66 58', 3]],
-  cf:[circ(36.5, 40.5, 3), circ(56.5, 40.5, 3), circ(46.5, 23.5, 3)]},
- cane: {label:'Candy cane', s:[['M60 96V36A17 17 0 0 0 26 36V46', 15]], c:caneCuts()},
- gift: {label:'Gift',
-  f:[[rr(16, 46, 68, 50, 3), 0], [rr(10, 33, 80, 15, 3), 0], [ell(36, 23, 16, 10, -20), 0], [ell(64, 23, 16, 10, 20), 0], [circ(50, 29, 7), 0]],
-  c:[['M12 48H88', 3.5], ['M43 34V97', 3.5], ['M57 34V97', 3.5]],
-  cf:[ell(36, 23, 7, 3.5, -20), ell(64, 23, 7, 3.5, 20), circ(29, 62, 3.2), circ(71, 62, 3.2), circ(29, 82, 3.2), circ(71, 82, 3.2)]},
- stocking: {label:'Stocking',
-  f:[['M30 24H70V60C70 82 60 96 38 96H22C6 96 6 72 22 68L30 64Z', 0], [rr(22, 6, 56, 21, 7), 0]],
-  c:[['M24 28H76', 3.5], ['M31 70Q38 83 31 96', 3.5], ['M70 70Q57 72 56 88', 3.5]],
-  cf:[starD(50, 46, 10, 4.5), circ(30, 16, 2.6), circ(42, 16, 2.6), circ(54, 16, 2.6), circ(66, 16, 2.6)]},
- mitten: {label:'Mitten',
-  f:[['M30 86V40C30 8 80 8 80 40V86Z', 0], [ell(21, 54, 10, 18, -25), 0], [rr(25, 76, 60, 21, 5), 0]],
-  c:[['M27 76H83', 3.5], ['M31 68Q22 56 30 42', 3]],
-  cf:['M55 58C45 50 41 42 47 38C51 35 55 38 55 42C55 38 59 35 63 38C69 42 65 50 55 58Z', circ(35, 87, 2.6), circ(47, 87, 2.6), circ(59, 87, 2.6), circ(71, 87, 2.6)]},
- snowman: {label:'Snowman',
-  f:[[circ(50, 75, 23), 0], [circ(50, 41, 16), 0], [rr(37, 5, 26, 21, 2), 0], [rr(29, 23, 42, 6, 3), 0],
-     ['M33 53Q50 61 67 53L67 60Q50 68 33 60Z', 1], ['M57 58L66 78L58 80L51 61Z', 1]],
-  s:[['M30 68L12 55M17 58L11 62M70 68L88 55M83 58L89 50', 4.5]],
-  c:[['M38 20H62', 3.5], ['M33 61.5Q50 69.5 67 61.5', 3], ['M33 51.5Q50 59.5 67 51.5', 3]],
-  cf:[circ(44, 38, 2.6), circ(56, 38, 2.6), 'M50 42L63 45L50 47Z', circ(50, 75, 3), circ(50, 86, 3)]},
- ginger: {label:'Gingerbread',
-  f:[[circ(50, 21, 16), 0], [ell(50, 58, 18, 22), 0]],
-  s:[['M50 48L14 40M50 48L86 40', 16], ['M44 70L31 91M56 70L69 91', 16]],
-  c:[['M44 26Q50 31 56 26', 3], ['M20 33Q25 40 21 48', 3], ['M80 33Q75 40 79 48', 3], ['M26 80Q34 87 42 85', 3], ['M74 80Q66 87 58 85', 3]],
-  cf:[circ(44, 18, 2.8), circ(56, 18, 2.8), circ(50, 47, 3), circ(50, 58, 3), circ(50, 69, 3)]},
- reindeer: {label:'Reindeer',
-  f:[[ell(50, 58, 19, 25), 0], [ell(50, 76, 15, 12), 0], [ell(27, 46, 11, 5, -30), 0], [ell(73, 46, 11, 5, 30), 0], [circ(50, 80, 9), 0]],
-  s:[['M43 38C40 24 33 16 26 6M35 20L19 18M38 29L24 31M57 38C60 24 67 16 74 6M65 20L81 18M62 29L76 31', 6]],
-  c:[[circ(50, 80, 11), 3], [ell(27, 46, 5, 1.5, -30), 2.5], [ell(73, 46, 5, 1.5, 30), 2.5]],
-  cf:[circ(42, 56, 3), circ(58, 56, 3), circ(47, 77, 2.5)]},
- candle: {label:'Candle',
-  f:[[rr(34, 36, 32, 58, 5), 0], [rr(48, 28, 4, 10, 1), 0], ['M50 3C66 20 62 32 50 32C38 32 34 20 50 3Z', 0],
-     [leaf(50, 94, 14, 86, 8, 3), 1], [leaf(50, 94, 86, 86, 8, 3), 1], [circ(44, 89, 5), 0], [circ(56, 89, 5), 0]],
-  c:[['M34 45Q38 51 42 45Q46 55 50 47Q54 51 58 45Q62 53 66 45', 3.5], ['M30 63L70 51', 4.5], ['M30 79L70 67', 4.5]],
-  cf:['M50 14C57 22 55 28 50 28C45 28 43 22 50 14Z']},
- house: {label:'Gingerbread house',
-  f:[['M16 96V44L50 16L84 44V96Z', 0], ['M4 46L50 6L96 46L88 54L50 21L12 54Z', 3], [rr(66, 9, 11, 22, 1.5), 0], [rr(64, 6, 15, 6, 3), 0]],
-  c:[['M14 57L50 25L86 57', 3], ['M41 96V83A9 9 0 0 1 59 83V96', 3.5], [circ(50, 37, 5.5), 3], ['M50 31.5V42.5M44.5 37H55.5', 2.5], ['M20 96V62M80 96V62', 3]],
-  cf:[circ(22, 38, 2.6), circ(34, 28, 2.6), circ(66, 28, 2.6), circ(78, 38, 2.6), circ(55, 88, 1.8)]},
- globe: {label:'Snow globe',
-  f:[[circ(50, 44, 38), 0], ['M24 76H76L84 96H16Z', 2], [rr(12, 90, 76, 8, 3), 0]],
-  c:[['M20 86H80', 3], ['M22 70Q50 62 78 70', 3], ['M24 30Q28 18 40 12', 3.5]],
-  cf:['M26 73L31 60L36 73Z', 'M64 73L69 60L74 73Z', circ(46, 14, 2.2), circ(60, 15, 2.2), circ(71, 23, 2.2), circ(36, 27, 2), circ(62, 28, 2), circ(78, 36, 2), circ(50, 24, 2)]},
- sweater: {label:'Sweater',
-  f:[['M22 18L38 11Q50 22 62 11L78 18L97 44L84 54L78 46V94H22V46L16 54L3 44Z', 4]],
-  c:[['M38 11Q50 26 62 11', 3.5], ['M22 86H78', 3.5], ['M91 38L80 47', 3], ['M9 38L20 47', 3],
-     ['M25 33L30 27L35 33L40 27L45 33L50 27L55 33L60 27L65 33L70 27L75 33', 3]],
-  cf:[circ(30, 90, 2.3), circ(40, 90, 2.3), circ(50, 90, 2.3), circ(60, 90, 2.3), circ(70, 90, 2.3)]},
- tag: {label:'Gift tag',
-  f:[['M26 6H94V94H26L4 64V36Z', 10]],
-  c:[['M31 13H87V87H31L13 62V38Z', 3]],
-  cf:[starD(80, 22, 5, 2.2), starD(80, 78, 5, 2.2), starD(36, 22, 3.5, 1.5), starD(36, 78, 3.5, 1.5)]},
- banner: {label:'Holly banner',
-  f:[[rr(14, 32, 72, 36, 3), 0], ['M14 40H3L10 52L3 64H14Z', 2], ['M86 40H97L90 52L97 64H86Z', 2],
-     [leaf(50, 30, 22, 15, 8, 3), 1], [leaf(50, 30, 78, 15, 8, 3), 1], [circ(44.5, 25, 4.8), 0], [circ(55.5, 25, 4.8), 0], [circ(50, 17, 4.8), 0]],
-  c:[['M17 37H83', 2.5], ['M17 63H83', 2.5], ['M14 42V62M86 42V62', 3], ['M50 30L27 18M50 30L73 18', 2.5]],
-  cf:[circ(43, 23.5, 1.6), circ(54, 23.5, 1.6), circ(48.5, 15.5, 1.6)]},
- mug: {label:'Cocoa mug',
-  f:[[rr(14, 32, 60, 62, 9), 0], [circ(24, 32, 9), 0], [circ(38, 26, 11), 0], [circ(54, 26, 11), 0], [circ(66, 31, 9), 0]],
-  s:[['M74 46C93 44 93 78 74 76', 9], ['M60 24V9A6 6 0 0 0 48 9V13', 5]],
-  c:[['M14 42H74', 3], ['M56 21L64 17M56 13L64 9', 2.5]],
-  cf:[circ(26, 87, 2.4), circ(36, 87, 2.4), circ(46, 87, 2.4), circ(56, 87, 2.4), circ(66, 87, 2.4)]}
+  fl:[F0(rr(8, 74, 84, 16, 8)), ...[16, 28, 40, 52, 64, 76, 88].map(x => F0(circ(x, 88, 7))), F0(circ(86, 62, 10.5)), F0(circ(79, 56, 6.5)), F0(circ(93, 56, 6.5)), F0(circ(93, 68, 6.5)), F0(circ(79, 68, 6.5))]},
+ crown: {label:'Crown', sit:80, rot:-10,
+  f:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', 4], [circ(10, 32, 6.5), 0], [circ(50, 19, 6.5), 0], [circ(90, 32, 6.5), 0]],
+  fl:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', -4], F0(circ(10, 32, 6.5)), F0(circ(50, 19, 6.5)), F0(circ(90, 32, 6.5))],
+  hl:[['M10 66H90', 2.6], F0(circ(50, 74.5, 4.5)), F0(circ(30, 74.5, 3)), F0(circ(70, 74.5, 3)), F0(starD(50, 47, 7, 3))]},
+ bow: {label:'Bow', sit:66, rot:-12,
+  f:[['M50 48C36 24 6 20 6 40C6 58 32 64 50 48Z', 0], ['M50 48C64 24 94 20 94 40C94 58 68 64 50 48Z', 0],
+     ['M45 52L34 84L44 80L50 58Z', 2], ['M55 52L66 84L56 80L50 58Z', 2], [circ(50, 49, 10), 0]],
+  fl:[F0('M50 48C36 24 6 20 6 40C6 58 32 64 50 48Z'), F0('M50 48C64 24 94 20 94 40C94 58 68 64 50 48Z'), ['M45 52L34 84L44 80L50 58Z', -2], ['M55 52L66 84L56 80L50 58Z', -2], F0(circ(50, 49, 10))],
+  hl:[['M41 46Q27 37 15 39', 3.2], ['M59 46Q73 37 85 39', 3.2], ['M43 41Q40 49 43 57M57 41Q60 49 57 57', 2.4]]},
+ party: {label:'Party hat', sit:84, rot:-15,
+  f:[['M50 14L80 84Q50 94 20 84Z', 4], [circ(50, 11, 8), 0]],
+  fl:[['M50 14L80 84Q50 94 20 84Z', -4], F0(circ(50, 11, 8))],
+  hl:[['M38 42L56 34M30 62L66 46M24 80L74 60', 5.5], [circ(50, 11, 9.5), 2.4]]},
+ heart: {label:'Heart', sit:80, rot:-12, f:[[heartD, 0]], fl:[F0(heartD)], hl:[['M22 31Q24 20 34 17', 5], [circ(39, 18, .1), 5]]},
+ daisy: {label:'Daisy', sit:72, rot:0,
+  f:[...Array.from({length:8}, (_, k) => [ell(...pol(50, 50, 27, k*45), 17, 9.5, k*45), 0]), [circ(50, 50, 15), 0]],
+  fl:Array.from({length:8}, (_, k) => F0(ell(...pol(50, 50, 27, k*45), 17, 9.5, k*45)))},
+ star: {label:'Star', sit:84, rot:-10, f:[[starD(50, 54, 46, 20), 8]], fl:[[starD(50, 54, 46, 20), -8]],
+  hl:Array.from({length:5}, (_, k) => { const a = -90 + 36 + k*72; return [`M${pol(50, 54, 6, a).join(' ')}L${pol(50, 54, 19, a).join(' ')}`, 3]; })},
+ grad: {label:'Graduation cap', sit:68, rot:-10,
+  f:[['M50 20L96 36L50 52L4 36Z', 3], ['M26 44V66Q50 78 74 66V44L50 52Z', 2], ['M84 40V64', 3], ['M80 62H88L90 76H78Z', 1]],
+  fl:[['M50 20L96 36L50 52L4 36Z', -3], ['M84 40V64', 3], ['M80 62H88L90 76H78Z', -1]], hl:[F0(circ(50, 36, 3.5)), ['M53 36.6L78 40.6', 2.4]]},
+ // --- charms that cap a vertical name and carry the key ring: raised in the second colour, c/cf carved
+ t_flower: {label:'Flower', f:[...Array.from({length:5}, (_, k) => [circ(...pol(50, 50, 26, -90 + k*72), 20), 0]), [circ(50, 50, 22), 0]],
+  c:Array.from({length:5}, (_, k) => { const a = -54 + k*72; return [`M${pol(50, 50, 25, a).join(' ')}L${pol(50, 50, 48, a).join(' ')}`, 3]; })},
+ t_heart: {label:'Heart', f:[[heartD, 0]], c:[['M22 30Q24 18 36 16', 4.5]]},
+ t_star: {label:'Star', f:[[starD(50, 52, 48, 22), 8]],
+  c:Array.from({length:5}, (_, k) => { const a = -90 + 36 + k*72; return [`M${pol(50, 52, 15, a).join(' ')}L${pol(50, 52, 21, a).join(' ')}`, 3]; })},
+ t_butterfly: {label:'Butterfly', f:[[ell(30, 38, 22, 17, -25), 0], [ell(70, 38, 22, 17, 25), 0], [ell(33, 70, 15, 12, 25), 0], [ell(67, 70, 15, 12, -25), 0], [circ(50, 50, 15), 0]],
+  s:[['M46 36Q40 16 31 12M54 36Q60 16 69 12', 4]], cf:[circ(24, 36, 5), circ(76, 36, 5), circ(31, 72, 3.5), circ(69, 72, 3.5)]},
+ t_bow: {label:'Bow', f:[['M50 48C36 22 4 18 4 40C4 60 32 66 50 48Z', 0], ['M50 48C64 22 96 18 96 40C96 60 68 66 50 48Z', 0],
+  ['M44 54L32 88L44 83L50 60Z', 2], ['M56 54L68 88L56 83L50 60Z', 2], [circ(50, 50, 17), 0]], c:[['M34 42Q24 35 14 38', 3], ['M66 42Q76 35 86 38', 3]]},
+ t_flake: {label:'Snowflake', s:[[flake(), 8]], f:[[circ(50, 50, 18), 0]]},
+ // --- shapes with the name inside: the outline is the base, fl is raised in the second colour
+ cane: {label:'Candy cane', s:[['M62 87V36A20 20 0 0 0 22 36V46', 22]], fl:caneStripes()},
+ ginger: {label:'Gingerbread', s:[['M50 46L13 39M50 46L87 39', 18], ['M43 68L31 89M57 68L69 89', 18]],
+  f:[[circ(50, 21, 17), 0], [ell(50, 58, 22, 24), 0], [ell(30, 8, 7, 4.5, -20), 0], [ell(43, 7, 7, 4.5, 20), 0]],
+  fl:[F0(ell(30, 8, 7, 4.5, -20)), F0(ell(43, 7, 7, 4.5, 20)), F0(circ(36.5, 8, 3)),
+      ['M37 19Q41 23 45 19', 2.4], ['M55 19Q59 23 63 19', 2.4], ['M43 27Q50 33 57 27', 2.6], F0(circ(38, 26, 2.6)), F0(circ(62, 26, 2.6)),
+      F0('M30 35Q50 44 70 35L70 41Q50 50 30 41Z'), F0('M57 42L64 56L58 58L53 44Z'),
+      ['M21 30Q17 35 21 39Q25 44 21 48', 2.4], [mirrorX('M21 30Q17 35 21 39Q25 44 21 48'), 2.4],
+      ['M24 80Q30 79 32 83Q35 88 41 88', 2.4], [mirrorX('M24 80Q30 79 32 83Q35 88 41 88'), 2.4]]},
+ bauble: {label:'Bauble', f:[[circ(50, 54, 44), 0], [rr(40, 3, 20, 11, 2), 0]],
+  fl:[F0(ell(40, 21, 10, 6, -15)), F0(ell(60, 21, 10, 6, 15)), F0(circ(50, 22, 4.2)), ['M48 25L41 38', 3.4], ['M52 25L59 38', 3.4], ['M50 22V9', 3],
+      ...sprig(50, 54, 37, 222, 150, 5), ...sprig(50, 54, 37, -42, 30, 5),
+      F0(leaf(50, 89, 32, 83, 7, 3)), F0(leaf(50, 89, 68, 83, 7, 3)), F0(circ(46, 91, 3.2)), F0(circ(54, 91, 3.2)), F0(circ(50, 85, 3.2)), ['M50 89V99', 3]]},
+ tree: {label:'Scribble tree', s:[[scribble(), 15]], f:[[rr(42, 80, 16, 16, 3), 0], [starD(50, 11, 11, 5), 3]],
+  fl:[[scribble(), 8.5], F0(rr(44.5, 82, 11, 12, 2))]},
+ hheart: {label:'Heart', f:[[heartD, 0]], fl:[]},
+ flower: {label:'Flower', f:[[circ(50, 50, 31), 0], ...Array.from({length:8}, (_, k) => [circ(...pol(50, 50, 35, k*45 - 90), 14), 0])],
+  fl:[[circ(50, 50, 31), 2.6], ...Array.from({length:8}, (_, k) => { const a = k*45 - 90; return [`M${pol(50, 50, 31, a).join(' ')}L${pol(50, 50, 51, a).join(' ')}`, 2.6]; })]}
 };
-// filled colour areas (fl) and small cut-outs inside them (hl), each [svg path, stroke width or 0 to fill].
-// They print in the raised colour on a badge and in the base colour on a charm beside the name.
-const facets = () => Array.from({length:5}, (_, i) => { const a = -Math.PI/2 + i*2*Math.PI/5, b = a + Math.PI/5;
- return [`M50 54L${n2(50 + 46*Math.cos(a))} ${n2(54 + 46*Math.sin(a))}L${n2(50 + 20*Math.cos(b))} ${n2(54 + 20*Math.sin(b))}Z`, 0]; });
-const wreathLeaves = () => { const out = []; for (let k = 0; k < 12; k++){ const deg = k*30 + 15; if (deg > 55 && deg < 125) continue;
- const a = deg*Math.PI/180; out.push([ell(n2(50 + 30*Math.cos(a)), n2(47 + 30*Math.sin(a)), 7.5, 3.4, deg + 115), 0]); } return out; };
-const F0 = d => [d, 0];
-const miniFlake = (x, y, r) => { let d = ''; for (let k = 0; k < 6; k++){ const a = k*Math.PI/3 - Math.PI/2, c = Math.cos(a), sn = Math.sin(a);
- d += `M${x} ${y}L${n2(x + r*c)} ${n2(y + r*sn)}`; const bx = x + .55*r*c, by = y + .55*r*sn;
- for (const t of [-.7, .7]) d += `M${n2(bx)} ${n2(by)}L${n2(bx + .38*r*Math.cos(a + t))} ${n2(by + .38*r*Math.sin(a + t))}`; } return d; };
-CHARMS.medallion = {label:'Snowflake medallion', f:[[circ(50, 50, 46), 0]],
- c:[[circ(50, 50, 40.5), 2.5], ...[45, 135, 225, 315].map(d => { const a = d*Math.PI/180; return [`M${n2(50 + 40*Math.cos(a))} ${n2(50 + 40*Math.sin(a))}L${n2(50 + 45*Math.cos(a))} ${n2(50 + 45*Math.sin(a))}`, 2.5]; })],
- fl:[[miniFlake(50, 20, 11), 2.8], [miniFlake(50, 80, 11), 2.8], F0(starD(15.5, 50, 6, 2.5)), F0(starD(84.5, 50, 6, 2.5)),
-     ['M24 32Q30 22 40 17', 2.6], ['M76 32Q70 22 60 17', 2.6], ['M24 68Q30 78 40 83', 2.6], ['M76 68Q70 78 60 83', 2.6]],
- hl:[F0(circ(50, 20, 1.6)), F0(circ(50, 80, 1.6))]};
-const drizzle = (a0, a1) => { let d = ''; const n = 10; for (let i = 0; i <= n; i++){ const a = (a0 + (a1 - a0)*i/n)*Math.PI/180, r = i === 0 || i === n ? 37 : (i % 2 ? 27 : 33);
- d += (i ? 'L' : 'M') + n2(50 + r*Math.cos(a)) + ' ' + n2(50 + r*Math.sin(a)); } return d; };
-const drizzleDots = (a0, a1) => { const out = []; for (let i = 1; i < 10; i += 2){ const a = (a0 + (a1 - a0)*i/10)*Math.PI/180; out.push(F0(circ(n2(50 + 27*Math.cos(a)), n2(50 + 27*Math.sin(a)), 2.8))); } return out; };
-CHARMS.cookie = {label:'Round cookie', f:[[circ(50, 50, 40), 0], ...Array.from({length:16}, (_, i) => [circ(n2(50 + 41*Math.cos(i*TAU/16)), n2(50 + 41*Math.sin(i*TAU/16)), 8), 0])],
- c:[[circ(50, 50, 38), 2.6]],
- fl:[[drizzle(222, 318), 3.2], [drizzle(42, 138), 3.2], ...drizzleDots(222, 318), ...drizzleDots(42, 138),
-     F0('M50 20C46 15 40 18 44 23L50 28L56 23C60 18 54 15 50 20Z'), F0('M50 80C46 75 40 78 44 83L50 88L56 83C60 78 54 75 50 80Z')],
- hl:[]};
-Object.assign(CHARMS.star, {c:[], cf:[], fl:facets(), hl:[F0(circ(50, 54, 3.5))]});
-Object.assign(CHARMS.tree, {c:[], cf:[], fl:[F0(starD(50, 11, 10, 4.5)), F0(rr(43, 84, 14, 14, 2)),
- ['M33 35Q51 40 67 31', 4], F0(circ(50, 39.5, 3)), ['M34 46Q52 53 68 42', 5], F0(circ(45, 53, 3.4)), F0(circ(59.5, 50.5, 3.4)),
- ['M12 83Q50 91 88 80', 5], F0(circ(34, 86.5, 3.6)), F0(circ(50, 88.5, 3.6)), F0(circ(67, 85.5, 3.6))]});
-Object.assign(CHARMS.snowflake, {cf:[], fl:[F0(hex(9))], hl:[F0(circ(50, 50, 3.5))]});
-Object.assign(CHARMS.ornament, {c:[['M8 41L16 34L24 41L32 34L40 41L48 34L56 41L64 34L72 41L80 34L92 41', 3.5]], cf:[],
- fl:[F0(rr(40, 14, 20, 12, 2)), ['M14 30Q50 22 86 30', 3], F0('M8 78H92V85H8Z'), F0(circ(36, 88.5, 3.2)), F0(circ(50, 90.5, 3.2)), F0(circ(64, 88.5, 3.2))],
- hl:[22, 34, 46, 58, 70, 82].map(x => F0(circ(x, 81.5, 1.9)))});
-const vine = (a0, a1) => { let d = ''; for (let i = 0; i <= 12; i++){ const a = (a0 + (a1 - a0)*i/12)*Math.PI/180; d += (i ? 'L' : 'M') + n2(50 + 30*Math.cos(a)) + ' ' + n2(47 + 30*Math.sin(a)); } return d; };
-const vineLeaves = () => { const out = []; for (const deg of [122, 144, 214, 236, 258, 282, 304, 326, 36, 58]){ const a = deg*Math.PI/180;
- for (const sd of [-1, 1]){ const r = 30 + sd*5.5; out.push(F0(ell(n2(50 + r*Math.cos(a)), n2(47 + r*Math.sin(a)), 6.5, 2.8, deg + 90 + sd*35))); } } return out; };
-Object.assign(CHARMS.wreath, {c:[],
- fl:[[vine(112, 152), 2.6], [vine(208, 270), 2.6], [vine(270, 332), 2.6], [vine(28, 68), 2.6], ...vineLeaves(), F0(ell(38, 84, 12, 7, -25)), F0(ell(62, 84, 12, 7, 25)), F0(circ(50, 84, 6)), ['M46 86L37 99L45 97L49 88Z', 2], ['M54 86L63 99L55 97L51 88Z', 2],
-     F0(circ(31, 24.5, 3.4)), F0(circ(69, 24.5, 3.4)), F0(circ(50, 17, 3.4))],
- hl:[F0(ell(38, 84, 5, 2.5, -25)), F0(ell(62, 84, 5, 2.5, 25))], cf:[]});
-Object.assign(CHARMS.hat, {c:[], cf:[],
- fl:[F0(rr(8, 74, 84, 16, 8)), ...[16, 28, 40, 52, 64, 76, 88].map(x => F0(circ(x, 88, 7))), F0(circ(86, 62, 10.5)), F0(circ(79, 56, 6.5)), F0(circ(93, 56, 6.5)), F0(circ(93, 68, 6.5)), F0(circ(79, 68, 6.5))],
- hl:[]});
-Object.assign(CHARMS.bell, {c:[['M27 58Q50 65 73 58', 3.5], ['M39 28Q33 38 33 50', 4.5]], cf:[],
- fl:[F0(rr(8, 77, 84, 11, 5.5)), F0(circ(50, 92, 7)), F0(ell(37, 12, 12, 7, -20)), F0(ell(63, 12, 12, 7, 20)), F0(circ(50, 15, 5.5))],
- hl:[F0(ell(37, 12, 5, 2.5, -20)), F0(ell(63, 12, 5, 2.5, 20)), F0(circ(22, 82.5, 2)), F0(circ(36, 82.5, 2)), F0(circ(64, 82.5, 2)), F0(circ(78, 82.5, 2))]});
-Object.assign(CHARMS.holly, {cf:[], fl:[F0(circ(40, 44, 10.5)), F0(circ(60, 44, 10.5)), F0(circ(50, 27, 10.5))],
- hl:[F0(circ(36.5, 40.5, 3)), F0(circ(56.5, 40.5, 3)), F0(circ(46.5, 23.5, 3))]});
-Object.assign(CHARMS.cane, {c:[], fl:caneCuts().map(([d]) => [d, 8.5])});
-Object.assign(CHARMS.gift, {c:[['M12 48H88', 3.5]],
- fl:[F0(rr(43, 33, 14, 64, 1)), F0(ell(36, 23, 16, 10, -20)), F0(ell(64, 23, 16, 10, 20)), F0(circ(50, 29, 7)), ['M45 32L38 44M55 32L62 44', 4]],
- hl:[F0(ell(36, 23, 7, 3.5, -20)), F0(ell(64, 23, 7, 3.5, 20)), ['M43 48H57', 2.5]]});
-Object.assign(CHARMS.stocking, {c:[], cf:[starD(50, 46, 10, 4.5)],
- fl:[F0(rr(22, 6, 56, 21, 7)), F0('M31 66Q38 81 31 98H22C4 98 4 70 22 66Z'), F0('M71 68Q56 72 54 98H64C70 92 72 84 71 76Z')],
- hl:[30, 42, 54, 66].map(x => F0(circ(x, 16, 2.6)))});
-Object.assign(CHARMS.mitten, {c:[['M31 68Q24 56 30 42', 3]],
- fl:[F0(rr(25, 76, 60, 21, 5)), ['M36 30L44 24L52 30L60 24L68 30L74 26', 4]],
- hl:[35, 47, 59, 71].map(x => F0(circ(x, 87, 2.6))), cf:['M55 58C45 50 41 42 47 38C51 35 55 38 55 42C55 38 59 35 63 38C69 42 65 50 55 58Z']});
-Object.assign(CHARMS.snowman, {c:[],
- fl:[F0(rr(37, 5, 26, 21, 2)), F0(rr(29, 23, 42, 6, 3)), ['M33 53Q50 61 67 53L67 60Q50 68 33 60Z', 1], ['M57 58L66 78L58 80L51 61Z', 1]],
- hl:[['M38 19H62', 4], ['M58 74L65 72', 2]]});
-Object.assign(CHARMS.ginger, {fl:[F0('M41 34L50 37.5L59 34V41L50 37.5L41 41Z')]});
-Object.assign(CHARMS.reindeer, {c:[], cf:[circ(42, 56, 3), circ(58, 56, 3)],
- fl:[F0(ell(50, 76, 15, 12)), F0(ell(27, 46, 6, 2.2, -30)), F0(ell(73, 46, 6, 2.2, 30))], hl:[F0(circ(50, 79, 9.5))]});
-Object.assign(CHARMS.candle, {cf:[], c:[['M34 45Q38 51 42 45Q46 55 50 47Q54 51 58 45Q62 53 66 45', 3.5]],
- fl:[F0('M50 3C66 20 62 32 50 32C38 32 34 20 50 3Z'), ['M30 63L70 51', 7], ['M30 80L70 68', 7], F0(leaf(50, 94, 14, 86, 8, 3)), F0(leaf(50, 94, 86, 86, 8, 3))],
- hl:[F0('M50 14C57 22 55 28 50 28C45 28 43 22 50 14Z'), F0(circ(44, 89, 5)), F0(circ(56, 89, 5))]});
-Object.assign(CHARMS.house, {c:[['M20 96V62M80 96V62', 3]], cf:[],
- fl:[F0('M4 46L50 6L96 46L88 54L50 21L12 54Z'), F0(rr(64, 6, 15, 6, 3)), F0('M41 96V83A9 9 0 0 1 59 83V96Z'), F0(circ(50, 37, 6))],
- hl:[F0(circ(22, 38, 2.6)), F0(circ(34, 28, 2.6)), F0(circ(66, 28, 2.6)), F0(circ(78, 38, 2.6)), ['M50 31V43M44 37H56', 2.2], F0(circ(55, 89, 1.7)), ['M50 82V96', 1.6]]});
-Object.assign(CHARMS.globe, {c:[], cf:[],
- fl:[F0('M8 69Q50 61 92 69V99H8Z'), F0('M15 69L21.5 55L28 69Z'), F0('M72 69L78.5 55L85 69Z'), F0('M40 66L44 58L48 66Z'), F0('M52 66L56 58L60 66Z'),
-     ['M34 4V14M50 4V10M66 4V14', 2.2], [miniFlake(34, 18.5, 5), 2.2], [miniFlake(50, 14.5, 5), 2.2], [miniFlake(66, 18.5, 5), 2.2]],
- hl:[['M8 69Q50 61 92 69', 2], ['M14 78H86', 2.5]]});
-Object.assign(CHARMS.sweater, {c:[['M25 33L30 27L35 33L40 27L45 33L50 27L55 33L60 27L65 33L70 27L75 33', 3]], cf:[],
- fl:[F0('M38 11Q50 22 62 11L67 13Q50 31 33 13Z'), F0('M22 84H78V95H22Z'), F0('M97 44L84 54L79 48L92 37Z'), F0('M3 44L16 54L21 48L8 37Z')],
- hl:[30, 40, 50, 60, 70].map(x => F0(circ(x, 89.5, 2.3)))});
-Object.assign(CHARMS.tag, {fl:[F0('M26 2V98L2 64V36Z')], hl:[['M22 20V80', 2]]});
-Object.assign(CHARMS.banner, {c:[['M17 37H83', 2.5], ['M17 63H83', 2.5]],
- fl:[F0('M14 40H3L10 52L3 64H14Z'), F0('M86 40H97L90 52L97 64H86Z'), F0(leaf(50, 30, 22, 15, 8, 3)), F0(leaf(50, 30, 78, 15, 8, 3))],
- hl:[F0(circ(44.5, 25, 5.2)), F0(circ(55.5, 25, 5.2)), F0(circ(50, 17, 5.2)), ['M50 30L27 18M50 30L73 18', 2]], cf:[]});
-Object.assign(CHARMS.mug, {c:[['M14 42H74', 3], ['M56 21L64 17M56 13L64 9', 2.5]],
- fl:[F0(circ(24, 32, 9)), F0(circ(38, 26, 11)), F0(circ(54, 26, 11)), F0(circ(66, 31, 9)), ['M74 46C93 44 93 78 74 76', 9]],
- hl:[['M26 33Q36 25 46 32Q56 24 66 32', 2.4]]});
+// name-inside shapes: name area [x, y, w, h] in the box, where the ring hangs, and how they print
+const BADGE = {
+ cane:{box:[52, 47, 20, 48], at:[42, 5], vert:true, rim:'none', font:'fredoka', pair:0},
+ ginger:{box:[27, 49, 46, 21], at:[52, 3], rim:'line', font:'pacifico', pair:3},
+ bauble:{box:[17, 40, 66, 28], at:[50, 3], rim:'line', font:'pacifico', pair:4},
+ tree:{box:[14, 52, 72, 22], at:[50, 0], rim:'none', font:'dancing', pair:5, nameBase:true, raise:[starD(50, 11, 11, 5)]},
+ hheart:{box:[15, 27, 70, 30], at:[50, 20], rim:'double', font:'pacifico', pair:1},
+ flower:{box:[25, 40, 50, 20], at:[50, 1], rim:'line', font:'fredoka', pair:6}
+};
+const STYLES = {
+ topper:{label:'Charm on name', list:['hat', 'crown', 'bow', 'party', 'heart', 'daisy', 'star', 'grad', 'none'], font:'pacifico', pair:0, ringpos:'top'},
+ tall:{label:'Vertical name', list:['t_flower', 't_heart', 't_star', 't_butterfly', 't_bow', 't_flake', 'none'], font:'fredoka', pair:1},
+ shape:{label:'Name in a shape', list:Object.keys(BADGE)},
+ tag:{label:'Bold name tag', list:[], font:'graduate', pair:2, ringpos:'left'}
+};
 
-const BADGE = { // name-inside shapes: round ones only
- ornament:{box:[16, 45, 68, 29], at:[50, 3]}, globe:{box:[21, 30, 58, 22], at:[50, 6]},
- tree:{box:[26, 57, 48, 18], at:[50, 2]}, wreath:{box:[22, 35, 56, 24], at:[50, 8], solid:circ(50, 47, 24)},
- medallion:{box:[17, 35, 66, 30], at:[50, 4]}, cookie:{box:[17, 36, 66, 28], at:[50, 2]}
-};
 const charmCache = {};
 function charmDef(k){
  const c = CHARMS[k]; if (!c || k === 'none') return null;
@@ -382,21 +281,26 @@ const SLIDERS = [
  {id:'hole', label:'Ring hole diameter', min:3, max:8, step:.5, def:4.5},
  {id:'bold', label:'Letter boldness', min:0, max:1, step:.05, def:.3},
  {id:'csize', label:'Charm size, × letter height', min:.9, max:2.2, step:.05, def:1.4},
- {id:'badge', label:'Badge height', min:35, max:90, step:1, def:55},
+ {id:'badge', label:'Shape height', min:35, max:100, step:1, def:60},
  {id:'rot', label:'Charm rotation', min:-180, max:180, step:5, def:0, unit:'°'}
 ];
-const PAIRS = [['#d0142f','#fbf7ef','Red and snow'],['#1f6b45','#f3c34b','Pine and gold'],['#fbf7ef','#d0142f','Snow and red'],['#f3c34b','#0e4a33','Gold and pine'],['#2a4d9b','#fbf7ef','Night blue and snow']];
-const DEF = {name:'Debbie', font:'pacifico', charm:'hat', side:'top', ringpos:'top', flip:true, mode:'beside', rim:'dots', join:true, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
+const PAIRS = [['#d0142f','#fbf7ef','Red and white'],['#fbf7ef','#f27aa5','White and pink'],['#1f4fa8','#fbf7ef','Blue and white'],['#c08a52','#fbf7ef','Ginger and icing'],
+ ['#8fd3cf','#f6ecd8','Mint and cream'],['#f3e6c8','#6f8f5e','Cream and sage'],['#f7c948','#fbf7ef','Sunny and white'],['#2b2b2b','#f3c34b','Black and gold']];
+const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', flip:true, rim:'none', join:true, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
 SLIDERS.forEach(s => DEF[s.id] = s.def);
 DEF.rot = -15;
-const KEY = 'xmasKeychain.v2';
+const KEY = 'nameKeychain.v1';
 let st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-if (st.mode === 'inside' && !BADGE[st.charm]) st.charm = 'ornament';
+if (!STYLES[st.style]) st.style = 'topper';
+const kindNow = () => st.style === 'topper' ? st.top : st.style === 'tall' ? st.tall : st.style === 'shape' ? st.shape : 'none';
+// choosing a style or shape brings its matching font and colours, which can then be changed
+function applyLook(o){ if (o.font) st.font = o.font; if (o.pair !== undefined) [st.cBase, st.cText] = PAIRS[o.pair]; if (o.ringpos) st.ringpos = o.ringpos; if (o.rim) st.rim = o.rim; }
 
 /* ---------- controls ---------- */
 $('fonts').innerHTML = FONTS.map(f => `<button type="button" data-font="${f.id}" style="font-family:'${f.fam}';font-weight:${f.w}" aria-label="${f.fam}"></button>`).join('');
-$('charms').innerHTML = Object.entries(CHARMS).map(([k, c]) => `<button type="button" data-charm="${k}">${k === 'none' ? '' : '<canvas width="60" height="60" aria-hidden="true"></canvas>'}${c.label}</button>`).join('');
+$('styles').innerHTML = Object.entries(STYLES).map(([k, o]) => `<button type="button" data-style="${k}">${o.label}</button>`).join('');
+$('charms').innerHTML = Object.entries(STYLES).map(([sk, o]) => o.list.map(k => `<button type="button" data-charm="${k}" data-for="${sk}">${k === 'none' ? '' : '<canvas width="60" height="60" aria-hidden="true"></canvas>'}${CHARMS[k].label}</button>`).join('')).join('');
 $('sliders').innerHTML = SLIDERS.map(s => `<div class="sl"><label for="${s.id}">${s.label}</label><output id="o-${s.id}" for="${s.id}"></output><input type="range" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join('');
 $('cols').insertAdjacentHTML('afterbegin', PAIRS.map((p, i) => `<button type="button" class="sw" data-pair="${i}" style="--a:${p[0]};--b:${p[1]}" aria-label="${p[2]}"></button>`).join(''));
 
@@ -420,7 +324,7 @@ function charmDetails(ctx, kind, x, y, S, grow, mode, skip, rot){
  v.translate(m + S/2, m + S/2); if (a) v.rotate(a); if (rot === undefined && st.flip) v.scale(-1, 1); v.translate(-S/2, -S/2); v.scale(S/100, S/100);
  c.c.forEach(([p, w], i) => { if (!skip || !skip.has('c' + i)){ v.lineWidth = w; v.stroke(p); } });
  c.cf.forEach((p, i) => { if (!skip || !skip.has('f' + i)) v.fill(p); });
- c.fl.forEach(([p, w], i) => { if (skip && skip.has('l' + i)) return; if (w){ v.lineWidth = w; v.stroke(p); } else v.fill(p); });
+ c.fl.forEach(([p, w], i) => { if (skip && skip.has('l' + i)) return; if (w <= 0) v.fill(p); if (w){ v.lineWidth = Math.abs(w); v.stroke(p); } });
  v.globalCompositeOperation = 'destination-out';
  for (const [p, w] of c.hl){ if (w){ v.lineWidth = w; v.stroke(p); } else v.fill(p); }
  q.globalCompositeOperation = 'source-in'; q.drawImage(u, 0, 0);
@@ -439,29 +343,33 @@ function detailsHitting(kind, r){
 }
 for (const cv of document.querySelectorAll('#charms canvas')){
  const k = cv.parentNode.dataset.charm, x = cv.getContext('2d');
- x.fillStyle = x.strokeStyle = '#fbf7ef'; x.lineCap = x.lineJoin = 'round';
- drawCharm(x, k, 4, 4, 52, 0, 0); carveCharm(x, k, 4, 4, 52, 0, 0);
+ x.fillStyle = x.strokeStyle = '#f3c34b'; x.lineCap = x.lineJoin = 'round';
+ drawCharm(x, k, 4, 4, 52, 0, 0);
+ if (cv.parentNode.dataset.for === 'tall') carveCharm(x, k, 4, 4, 52, 0, 0);
+ else { x.globalCompositeOperation = 'source-atop'; charmDetails(x, k, 4, 4, 52, 0, 'raise', null, 0); x.globalCompositeOperation = 'source-over'; }
 }
 
 function syncUI(){
+ const sty = st.style, kind = kindNow(), shape = sty === 'shape';
  $('name').value = st.name;
- for (const b of document.querySelectorAll('[data-font]')){ b.textContent = st.name.trim() || 'Noel'; b.setAttribute('aria-pressed', b.dataset.font === st.font); }
- const inside = st.mode === 'inside';
- for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === st.mode);
- for (const b of document.querySelectorAll('[data-charm]')){ b.setAttribute('aria-pressed', b.dataset.charm === st.charm); b.disabled = inside && !BADGE[b.dataset.charm]; }
- $('sides').hidden = inside;
- $('height').closest('.sl').hidden = false; $('fitrow').hidden = !inside; $('fit').setAttribute('aria-pressed', !!st.fit); $('csize').closest('.sl').hidden = inside; $('badge').closest('.sl').hidden = !inside;
- $('border').previousElementSibling.previousElementSibling.textContent = inside ? 'Base edge around charm' : 'Border around letters';
- for (const b of document.querySelectorAll('[data-side]')){ b.setAttribute('aria-pressed', b.dataset.side === st.side); b.disabled = st.charm === 'none'; }
- $('flip').setAttribute('aria-pressed', !!st.flip); $('flip').disabled = st.charm === 'none';
- $('rings').hidden = inside;
+ for (const b of document.querySelectorAll('[data-style]')) b.setAttribute('aria-pressed', b.dataset.style === sty);
+ for (const b of document.querySelectorAll('[data-font]')){ b.textContent = st.name.trim() || 'Name'; b.setAttribute('aria-pressed', b.dataset.font === st.font); }
+ for (const b of document.querySelectorAll('[data-charm]')){ b.hidden = b.dataset.for !== sty; b.setAttribute('aria-pressed', b.dataset.charm === kind); }
+ $('charmset').hidden = sty === 'tag';
+ $('charmLegend').textContent = shape ? 'Shape' : sty === 'tall' ? 'Charm on top (holds the key ring)' : 'Charm on the first letter';
+ $('fitrow').hidden = $('rims').hidden = !shape; $('fit').setAttribute('aria-pressed', !!st.fit);
+ $('sides').hidden = sty !== 'topper'; $('flip').setAttribute('aria-pressed', !!st.flip); $('flip').disabled = kind === 'none';
+ $('ringset').hidden = sty === 'shape' || sty === 'tall';
  for (const b of document.querySelectorAll('[data-ring]')) b.setAttribute('aria-pressed', b.dataset.ring === (st.ringpos || 'left'));
- $('height').previousElementSibling.previousElementSibling.textContent = inside ? 'Name letter height' : 'Letter height';
- for (const s of SLIDERS){ $(s.id).value = st[s.id]; $('o-' + s.id).textContent = s.unit ? `${+st[s.id]}${s.unit}` : (+st[s.id]).toFixed(s.step < .1 ? 2 : 1); }
- if (inside && st.fit) $('o-height').textContent = 'auto';
- $('join').setAttribute('aria-pressed', !!st.join);
  for (const b of document.querySelectorAll('[data-rim]')) b.setAttribute('aria-pressed', b.dataset.rim === st.rim);
- $('rims').hidden = st.mode !== 'inside';
+ $('csize').closest('.sl').hidden = !(sty === 'topper' || sty === 'tall') || kind === 'none';
+ $('rot').closest('.sl').hidden = sty !== 'topper' || kind === 'none';
+ $('badge').closest('.sl').hidden = !shape;
+ $('border').previousElementSibling.previousElementSibling.textContent = shape ? 'Base edge around shape' : 'Border around letters';
+ $('height').previousElementSibling.previousElementSibling.textContent = shape ? 'Name letter height' : 'Letter height';
+ for (const s of SLIDERS){ $(s.id).value = st[s.id]; $('o-' + s.id).textContent = s.unit ? `${+st[s.id]}${s.unit}` : (+st[s.id]).toFixed(s.step < .1 ? 2 : 1); }
+ if (shape && st.fit) $('o-height').textContent = 'auto';
+ $('join').setAttribute('aria-pressed', !!st.join);
  $('cBase').value = st.cBase; $('cText').value = st.cText;
  for (const b of document.querySelectorAll('[data-pair]')){ const p = PAIRS[b.dataset.pair]; b.setAttribute('aria-pressed', p[0] === st.cBase && p[1] === st.cText); }
 }
@@ -478,7 +386,9 @@ function inkRows(w, h, draw){
  return {L, R};
 }
 function layout(s){
- if (st.mode === 'inside' && BADGE[st.charm]) return layoutBadge(s);
+ if (st.style === 'shape') return BADGE[st.shape] ? layoutBadge(s) : null;
+ if (st.style === 'tall') return layoutTall(s);
+ const kind = st.style === 'topper' && CHARMS[st.top] ? st.top : 'none', cd = CHARMS[kind];
  const F = FONTS.find(f => f.id === st.font) || FONTS[0];
  const pc = document.createElement('canvas').getContext('2d');
  pc.font = `${F.w} 200px "${F.fam}", cursive`;
@@ -488,25 +398,25 @@ function layout(s){
  pc.font = font;
  const name = st.name.trim();
  const m = name ? pc.measureText(name) : null;
- const S = st.charm !== 'none' && CHARMS[st.charm] ? cap*(+st.csize || 1.4) : 0;
+ const S = kind !== 'none' ? cap*(+st.csize || 1.4) : 0;
  if (!m && !S) return null;
  const th = (+st.rot || 0)*Math.PI/180, E = S*(Math.abs(Math.cos(th)) + Math.abs(Math.sin(th))), off = (E - S)/2;
- const bd = st.border*s, g = (st.border + st.bold)*s, pad = g + 8, bw = st.bold*s;
+ const bd = st.border*s, g = (st.border + st.bold)*s, pad = g + 8 + cap*.2, bw = st.bold*s;
  const hr = st.hole/2*s, R = hr + 3*s;
  const asc = m ? m.actualBoundingBoxAscent : 0, desc = m ? m.actualBoundingBoxDescent : 0;
  const abl = m ? m.actualBoundingBoxLeft : 0, tw = m ? abl + m.actualBoundingBoxRight : 0;
- const perch = !!(m && S && st.side === 'top');
+ const perch = !!(m && S);
  let cTop = -cap*.75 - E/2;              // charm centre sits above the middle of the capitals
  let xt = 0, xc = 0;                     // ink-left of text, box-left of the (rotated) charm
  if (perch){
   // the charm sits tilted on top of the first letter, its lower part covering the letter's top
   const fm = pc.measureText(name[0]);
   const fx = (abl + fm.actualBoundingBoxRight)/2, fa = fm.actualBoundingBoxAscent;
-  xc = fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*.3 - E/2;
+  xc = fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*((cd.sit || 82) - 52)/100 - E/2;
  } else if (m && S){
   const mg = Math.ceil(bw + 2), ov = Math.max(.7*s, cap*.05);
   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
-  const cr = inkRows(E + 2*mg, E + 2*mg, x => drawCharm(x, st.charm, mg + off, mg + off, S, bw));
+  const cr = inkRows(E + 2*mg, E + 2*mg, x => drawCharm(x, kind, mg + off, mg + off, S, bw));
   let best = null;
   for (let y = 0; y < cr.L.length; y++){
    if (cr.L[y] === null) continue;
@@ -538,12 +448,12 @@ function layout(s){
  const L = {W, H, s, ring,
   draw(ctx, grow, carve){
    if (m) text(ctx, grow);
-   if (S){ drawCharm(ctx, st.charm, cx, cy, S, grow); if (carve && !perch) carveCharm(ctx, st.charm, cx, cy, S, grow); }
+   if (S){ drawCharm(ctx, kind, cx, cy, S, grow); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, grow); }
   }};
  if (perch){
   // the charm body is raised in the base colour and covers the letter; its details are raised in the second colour
-  const sil = () => paint(W, H, x => drawCharm(x, st.charm, cx, cy, S, 0));
-  const det = () => paint(W, H, x => charmDetails(x, st.charm, cx, cy, S, 0, 'raise'));
+  const sil = () => paint(W, H, x => drawCharm(x, kind, cx, cy, S, 0));
+  const det = () => paint(W, H, x => charmDetails(x, kind, cx, cy, S, 0, 'raise'));
   L.textMask = () => {
    const T = paint(W, H, x => { text(x, bw); ringAndHole(x, ring, 'raised'); }), C = sil(), D = det();
    for (let i = 0; i < T.length; i++) T[i] = Math.max(T[i]*(1 - C[i]), D[i]);
@@ -554,6 +464,37 @@ function layout(s){
  return L;
 }
 
+// vertical name: the name turned a quarter clockwise so it reads top to bottom, capped by a charm that carries the ring
+function layoutTall(s){
+ const F = FONTS.find(f => f.id === st.font) || FONTS[0];
+ const pc = document.createElement('canvas').getContext('2d');
+ pc.font = `${F.w} 200px "${F.fam}", cursive`;
+ const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
+ const cap = st.height*s, font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
+ pc.font = font;
+ const name = st.name.trim(), m = name ? pc.measureText(name) : null;
+ const kind = st.tall !== 'none' && CHARMS[st.tall] ? st.tall : null;
+ if (!m && !kind) return null;
+ const g = (st.border + st.bold)*s, hr = st.hole/2*s, R = hr + 3*s;
+ const asc = m ? m.actualBoundingBoxAscent : cap, desc = m ? m.actualBoundingBoxDescent : 0;
+ const abl = m ? m.actualBoundingBoxLeft : 0, abr = m ? m.actualBoundingBoxRight : 0;
+ const S = kind ? Math.max(cap*(+st.csize || 1.4)*1.3, 2.8*R) : 0;
+ const pad = g + 8 + S*.08;
+ // turned text: ink spans x from -desc to asc and y from -abl to abr around the text origin
+ const midX = cap/2, ccy = -abl - S/2 + S*.16;
+ const rcy = kind ? ccy : -abl - R*.55;
+ const minX = Math.min(-desc, midX - (kind ? S/2 : R)), maxX = Math.max(asc, midX + (kind ? S/2 : R));
+ const minY = kind ? ccy - S/2 : rcy - R, maxY = m ? abr : ccy + S/2;
+ const Ox = pad - minX, Oy = pad - minY;
+ const W = Math.ceil(maxX - minX + 2*pad), H = Math.ceil(maxY - minY + 2*pad);
+ const ring = {x:Ox + midX, y:Oy + rcy, R, hr, inset:.8*s, bx:Ox + midX, by:Oy + (kind ? rcy : -abl + cap*.4)};
+ const cx = Ox + midX - S/2, cy = Oy + ccy - S/2;
+ return {W, H, s, ring,
+  draw(ctx, grow, carve){
+   if (m){ ctx.save(); ctx.translate(Ox, Oy); ctx.rotate(Math.PI/2); ctx.font = font; ctx.fillText(name, 0, 0); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, 0, 0); } ctx.restore(); }
+   if (kind){ drawCharm(ctx, kind, cx, cy, S, grow, 0); if (carve) carveCharm(ctx, kind, cx, cy, S, grow, 0); }
+  }};
+}
 function paint(W, H, fn){
  const c = document.createElement('canvas'); c.width = W; c.height = H;
  const x = c.getContext('2d', {willReadFrequently:true});
@@ -583,7 +524,7 @@ function insideDist(A, W, H){
 }
 // icing decorations that follow the badge outline a little way in: dots, a wave or a second line
 function rimDeco(x, A, W, H, s, style, avoid){
- if (style === 'line') return;
+ if (style === 'line' || style === 'none') return;
  const inA = q => { const i = (q[1] | 0)*W + (q[0] | 0); return A[i] >= .5; };
  const skip = q => !inA(q) || (avoid && q[0] > avoid[0] && q[0] < avoid[0] + avoid[2] && q[1] > avoid[1] && q[1] < avoid[1] + avoid[3]);
  const d = (style === 'dots' ? 1.35 : style === 'wave' ? 1.7 : 2.1)*s, step = (style === 'dots' ? 2.2 : .5)*s;
@@ -623,15 +564,15 @@ function dropSpecks(M, W, H, minPx){
  }
 }
 function drawBadge(x, kind, B, cx, cy, S, grow){
- drawCharm(x, kind, cx, cy, S, grow);
+ drawCharm(x, kind, cx, cy, S, grow, 0);
  if (!B.solid) return;
- x.save(); x.translate(cx + S/2, cy + S/2); x.rotate((+st.rot || 0)*Math.PI/180); x.translate(-S/2, -S/2); x.scale(S/100, S/100);
+ x.save(); x.translate(cx, cy); x.scale(S/100, S/100);
  const p = new Path2D(B.solid); x.fill(p); if (grow > 0){ x.lineWidth = 2*grow*100/S; x.stroke(p); }
  x.restore();
 }
 function layoutBadge(s){
- const F = FONTS.find(f => f.id === st.font) || FONTS[0], B = BADGE[st.charm], kind = st.charm;
- const th = (+st.rot || 0)*Math.PI/180, co = Math.cos(th), si = Math.sin(th);
+ const F = FONTS.find(f => f.id === st.font) || FONTS[0], B = BADGE[st.shape], kind = st.shape;
+ const th = 0, co = 1, si = 0, phi = B.vert ? Math.PI/2 : 0;
  const S = st.badge*s, E = S*(Math.abs(co) + Math.abs(si));
  const bd = st.border*s, bw = st.bold*s, hr = st.hole/2*s, R = hr + 3*s;
  const rot = (u, v) => { const x = (u - 50)*S/100, y = (v - 50)*S/100; return [x*co - y*si, x*si + y*co]; };
@@ -649,37 +590,47 @@ function layoutBadge(s){
  let font = '', abl = 0, tw = 0, asc = 0, desc = 0;
  if (m){
   const w0 = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h0 = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-  const ac = Math.abs(co), as = Math.abs(si), a = w0/h0;
+  const ac = B.vert ? 0 : 1, as = B.vert ? 1 : 0, a = w0/h0;
   let k;
   if (st.fit) k = Math.min((bwid - 2*bw)/(a*ac + as), (bh - 2*bw)/(a*as + ac))/h0;
   else k = st.height*s/(pc.measureText('H').actualBoundingBoxAscent || 140);   // chosen size: may spill past the charm
   font = `${F.w} ${200*k}px "${F.fam}", cursive`;
   abl = m.actualBoundingBoxLeft*k; tw = w0*k; asc = m.actualBoundingBoxAscent*k; desc = m.actualBoundingBoxDescent*k;
  }
- const tl = bcx - tw/2, tt = bcy - (asc + desc)/2;
- const minX = Math.min(-E/2, rx - R, m ? tl : Infinity), maxX = Math.max(E/2, rx + R, m ? tl + tw : -Infinity);
- const minY = Math.min(-E/2, ry - R, m ? tt : Infinity), maxY = Math.max(E/2, ry + R, m ? tt + asc + desc : -Infinity);
- const pad = bd + bw + 8, Ox = pad - minX, Oy = pad - minY;
+ const hw = B.vert ? (asc + desc)/2 : tw/2, hh = B.vert ? tw/2 : (asc + desc)/2, tl = bcx - hw, tt = bcy - hh;
+ const minX = Math.min(-E/2, rx - R, m ? tl : Infinity), maxX = Math.max(E/2, rx + R, m ? tl + 2*hw : -Infinity);
+ const minY = Math.min(-E/2, ry - R, m ? tt : Infinity), maxY = Math.max(E/2, ry + R, m ? tt + 2*hh : -Infinity);
+ const pad = bd + bw + 8 + S*.08, Ox = pad - minX, Oy = pad - minY;
  const W = Math.ceil(maxX - minX + 2*pad), H = Math.ceil(maxY - minY + 2*pad);
- const cx = Ox - S/2, cy = Oy - S/2, tx = Ox + tl + abl, tby = Oy + tt + asc;
+ const cx = Ox - S/2, cy = Oy - S/2, tpx = -tw/2 + abl, tpy = -(asc + desc)/2 + asc;
  const ring = {x:Ox + rx, y:Oy + ry, R, hr, inset:.8*s, bx:Ox + ax - .6*R*Math.cos(ang), by:Oy + ay - .6*R*Math.sin(ang)};
- const text = (x, grow) => { if (!m) return; x.font = font; x.fillText(name, tx, tby); if (grow > 0){ x.lineWidth = 2*grow; x.strokeText(name, tx, tby); } };
+ const text = (x, grow) => { if (!m) return; x.save(); x.translate(Ox + bcx, Oy + bcy); x.rotate(phi); x.font = font;
+  x.fillText(name, tpx, tpy); if (grow > 0){ x.lineWidth = 2*grow; x.strokeText(name, tpx, tpy); } x.restore(); };
+ const inBox = (x, d) => { x.save(); x.translate(cx, cy); x.scale(S/100, S/100); x.fill(new Path2D(d)); x.restore(); };
+ let lastT = null;
  return {W, H, s, ring,
+  // a name or star raised in the base colour (scribble tree): it prints with the base
+  raiseMask: B.nameBase || B.raise ? () => {
+   const Rm = paint(W, H, x => { if (B.nameBase) text(x, bw); (B.raise || []).forEach(d => inBox(x, d)); });
+   if (lastT) for (let i = 0; i < Rm.length; i++) Rm[i] = Rm[i] > .02 ? Math.min(1, Math.max(0, Rm[i] - lastT[i] + .15)) : 0;
+   return Rm;
+  } : null,
   baseMask(){ return paint(W, H, x => { drawBadge(x, kind, B, cx, cy, S, bd); text(x, bd + bw); ringAndHole(x, ring, 'base'); }); },
   textMask(){
    const A = paint(W, H, x => drawBadge(x, kind, B, cx, cy, S, 0));
-   const D = insideDist(A, W, H), edge = (st.rim === 'line' ? 1.3 : .8)*s;
-   const T = paint(W, H, x => { text(x, bw); ringAndHole(x, ring, 'raised'); });
+   const D = insideDist(A, W, H), edge = (st.rim === 'line' ? 1.3 : st.rim === 'none' ? 0 : .8)*s;
+   const T = paint(W, H, x => { if (!B.nameBase) text(x, bw); ringAndHole(x, ring, 'raised'); });
    // decorations and the icing border run up to the name and stop 1 mm short of it, as if the name sits on top
-   const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null); rimDeco(x, A, W, H, s, st.rim, null); });
+   const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null, 0); rimDeco(x, A, W, H, s, st.rim, null); });
    const Hm = m ? paint(W, H, x => text(x, bw + s)) : null;
    for (let i = 0; i < Dc.length; i++){
     const r = Math.max(A[i]*Math.max(0, Math.min(1, edge + .5 - D[i])), Dc[i]*A[i]);
     Dc[i] = Hm ? r*(1 - Hm[i]) : r;
    }
+   if (B.raise){ const Rs = paint(W, H, x => B.raise.forEach(d => inBox(x, d))); for (let i = 0; i < Dc.length; i++) Dc[i] *= 1 - Rs[i]; }
    dropSpecks(Dc, W, H, 2.2*s*s);
    for (let i = 0; i < T.length; i++) if (Dc[i] > T[i]) T[i] = Dc[i];
-   return T;
+   return lastT = T;
   }};
 }
 function raster(L, grow, withRing){
@@ -829,10 +780,19 @@ function inside(pt, P){
  }
  return c;
 }
+// drop points that sit on a straight line between their neighbours (they make zero-area triangles)
+function dropCollinear(P){
+ let Q = P, again = true;
+ while (again && Q.length > 3){ again = false; const out = [];
+  for (let i = 0, n = Q.length; i < n; i++){ const a = out.length ? out[out.length - 1] : Q[n - 1], b = Q[i], c = Q[(i + 1) % n];
+   if (Math.abs((b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0])) < 1e-5){ again = true; continue; } out.push(b); }
+  Q = out; }
+ return Q;
+}
 function shapes(A, W, H, res){
  const outers = [], holes = [];
  for (const lp of march(A, W, H)){
-  const P = simplify(lp.map(p => [p[0]*res, (H - p[1])*res]).reverse(), .025);
+  const P = dropCollinear(simplify(lp.map(p => [p[0]*res, (H - p[1])*res]).reverse(), .025));
   if (P.length < 3) continue;
   const a = area(P);
   if (Math.abs(a) < .02) continue;
@@ -872,7 +832,7 @@ function extrude(outers, z0, z1, out){
 }
 function stl(tris){
  const n = tris.length/9, buf = new ArrayBuffer(84 + n*50), dv = new DataView(buf);
- const head = 'Christmas name keychain';
+ const head = 'Name keychain';
  for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
  dv.setUint32(80, n, true);
  let o = 84;
@@ -984,16 +944,19 @@ function changed(now){
 }
 
 $('name').addEventListener('input', e => { st.name = e.target.value; changed(); });
-for (const s of SLIDERS) $(s.id).addEventListener('input', e => { st[s.id] = +e.target.value; if (s.id === 'height' && st.mode === 'inside') st.fit = false; changed(); });
+for (const s of SLIDERS) $(s.id).addEventListener('input', e => { st[s.id] = +e.target.value; if (s.id === 'height' && st.style === 'shape') st.fit = false; changed(); });
 $('form').addEventListener('click', e => {
  const b = e.target.closest('button'); if (!b) return;
  if (b.dataset.font){ st.font = b.dataset.font; changed(true); }
- else if (b.dataset.charm){ st.charm = b.dataset.charm; changed(true); }
+ else if (b.dataset.style){ st.style = b.dataset.style; applyLook(STYLES[st.style]); if (st.style === 'shape') applyLook(BADGE[st.shape]); changed(true); }
+ else if (b.dataset.charm){ const k = b.dataset.charm, c = CHARMS[k];
+  if (st.style === 'topper'){ st.top = k; st.rot = c.rot || 0; st.flip = !!c.flip; }
+  else if (st.style === 'tall') st.tall = k;
+  else if (st.style === 'shape'){ st.shape = k; applyLook(BADGE[k]); }
+  changed(true); }
  else if (b.id === 'fit'){ st.fit = !st.fit; changed(true); }
  else if (b.id === 'join'){ st.join = !st.join; changed(true); }
  else if (b.dataset.rim){ st.rim = b.dataset.rim; changed(true); }
- else if (b.dataset.mode){ st.mode = b.dataset.mode; if (st.mode === 'inside' && !BADGE[st.charm]) st.charm = 'ornament'; changed(true); }
- else if (b.dataset.side){ st.side = b.dataset.side; if (st.side === 'top' && st.charm === 'hat' && !+st.rot){ st.rot = -15; st.flip = true; } changed(true); }
  else if (b.id === 'flip'){ st.flip = !st.flip; changed(true); }
  else if (b.dataset.ring){ st.ringpos = b.dataset.ring; changed(true); }
  else if (b.dataset.pair){ [st.cBase, st.cText] = PAIRS[b.dataset.pair]; recolor(); }
@@ -1011,7 +974,7 @@ $('form').addEventListener('submit', e => e.preventDefault());
 /* ---------- downloads ---------- */
 const dlP = window.claude && window.claude.use ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : null;
 const say = t => $('status').textContent = t;
-const fileBase = () => (st.name.trim() || st.charm).replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'keychain';
+const fileBase = () => (st.name.trim() || kindNow()).replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'keychain';
 async function save(filename, tris){
  const data = new Blob([stl(tris)]);
  if (dlP){
