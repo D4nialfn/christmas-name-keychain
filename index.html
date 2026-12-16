@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A designer for 3D-printable two-colour name keychains in four styles: a script name with a charm such as a Santa hat, crown, bow, party hat, heart, daisy, star or graduation cap perched on the first letter; a vertical bubble-letter name capped by a flower, heart, star, butterfly, bow or snowflake that carries the key ring; a name inside a shape such as a striped candy cane, gingerbread person, leafy bauble, scribble tree, heart or flower; and a bold outlined varsity name tag. Pick fonts and colours, tune sizes, preview in 3D and download print-ready STL files">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Graduate&family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Graduate&family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&family=Leckerli+One&family=Kaushan+Script&family=Shrikhand&family=Oleo+Script:wght@700&family=Lily+Script+One&family=Norican&family=Grand+Hotel&family=Yellowtail&family=Chewy&family=Luckiest+Guy&family=Modak&family=Cherry+Bomb+One&family=Baloo+2:wght@800&family=Bungee&family=Alfa+Slab+One&family=Righteous&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1a26;--deep:#14121b;--card:#26222f;--ink:#fbf7ef;--soft:#cdc6d9;--red:#e2456b;--gold:#f3c34b;--line:#3b3549}
 *{box-sizing:border-box;min-width:0}
@@ -39,6 +39,7 @@ input[type=text]{width:100%;min-height:52px;font:800 20px Nunito,sans-serif;padd
 .chips button[aria-pressed=true]{border-color:var(--gold);background:#3a3150}
 .styles button{font-size:15px;font-weight:800;min-height:52px}
 .chips canvas{width:30px;height:30px}
+.fonts .fg{flex-basis:100%;font:700 11px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:6px 0 -2px}
 .fonts button{font-size:22px;line-height:1;padding:6px 14px;max-width:100%;overflow:hidden;white-space:nowrap}
 .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 20px}
 .sl[hidden]{display:none}
@@ -144,15 +145,31 @@ footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
 const $ = id => document.getElementById(id);
 
 const FONTS = [
- {id:'pacifico', fam:'Pacifico', w:400},
- {id:'lobster', fam:'Lobster', w:400},
- {id:'dancing', fam:'Dancing Script', w:700},
- {id:'berkshire', fam:'Berkshire Swash', w:400},
- {id:'fredoka', fam:'Fredoka', w:700},
- {id:'lilita', fam:'Lilita One', w:400},
- {id:'sniglet', fam:'Sniglet', w:800},
- {id:'titan', fam:'Titan One', w:400},
- {id:'graduate', fam:'Graduate', w:400}
+ {id:'pacifico', fam:'Pacifico', w:400, g:'Script'},
+ {id:'lobster', fam:'Lobster', w:400, g:'Script'},
+ {id:'dancing', fam:'Dancing Script', w:700, g:'Script'},
+ {id:'leckerli', fam:'Leckerli One', w:400, g:'Script'},
+ {id:'kaushan', fam:'Kaushan Script', w:400, g:'Script'},
+ {id:'oleo', fam:'Oleo Script', w:700, g:'Script'},
+ {id:'lily', fam:'Lily Script One', w:400, g:'Script'},
+ {id:'norican', fam:'Norican', w:400, g:'Script'},
+ {id:'grandhotel', fam:'Grand Hotel', w:400, g:'Script'},
+ {id:'yellowtail', fam:'Yellowtail', w:400, g:'Script'},
+ {id:'shrikhand', fam:'Shrikhand', w:400, g:'Script'},
+ {id:'berkshire', fam:'Berkshire Swash', w:400, g:'Script'},
+ {id:'fredoka', fam:'Fredoka', w:700, g:'Bubble'},
+ {id:'sniglet', fam:'Sniglet', w:800, g:'Bubble'},
+ {id:'chewy', fam:'Chewy', w:400, g:'Bubble'},
+ {id:'cherry', fam:'Cherry Bomb One', w:400, g:'Bubble'},
+ {id:'modak', fam:'Modak', w:400, g:'Bubble'},
+ {id:'baloo', fam:'Baloo 2', w:800, g:'Bubble'},
+ {id:'titan', fam:'Titan One', w:400, g:'Bubble'},
+ {id:'lilita', fam:'Lilita One', w:400, g:'Bold'},
+ {id:'luckiest', fam:'Luckiest Guy', w:400, g:'Bold'},
+ {id:'bungee', fam:'Bungee', w:400, g:'Bold'},
+ {id:'righteous', fam:'Righteous', w:400, g:'Bold'},
+ {id:'alfa', fam:'Alfa Slab One', w:400, g:'Bold'},
+ {id:'graduate', fam:'Graduate', w:400, g:'Bold'}
 ];
 
 const TAU = Math.PI * 2;
@@ -311,7 +328,7 @@ const kindNow = () => st.style === 'topper' ? st.top : st.style === 'tall' ? st.
 function applyLook(o){ if (o.tw) st.tw = o.tw; if (o.th) st.th = o.th; if (o.border !== undefined) st.border = o.border; if (o.font) st.font = o.font; if (o.pair !== undefined) [st.cBase, st.cText] = PAIRS[o.pair]; if (o.ringpos) st.ringpos = o.ringpos; if (o.rim) st.rim = o.rim; }
 
 /* ---------- controls ---------- */
-$('fonts').innerHTML = FONTS.map(f => `<button type="button" data-font="${f.id}" style="font-family:'${f.fam}';font-weight:${f.w}" aria-label="${f.fam}"></button>`).join('');
+$('fonts').innerHTML = FONTS.map((f, i) => (i === 0 || FONTS[i - 1].g !== f.g ? `<span class="fg">${f.g}</span>` : '') + `<button type="button" data-font="${f.id}" style="font-family:'${f.fam}';font-weight:${f.w}" aria-label="${f.fam}"></button>`).join('');
 $('styles').innerHTML = Object.entries(STYLES).map(([k, o]) => `<button type="button" data-style="${k}">${o.label}</button>`).join('');
 $('charms').innerHTML = Object.entries(STYLES).map(([sk, o]) => o.list.map(k => `<button type="button" data-charm="${k}" data-for="${sk}">${k === 'none' ? '' : '<canvas width="60" height="60" aria-hidden="true"></canvas>'}${CHARMS[k].label}</button>`).join('')).join('');
 $('sliders').innerHTML = SLIDERS.map(s => `<div class="sl"><label for="${s.id}">${s.label}</label><output id="o-${s.id}" for="${s.id}"></output><input type="range" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join('');
