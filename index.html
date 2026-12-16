@@ -192,11 +192,11 @@ const caneStripes = () => [192, 300].map(a => { const p = pol(42, 36, 2, a - 18)
 const CHARMS = {
  none: {label:'None'},
  // --- charms that sit on the first letter: the body is raised in the base colour, fl is the second colour
- hat: {label:'Santa hat', sit:82, rot:-15, flip:true,
-  f:[['M14 80C16 42 38 10 62 10C82 10 94 26 92 54L80 56C82 38 76 26 64 28C70 46 76 62 80 78Z', 0],
-     [circ(86, 62, 10.5), 0], [circ(79, 56, 6.5), 0], [circ(93, 56, 6.5), 0], [circ(93, 68, 6.5), 0], [circ(79, 68, 6.5), 0],
-     [rr(8, 74, 84, 16, 8), 0], ...[16, 28, 40, 52, 64, 76, 88].map(x => [circ(x, 88, 7), 0])],
-  fl:[F0(rr(8, 74, 84, 16, 8)), ...[16, 28, 40, 52, 64, 76, 88].map(x => F0(circ(x, 88, 7))), F0(circ(86, 62, 10.5)), F0(circ(79, 56, 6.5)), F0(circ(93, 56, 6.5)), F0(circ(93, 68, 6.5)), F0(circ(79, 68, 6.5))]},
+ // floppy Santa hat as in the reference photo: a curved white brim, the tail swooping down the left side to the pompom
+ hat: {label:'Santa hat', rot:-34, flip:false, ov:-.04, ax:.06, cs:1.15,
+  f:[['M27 70C24 42 36 14 60 11C82 9 94 36 95 66Z', 0], ['M60 11C30 9 5 36 4 74L17 76C19 50 34 28 58 26Z', 0],
+     ['M24 72Q60 56 96 68', 15], [circ(10, 82, 10.5), 0]],
+  fl:[['M24 72Q60 56 96 68', 15], F0(circ(10, 82, 10.5))]},
  crown: {label:'Crown', sit:80, rot:-10,
   f:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', 4], [circ(10, 32, 6.5), 0], [circ(50, 19, 6.5), 0], [circ(90, 32, 6.5), 0]],
   fl:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', -4], F0(circ(10, 32, 6.5)), F0(circ(50, 19, 6.5)), F0(circ(90, 32, 6.5))],
@@ -413,7 +413,7 @@ function layout(s){
  pc.font = font;
  const name = st.name.trim();
  const m = name ? pc.measureText(name) : null;
- const S = kind !== 'none' ? cap*(+st.csize || 1.4) : 0;
+ const S = kind !== 'none' ? cap*(+st.csize || 1.4)*(cd.cs || 1) : 0;
  if (!m && !S) return null;
  const th = (+st.rot || 0)*Math.PI/180, E = S*(Math.abs(Math.cos(th)) + Math.abs(Math.sin(th))), off = (E - S)/2;
  const bd = st.border*s, g = (st.border + st.bold)*s, pad = g + 8 + cap*.2, bw = st.bold*s;
@@ -421,15 +421,16 @@ function layout(s){
  const asc = m ? m.actualBoundingBoxAscent : 0, desc = m ? m.actualBoundingBoxDescent : 0;
  const abl = m ? m.actualBoundingBoxLeft : 0, tw = m ? abl + m.actualBoundingBoxRight : 0;
  const perch = !!(m && S);
+ let tabAt = null;
  let cTop = -cap*.75 - E/2;              // charm centre sits above the middle of the capitals
  let xt = 0, xc = 0;                     // ink-left of text, box-left of the (rotated) charm
  if (perch){
   // the charm sits tilted on top of the first letter, its lower part covering the letter's top
   const fm = pc.measureText(name[0]);
   const fx = (abl + fm.actualBoundingBoxRight)/2, fa = fm.actualBoundingBoxAscent;
-  xc = fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*((cd.sit || 82) - 52)/100 - E/2;
+  xc = cd.ax !== undefined ? -E/2 + S*cd.ax - cap*.05 : fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*((cd.sit || 82) - 52)/100 - E/2;
   // rest the charm on the letters: slide it down until its lowest edge meets the ink, then sink in a little
-  const mg = Math.ceil(bw + 2), ov = cap*.12;
+  const mg = Math.ceil(bw + 2), ov = cap*(cd.ov ?? .12);
   const tc = inkCols(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
   const hc = inkCols(E + 2*mg, E + 2*mg, x => drawCharm(x, kind, mg + off, mg + off, S, 0));
   let best = null;
@@ -440,6 +441,15 @@ function layout(s){
    if (best === null || v < best) best = v;
   }
   if (best !== null) cTop = best;
+  // the hanging tab: a small bump on the top edge just right of the charm, its hole clear of the letters
+  if (st.ringpos === 'top'){
+   let jr = -1; for (let j = 0; j < hc.B.length; j++) if (hc.B[j] !== null) jr = j;
+   let tx = xc - mg + jr + R*1.05;
+   if (tx > xt + tw - R) tx = xt + tw*.6;
+   const topIn = w => { let t = null; for (let c = Math.round(tx - w + mg); c <= Math.round(tx + w + mg); c++) if (c >= 0 && c < tc.T.length && tc.T[c] !== null){ const y = -asc - mg + tc.T[c]; if (t === null || y < t) t = y; } return t ?? -asc; };
+   // level with the tallest letters nearby (so it pokes above the outline), and never closer than 1.2 mm to the ink below
+   tabAt = {x:tx, y:Math.min(topIn(2.6*R) - .2*hr, topIn(hr + 1.2*s) - hr - 1.2*s)};
+  }
  } else if (m && S){
   const mg = Math.ceil(bw + 2), ov = Math.max(.7*s, cap*.05);
   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
@@ -460,7 +470,7 @@ function layout(s){
  const mid = m ? -cap/2 : cTop + E/2;
  const tab = st.ringpos === 'top' && !!m;
  // hanging tab: a ring above the name, right of any charm, its neck reaching down into the letters
- const rx = tab ? Math.max(xt + tw*.62, perch ? xc + E + R*.6 : -1e9) : 0, ry = -asc - R*.15;
+ const rx = tabAt ? tabAt.x : tab ? xt + tw*.62 : 0, ry = tabAt ? tabAt.y : -asc - R*.15;
  const mnX = tab ? Math.min(minX, rx - R) : minX, mxX = tab ? Math.max(maxX, rx + R) : maxX;
  const top = Math.min(-asc, S ? cTop : 0, tab ? ry - R : mid - R);
  const bot = Math.max(desc, S ? cTop + E : 0, tab ? 0 : mid + R);
@@ -959,12 +969,6 @@ async function build(){
  for (let i = 0; i < tA.length; i++) tA[i] *= 1 - Hh[i];
  let rA = L.raiseMask ? L.raiseMask() : null;
  if (rA) for (let i = 0; i < rA.length; i++) rA[i] *= 1 - Hh[i];
- // the key ring tab is raised to full thickness in the base colour, so it looks like the base and is strong
- if (!L.ring.inside){
-  const Rt = paint(L.W, L.H, x => { x.beginPath(); x.arc(L.ring.x, L.ring.y, L.ring.R, 0, TAU); x.fill(); x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(L.ring.x, L.ring.y, L.ring.hr, 0, TAU); x.fill(); x.restore(); });
-  for (let i = 0; i < Rt.length; i++){ const v = Rt[i] > .02 ? Math.min(Rt[i], Math.max(0, Rt[i] - tA[i] + .15)) : 0; Rt[i] = rA ? Math.max(rA[i], v) : v; }
-  rA = Rt;
- }
  if (st.join){
   let ok = bA;
   if (rA){ ok = Float32Array.from(bA); for (let i = 0; i < ok.length; i++) if (rA[i] >= .5) ok[i] = 0; }
