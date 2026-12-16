@@ -53,6 +53,7 @@ input[type=color]{width:48px;height:48px;border:2px solid var(--line);border-rad
 .btn{min-height:50px;padding:0 22px;border-radius:999px;font:800 16px Nunito,sans-serif;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff;font-size:18px}
 .btn:disabled{opacity:.5;cursor:default}
+   .note{margin:0;color:var(--soft);font-size:14px}
 #status{min-height:1.5em;margin:0;color:var(--gold);font-weight:800}
 footer{background:var(--deep);padding-block:30px 40px}
 footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
@@ -100,7 +101,7 @@ footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
     <button type="button" data-ring="left">Ring at the side</button>
    </div>
   </fieldset>
-  <fieldset><legend>Size and thickness, in mm</legend><div class="sliders" id="sliders"></div></fieldset>
+  <fieldset><legend>Size and thickness, in mm</legend><div class="sliders" id="sliders"></div><p class="note" id="sizeNote"></p></fieldset>
   <fieldset><legend>Two filament colours: base and raised</legend>
    <div class="cols" id="cols">
     <input type="color" id="cBase" aria-label="Base colour (first filament)">
@@ -182,7 +183,7 @@ const sprig = (cx, cy, r, a0, a1, n) => {
  return out; };
 // the scribble tree: one thick zig-zag line sweeping side to side, wider towards the bottom
 const scribble = () => { let d = 'M50 19'; for (let i = 0; i <= 9; i++){ const y = 24 + i*6.2, hw = 8 + i*4.2, x = i % 2 ? 50 + hw : 50 - hw; d += `Q50 ${n2(y - 4)} ${n2(x)} ${n2(y)}`; } return d; };
-const caneStripes = () => [168, 232, 296, 352].map(a => { const p = pol(42, 36, 4, a - 14), q = pol(42, 36, 38, a + 14); return [`M${p.join(' ')}L${q.join(' ')}`, 10.5]; });
+const caneStripes = () => [192, 300].map(a => { const p = pol(42, 36, 2, a - 18), q = pol(42, 36, 40, a + 18); return [`M${p.join(' ')}L${q.join(' ')}`, 13]; });
 
 /* Charms. Each is drawn in a 100 x 100 box.
    f: filled outline shapes [svg path, rounding]; s: outline strokes [path, width]  -> the charm's silhouette
@@ -230,16 +231,16 @@ const CHARMS = {
   ['M44 54L32 88L44 83L50 60Z', 2], ['M56 54L68 88L56 83L50 60Z', 2], [circ(50, 50, 17), 0]], c:[['M34 42Q24 35 14 38', 3], ['M66 42Q76 35 86 38', 3]]},
  t_flake: {label:'Snowflake', s:[[flake(), 8]], f:[[circ(50, 50, 18), 0]]},
  // --- shapes with the name inside: the outline is the base, fl is raised in the second colour
- cane: {label:'Candy cane', s:[['M62 87V36A20 20 0 0 0 22 36V46', 22]], fl:caneStripes()},
+ cane: {label:'Candy cane', s:[['M62 87V36A20 20 0 0 0 22 38V48', 23]], fl:caneStripes()},
  ginger: {label:'Gingerbread', s:[['M50 46L13 39M50 46L87 39', 18], ['M43 68L31 89M57 68L69 89', 18]],
-  f:[[circ(50, 21, 17), 0], [ell(50, 58, 22, 24), 0], [ell(30, 8, 7, 4.5, -20), 0], [ell(43, 7, 7, 4.5, 20), 0]],
-  fl:[F0(ell(30, 8, 7, 4.5, -20)), F0(ell(43, 7, 7, 4.5, 20)), F0(circ(36.5, 8, 3)),
-      ['M37 19Q41 23 45 19', 2.4], ['M55 19Q59 23 63 19', 2.4], ['M43 27Q50 33 57 27', 2.6], F0(circ(38, 26, 2.6)), F0(circ(62, 26, 2.6)),
+  f:[[circ(50, 21, 17), 0], [ell(50, 58, 22, 24), 0], [ell(28, 9, 8.5, 5.5, -20), 0], [ell(44, 6, 8.5, 5.5, 20), 0]],
+  fl:[F0(ell(28, 9, 8.5, 5.5, -20)), F0(ell(44, 6, 8.5, 5.5, 20)), F0(circ(36, 8, 3.6)),
+      ['M37 19Q41 23 45 19', 2.4], ['M55 19Q59 23 63 19', 2.4], ['M38 20.6L36.4 23.2M41 21.9V24.8M44 20.6L45.6 23.2M56 20.6L54.4 23.2M59 21.9V24.8M62 20.6L63.6 23.2', 1.5], ['M43 27Q50 33 57 27', 2.6], F0(circ(38, 26, 2.6)), F0(circ(62, 26, 2.6)),
       F0('M30 35Q50 44 70 35L70 41Q50 50 30 41Z'), F0('M57 42L64 56L58 58L53 44Z'),
       ['M21 30Q17 35 21 39Q25 44 21 48', 2.4], [mirrorX('M21 30Q17 35 21 39Q25 44 21 48'), 2.4],
       ['M24 80Q30 79 32 83Q35 88 41 88', 2.4], [mirrorX('M24 80Q30 79 32 83Q35 88 41 88'), 2.4]]},
- bauble: {label:'Bauble', f:[[circ(50, 54, 44), 0], [rr(40, 3, 20, 11, 2), 0]],
-  fl:[F0(ell(40, 21, 10, 6, -15)), F0(ell(60, 21, 10, 6, 15)), F0(circ(50, 22, 4.2)), ['M48 25L41 38', 3.4], ['M52 25L59 38', 3.4], ['M50 22V9', 3],
+ bauble: {label:'Bauble', f:[[circ(50, 55, 43), 0], [rr(37, 0, 26, 17, 3), 0]],
+  fl:[F0(rr(37, 0, 26, 17, 3)), F0(ell(39, 23, 11, 6.5, -15)), F0(ell(61, 23, 11, 6.5, 15)), F0(circ(50, 24, 4.5)), ['M48 27L40 41', 3.6], ['M52 27L60 41', 3.6],
       ...sprig(50, 54, 37, 222, 150, 5), ...sprig(50, 54, 37, -42, 30, 5),
       F0(leaf(50, 89, 32, 83, 7, 3)), F0(leaf(50, 89, 68, 83, 7, 3)), F0(circ(46, 91, 3.2)), F0(circ(54, 91, 3.2)), F0(circ(50, 85, 3.2)), ['M50 89V99', 3]]},
  tree: {label:'Scribble tree', s:[[scribble(), 15]], f:[[rr(42, 80, 16, 16, 3), 0], [starD(50, 11, 11, 5), 3]],
@@ -251,17 +252,17 @@ const CHARMS = {
 // name-inside shapes: name area [x, y, w, h] in the box, where the ring hangs, and how they print
 const BADGE = {
  cane:{box:[52, 47, 20, 48], at:[42, 5], vert:true, rim:'none', font:'fredoka', pair:0},
- ginger:{box:[27, 49, 46, 21], at:[52, 3], rim:'line', font:'pacifico', pair:3},
- bauble:{box:[17, 40, 66, 28], at:[50, 3], rim:'line', font:'pacifico', pair:4},
+ ginger:{box:[26, 49, 48, 22], at:[52, 3], rim:'line', font:'pacifico', pair:3},
+ bauble:{box:[17, 42, 66, 28], at:[50, 3], hole:[50, 8], rim:'line', font:'pacifico', pair:4},
  tree:{box:[14, 52, 72, 22], at:[50, 0], rim:'none', font:'dancing', pair:5, nameBase:true, raise:[starD(50, 11, 11, 5)]},
  hheart:{box:[15, 27, 70, 30], at:[50, 20], rim:'double', font:'pacifico', pair:1},
  flower:{box:[25, 40, 50, 20], at:[50, 1], rim:'line', font:'fredoka', pair:6}
 };
 const STYLES = {
- topper:{label:'Charm on name', list:['hat', 'crown', 'bow', 'party', 'heart', 'daisy', 'star', 'grad', 'none'], font:'pacifico', pair:0, ringpos:'top'},
- tall:{label:'Vertical name', list:['t_flower', 't_heart', 't_star', 't_butterfly', 't_bow', 't_flake', 'none'], font:'fredoka', pair:1},
- shape:{label:'Name in a shape', list:Object.keys(BADGE)},
- tag:{label:'Bold name tag', list:[], font:'graduate', pair:2, ringpos:'left'}
+ topper:{tw:155, th:50, border:2.5, label:'Charm on name', list:['hat', 'crown', 'bow', 'party', 'heart', 'daisy', 'star', 'grad', 'none'], font:'pacifico', pair:0, ringpos:'top'},
+ tall:{tw:50, th:155, border:3, label:'Vertical name', list:['t_flower', 't_heart', 't_star', 't_butterfly', 't_bow', 't_flake', 'none'], font:'fredoka', pair:1},
+ shape:{tw:50, th:155, border:.6, label:'Name in a shape', list:Object.keys(BADGE)},
+ tag:{tw:155, th:50, border:3.5, label:'Bold name tag', list:[], font:'graduate', pair:2, ringpos:'left'}
 };
 
 const charmCache = {};
@@ -274,28 +275,32 @@ function charmDef(k){
 }
 
 const SLIDERS = [
+ {id:'tw', label:'Total width', min:20, max:200, step:1, def:155},
+ {id:'th', label:'Total height', min:15, max:200, step:1, def:50},
  {id:'height', label:'Letter height', min:8, max:30, step:.5, def:14},
  {id:'base', label:'Base thickness', min:1.6, max:6, step:.2, def:3},
  {id:'raise', label:'Letter raise', min:.4, max:4, step:.2, def:1.6},
- {id:'border', label:'Border around letters', min:1.5, max:6, step:.25, def:3},
+ {id:'border', label:'Border around letters', min:0, max:6, step:.1, def:3},
  {id:'hole', label:'Ring hole diameter', min:3, max:8, step:.5, def:4.5},
  {id:'bold', label:'Letter boldness', min:0, max:1, step:.05, def:.3},
  {id:'csize', label:'Charm size, × letter height', min:.9, max:2.2, step:.05, def:1.4},
- {id:'badge', label:'Shape height', min:35, max:100, step:1, def:60},
  {id:'rot', label:'Charm rotation', min:-180, max:180, step:5, def:0, unit:'°'}
 ];
 const PAIRS = [['#d0142f','#fbf7ef','Red and white'],['#fbf7ef','#f27aa5','White and pink'],['#1f4fa8','#fbf7ef','Blue and white'],['#c08a52','#fbf7ef','Ginger and icing'],
  ['#8fd3cf','#f6ecd8','Mint and cream'],['#f3e6c8','#6f8f5e','Cream and sage'],['#f7c948','#fbf7ef','Sunny and white'],['#2b2b2b','#f3c34b','Black and gold']];
-const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', flip:true, rim:'none', join:true, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
+const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', flip:true, rim:'none', join:false, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
 SLIDERS.forEach(s => DEF[s.id] = s.def);
+DEF.border = 2.5;
 DEF.rot = -15;
-const KEY = 'nameKeychain.v1';
+const KEY = 'nameKeychain.v2';
 let st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (!STYLES[st.style]) st.style = 'topper';
+// the design is scaled so it fits inside the total width and height: AUTO holds the letter height and shape size that do it
+const AUTO = {h:14, b:60};
 const kindNow = () => st.style === 'topper' ? st.top : st.style === 'tall' ? st.tall : st.style === 'shape' ? st.shape : 'none';
 // choosing a style or shape brings its matching font and colours, which can then be changed
-function applyLook(o){ if (o.font) st.font = o.font; if (o.pair !== undefined) [st.cBase, st.cText] = PAIRS[o.pair]; if (o.ringpos) st.ringpos = o.ringpos; if (o.rim) st.rim = o.rim; }
+function applyLook(o){ if (o.tw) st.tw = o.tw; if (o.th) st.th = o.th; if (o.border !== undefined) st.border = o.border; if (o.font) st.font = o.font; if (o.pair !== undefined) [st.cBase, st.cText] = PAIRS[o.pair]; if (o.ringpos) st.ringpos = o.ringpos; if (o.rim) st.rim = o.rim; }
 
 /* ---------- controls ---------- */
 $('fonts').innerHTML = FONTS.map(f => `<button type="button" data-font="${f.id}" style="font-family:'${f.fam}';font-weight:${f.w}" aria-label="${f.fam}"></button>`).join('');
@@ -364,7 +369,7 @@ function syncUI(){
  for (const b of document.querySelectorAll('[data-rim]')) b.setAttribute('aria-pressed', b.dataset.rim === st.rim);
  $('csize').closest('.sl').hidden = !(sty === 'topper' || sty === 'tall') || kind === 'none';
  $('rot').closest('.sl').hidden = sty !== 'topper' || kind === 'none';
- $('badge').closest('.sl').hidden = !shape;
+ $('height').closest('.sl').hidden = !shape;
  $('border').previousElementSibling.previousElementSibling.textContent = shape ? 'Base edge around shape' : 'Border around letters';
  $('height').previousElementSibling.previousElementSibling.textContent = shape ? 'Name letter height' : 'Letter height';
  for (const s of SLIDERS){ $(s.id).value = st[s.id]; $('o-' + s.id).textContent = s.unit ? `${+st[s.id]}${s.unit}` : (+st[s.id]).toFixed(s.step < .1 ? 2 : 1); }
@@ -393,7 +398,7 @@ function layout(s){
  const pc = document.createElement('canvas').getContext('2d');
  pc.font = `${F.w} 200px "${F.fam}", cursive`;
  const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
- const cap = st.height * s;
+ const cap = AUTO.h * s;
  const font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
  pc.font = font;
  const name = st.name.trim();
@@ -448,7 +453,7 @@ function layout(s){
  const L = {W, H, s, ring,
   draw(ctx, grow, carve){
    if (m) text(ctx, grow);
-   if (S){ drawCharm(ctx, kind, cx, cy, S, grow); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, grow); }
+   if (S){ const cg = grow > bw + .01 ? Math.min(grow, .7*s) : grow; drawCharm(ctx, kind, cx, cy, S, cg); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, cg); }
   }};
  if (perch){
   // the charm body is raised in the base colour and covers the letter; its details are raised in the second colour
@@ -470,8 +475,8 @@ function layoutTall(s){
  const pc = document.createElement('canvas').getContext('2d');
  pc.font = `${F.w} 200px "${F.fam}", cursive`;
  const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
- const cap = st.height*s, font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
- pc.font = font;
+ const cap = AUTO.h*s, font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
+ pc.font = font; pc.letterSpacing = '-0.03em';
  const name = st.name.trim(), m = name ? pc.measureText(name) : null;
  const kind = st.tall !== 'none' && CHARMS[st.tall] ? st.tall : null;
  if (!m && !kind) return null;
@@ -487,12 +492,13 @@ function layoutTall(s){
  const minY = kind ? ccy - S/2 : rcy - R, maxY = m ? abr : ccy + S/2;
  const Ox = pad - minX, Oy = pad - minY;
  const W = Math.ceil(maxX - minX + 2*pad), H = Math.ceil(maxY - minY + 2*pad);
- const ring = {x:Ox + midX, y:Oy + rcy, R, hr, inset:.8*s, bx:Ox + midX, by:Oy + (kind ? rcy : -abl + cap*.4)};
+ const ring = {x:Ox + midX, y:Oy + rcy, R, hr, inset:.8*s, bx:Ox + midX, by:Oy + (kind ? rcy : -abl + cap*.4), inside:!!kind};
  const cx = Ox + midX - S/2, cy = Oy + ccy - S/2;
  return {W, H, s, ring,
   draw(ctx, grow, carve){
-   if (m){ ctx.save(); ctx.translate(Ox, Oy); ctx.rotate(Math.PI/2); ctx.font = font; ctx.fillText(name, 0, 0); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, 0, 0); } ctx.restore(); }
-   if (kind){ drawCharm(ctx, kind, cx, cy, S, grow, 0); if (carve) carveCharm(ctx, kind, cx, cy, S, grow, 0); }
+   if (m){ ctx.save(); ctx.translate(Ox, Oy); ctx.rotate(Math.PI/2); ctx.font = font; ctx.letterSpacing = '-0.03em'; ctx.fillText(name, 0, 0); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, 0, 0); } ctx.restore(); }
+   if (kind){ drawCharm(ctx, kind, cx, cy, S, grow, 0); if (carve) carveCharm(ctx, kind, cx, cy, S, grow, 0);
+    if (carve && kind === 't_flower'){ ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = .9*s; ctx.beginPath(); ctx.arc(ring.x, ring.y, hr + 1.8*s, 0, TAU); ctx.stroke(); ctx.restore(); } }
   }};
 }
 function paint(W, H, fn){
@@ -509,7 +515,7 @@ function ringAndHole(x, r, part){
  if (part === 'base'){
   x.beginPath(); x.arc(r.x, r.y, r.R, 0, TAU); x.fill();
   x.lineWidth = r.R*1.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(r.x, r.y); x.lineTo(r.bx, r.by); x.stroke();
- } else if (part === 'raised'){ x.beginPath(); x.arc(r.x, r.y, r.R - r.inset, 0, TAU); x.fill(); }
+ }
  x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(r.x, r.y, r.hr, 0, TAU); x.fill(); x.restore();
 }
 // distance (in pixels) from each inside pixel to the outside, for the raised rim
@@ -523,11 +529,11 @@ function insideDist(A, W, H){
  return D;
 }
 // icing decorations that follow the badge outline a little way in: dots, a wave or a second line
-function rimDeco(x, A, W, H, s, style, avoid){
+function rimDeco(x, A, W, H, s, style, avoid, gap = 0){
  if (style === 'line' || style === 'none') return;
  const inA = q => { const i = (q[1] | 0)*W + (q[0] | 0); return A[i] >= .5; };
  const skip = q => !inA(q) || (avoid && q[0] > avoid[0] && q[0] < avoid[0] + avoid[2] && q[1] > avoid[1] && q[1] < avoid[1] + avoid[3]);
- const d = (style === 'dots' ? 1.35 : style === 'wave' ? 1.7 : 2.1)*s, step = (style === 'dots' ? 2.2 : .5)*s;
+ const d = ((style === 'dots' ? .7 : style === 'wave' ? 1 : 2.4) + gap)*s, step = (style === 'dots' ? 2.2 : .5)*s;
  for (const lp of march(A, W, H)){
   const n = lp.length, cum = [0];
   for (let i = 1; i <= n; i++){ const a = lp[i - 1], b = lp[i % n]; cum[i] = cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]); }
@@ -545,10 +551,6 @@ function rimDeco(x, A, W, H, s, style, avoid){
    x.lineWidth = (style === 'wave' ? .8 : .65)*s; x.beginPath(); let pen = false;
    for (const q of out.concat([out[0]])){ if (skip(q)){ pen = false; continue; } pen ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); pen = true; }
    x.stroke();
-   if (style === 'double'){ // stitch ties from the edge to the inner line, so the line is one piece with the border
-    const every = Math.max(1, Math.round(6*s/sp)); x.lineWidth = .65*s;
-    for (let k = 0; k < cnt; k += every){ const q = out[k]; if (skip(q)) continue; x.beginPath(); x.moveTo(pts[k][0] + (q[0] - pts[k][0])*.2, pts[k][1] + (q[1] - pts[k][1])*.2); x.lineTo(q[0], q[1]); x.stroke(); }
-   }
   }
  }
 }
@@ -573,7 +575,7 @@ function drawBadge(x, kind, B, cx, cy, S, grow){
 function layoutBadge(s){
  const F = FONTS.find(f => f.id === st.font) || FONTS[0], B = BADGE[st.shape], kind = st.shape;
  const th = 0, co = 1, si = 0, phi = B.vert ? Math.PI/2 : 0;
- const S = st.badge*s, E = S*(Math.abs(co) + Math.abs(si));
+ const S = AUTO.b*s, E = S*(Math.abs(co) + Math.abs(si));
  const bd = st.border*s, bw = st.bold*s, hr = st.hole/2*s, R = hr + 3*s;
  const rot = (u, v) => { const x = (u - 50)*S/100, y = (v - 50)*S/100; return [x*co - y*si, x*si + y*co]; };
  const name = st.name.trim();
@@ -583,7 +585,8 @@ function layoutBadge(s){
  // ring hangs from the badge's attach point, turned with the charm
  const ang = (B.at[2] ?? -90)*Math.PI/180 + th;
  const [ax, ay] = rot(B.at[0], B.at[1]);
- const rx = ax + .7*R*Math.cos(ang), ry = ay + .7*R*Math.sin(ang);
+ const [hx, hy] = B.hole ? rot(B.hole[0], B.hole[1]) : [0, 0];
+ const rx = B.hole ? hx : ax + .7*R*Math.cos(ang), ry = B.hole ? hy : ay + .7*R*Math.sin(ang);
  // the name stays level, sized to fit the turned name area
  const [bcx, bcy] = rot(B.box[0] + B.box[2]/2, B.box[1] + B.box[3]/2);
  const bwid = B.box[2]*S/100, bh = B.box[3]*S/100;
@@ -603,7 +606,8 @@ function layoutBadge(s){
  const pad = bd + bw + 8 + S*.08, Ox = pad - minX, Oy = pad - minY;
  const W = Math.ceil(maxX - minX + 2*pad), H = Math.ceil(maxY - minY + 2*pad);
  const cx = Ox - S/2, cy = Oy - S/2, tpx = -tw/2 + abl, tpy = -(asc + desc)/2 + asc;
- const ring = {x:Ox + rx, y:Oy + ry, R, hr, inset:.8*s, bx:Ox + ax - .6*R*Math.cos(ang), by:Oy + ay - .6*R*Math.sin(ang)};
+ const ring = B.hole ? {x:Ox + rx, y:Oy + ry, R:hr + 1.6*s, hr, inset:0, bx:Ox + rx, by:Oy + ry, inside:true}
+  : {x:Ox + rx, y:Oy + ry, R, hr, inset:.8*s, bx:Ox + ax - .6*R*Math.cos(ang), by:Oy + ay - .6*R*Math.sin(ang)};
  const text = (x, grow) => { if (!m) return; x.save(); x.translate(Ox + bcx, Oy + bcy); x.rotate(phi); x.font = font;
   x.fillText(name, tpx, tpy); if (grow > 0){ x.lineWidth = 2*grow; x.strokeText(name, tpx, tpy); } x.restore(); };
  const inBox = (x, d) => { x.save(); x.translate(cx, cy); x.scale(S/100, S/100); x.fill(new Path2D(d)); x.restore(); };
@@ -618,13 +622,14 @@ function layoutBadge(s){
   baseMask(){ return paint(W, H, x => { drawBadge(x, kind, B, cx, cy, S, bd); text(x, bd + bw); ringAndHole(x, ring, 'base'); }); },
   textMask(){
    const A = paint(W, H, x => drawBadge(x, kind, B, cx, cy, S, 0));
-   const D = insideDist(A, W, H), edge = (st.rim === 'line' ? 1.3 : st.rim === 'none' ? 0 : .8)*s;
+   const D = insideDist(A, W, H), gap = 1.2*s, lw = 1.1*s, band = st.rim === 'line' || st.rim === 'double';
    const T = paint(W, H, x => { if (!B.nameBase) text(x, bw); ringAndHole(x, ring, 'raised'); });
    // decorations and the icing border run up to the name and stop 1 mm short of it, as if the name sits on top
-   const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null, 0); rimDeco(x, A, W, H, s, st.rim, null); });
+   const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null, 0); rimDeco(x, A, W, H, s, st.rim, null, 1.2); });
    const Hm = m ? paint(W, H, x => text(x, bw + s)) : null;
    for (let i = 0; i < Dc.length; i++){
-    const r = Math.max(A[i]*Math.max(0, Math.min(1, edge + .5 - D[i])), Dc[i]*A[i]);
+    const inner = Math.max(0, Math.min(1, D[i] - gap + .5));
+    const r = Math.max(band ? inner*Math.max(0, Math.min(1, gap + lw + .5 - D[i])) : 0, Dc[i]*inner);
     Dc[i] = Hm ? r*(1 - Hm[i]) : r;
    }
    if (B.raise){ const Rs = paint(W, H, x => B.raise.forEach(d => inBox(x, d))); for (let i = 0; i < Dc.length; i++) Dc[i] *= 1 - Rs[i]; }
@@ -897,18 +902,47 @@ function setGeom(mesh, tris, cx, cy){
 
 /* ---------- build ---------- */
 let model = null, job = 0;
+// scale the letter height (or the shape size) until the whole keychain fits inside the total width and height
+function maskBox(L){
+ const A = L.baseMask ? L.baseMask() : raster(L, (st.border + st.bold)*L.s, true);
+ let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+ for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) if (A[y*L.W + x] >= .5){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+ return x1 < 0 ? null : {w:(x1 - x0 + 1)/L.s, h:(y1 - y0 + 1)/L.s};
+}
+function fitSize(){
+ const key = st.style === 'shape' ? 'b' : 'h', lim = key === 'b' ? [15, 260] : [3, 90];
+ for (let it = 0; it < 6; it++){
+  const sc = Math.min(4, 1200/Math.max(st.tw, st.th));
+  const L = layout(sc); if (!L) return;
+  const bb = maskBox(L); if (!bb) return;
+  const k = Math.min(st.tw/bb.w, st.th/bb.h);
+  AUTO[key] = Math.max(lim[0], Math.min(lim[1], AUTO[key]*k));
+  if (Math.abs(k - 1) < .006) break;
+ }
+}
 async function build(){
  const my = ++job;
  const F = FONTS.find(f => f.id === st.font) || FONTS[0];
  try { await document.fonts.load(`${F.w} 100px "${F.fam}"`, st.name || 'H'); } catch (e) {}
  if (my !== job) return;
+ fitSize();
  let L = layout(10);
  if (!L){ model = null; $('dims').textContent = 'Type a name or pick a charm'; setButtons(); return; }
  if (L.W > 2600) L = layout(10*2600/L.W);
  const res = 1/L.s;
  const bA = L.baseMask ? L.baseMask() : raster(L, (st.border + st.bold)*L.s, true);
  let tA = L.textMask ? L.textMask() : raster(L, st.bold*L.s, false);
- const rA = L.raiseMask ? L.raiseMask() : null;
+ // the ring hole goes through every layer
+ const Hh = paint(L.W, L.H, x => { x.beginPath(); x.arc(L.ring.x, L.ring.y, L.ring.hr, 0, TAU); x.fill(); });
+ for (let i = 0; i < tA.length; i++) tA[i] *= 1 - Hh[i];
+ let rA = L.raiseMask ? L.raiseMask() : null;
+ if (rA) for (let i = 0; i < rA.length; i++) rA[i] *= 1 - Hh[i];
+ // the key ring tab is raised to full thickness in the base colour, so it looks like the base and is strong
+ if (!L.ring.inside){
+  const Rt = paint(L.W, L.H, x => { x.beginPath(); x.arc(L.ring.x, L.ring.y, L.ring.R, 0, TAU); x.fill(); x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(L.ring.x, L.ring.y, L.ring.hr, 0, TAU); x.fill(); x.restore(); });
+  for (let i = 0; i < Rt.length; i++){ const v = Rt[i] > .02 ? Math.min(Rt[i], Math.max(0, Rt[i] - tA[i] + .15)) : 0; Rt[i] = rA ? Math.max(rA[i], v) : v; }
+  rA = Rt;
+ }
  if (st.join){
   let ok = bA;
   if (rA){ ok = Float32Array.from(bA); for (let i = 0; i < ok.length; i++) if (rA[i] >= .5) ok[i] = 0; }
@@ -924,6 +958,7 @@ async function build(){
  for (let i = 0; i < bT.length; i += 3){ x0 = Math.min(x0, bT[i]); x1 = Math.max(x1, bT[i]); y0 = Math.min(y0, bT[i+1]); y1 = Math.max(y1, bT[i+1]); }
  model = {bS, tS, bT, tT, base, top};
  $('dims').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${top.toFixed(1)} mm`;
+ $('sizeNote').textContent = `Fits inside ${st.tw} × ${st.th} mm, keeping its proportions: ${(x1 - x0).toFixed(1)} mm wide and ${(y1 - y0).toFixed(1)} mm high.`;
  $('pauseTip').textContent = `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) so the letters print in a second colour.`;
  if (renderer){
   setGeom(baseMesh, bT, (x0 + x1)/2, (y0 + y1)/2); setGeom(textMesh, tT, (x0 + x1)/2, (y0 + y1)/2);

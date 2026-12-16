@@ -13,7 +13,7 @@ Design a two-colour 3D-printable name keychain in your browser and download the 
 
 ## Features
 
-- Nine fonts, colour presets or your own two colours, and sliders for size and thickness
+- Total width and height (the design fits inside, keeping its proportions), nine fonts, colour presets or your own two colours, and thickness sliders
 - Live 3D preview
 - Download the whole keychain, or the base and raised layers separately for multi-colour printers
 - The raised colour can be joined into one piece so it lines up easily when printed apart
