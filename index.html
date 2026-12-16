@@ -93,13 +93,19 @@ footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
     <button type="button" data-rim="double">Double line</button>
     <button type="button" data-rim="none">No edge</button>
    </div>
-   <div class="chips" id="sides"><button type="button" id="flip">Mirror charm</button></div>
+   <div class="chips" id="sides">
+    <button type="button" data-at="first">On first letter</button>
+    <button type="button" data-at="last">On last letter</button>
+    <button type="button" id="flip">Mirror charm</button>
+   </div>
   </fieldset>
   <fieldset id="ringset"><legend>Key ring</legend>
    <div class="chips" id="rings">
     <button type="button" data-ring="top">Hanging tab on top</button>
     <button type="button" data-ring="left">Ring at the side</button>
+    <button type="button" data-ring="free">Drag to place hole</button>
    </div>
+   <p class="note" id="dragNote" hidden>Drag on the preview to move the hole. The base grows out to reach it.</p>
   </fieldset>
   <fieldset><legend>Size and thickness, in mm</legend><div class="sliders" id="sliders"></div><p class="note" id="sizeNote"></p></fieldset>
   <fieldset><legend>Two filament colours: base and raised</legend>
@@ -290,7 +296,7 @@ const SLIDERS = [
 ];
 const PAIRS = [['#d0142f','#fbf7ef','Red and white'],['#fbf7ef','#f27aa5','White and pink'],['#1f4fa8','#fbf7ef','Blue and white'],['#c08a52','#fbf7ef','Ginger and icing'],
  ['#8fd3cf','#f6ecd8','Mint and cream'],['#f3e6c8','#6f8f5e','Cream and sage'],['#f7c948','#fbf7ef','Sunny and white'],['#2b2b2b','#f3c34b','Black and gold']];
-const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', flip:false, rim:'none', join:false, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
+const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', at:'first', flip:false, rim:'none', join:false, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1]};
 SLIDERS.forEach(s => DEF[s.id] = s.def);
 DEF.border = 4;
 DEF.rot = 0;
@@ -311,10 +317,12 @@ $('charms').innerHTML = Object.entries(STYLES).map(([sk, o]) => o.list.map(k => 
 $('sliders').innerHTML = SLIDERS.map(s => `<div class="sl"><label for="${s.id}">${s.label}</label><output id="o-${s.id}" for="${s.id}"></output><input type="range" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join('');
 $('cols').insertAdjacentHTML('afterbegin', PAIRS.map((p, i) => `<button type="button" class="sw" data-pair="${i}" style="--a:${p[0]};--b:${p[1]}" aria-label="${p[2]}"></button>`).join(''));
 
+let MIRROR = false;   // true while the charm sits on the last letter: everything about it is mirrored
 function drawCharm(ctx, kind, x, y, S, grow, rot){
  const c = charmDef(kind); if (!c) return;
- const g = grow*100/S, a = (rot ?? (+st.rot || 0))*Math.PI/180;
- ctx.save(); ctx.translate(x + S/2, y + S/2); if (a) ctx.rotate(a); if (rot === undefined && st.flip) ctx.scale(-1, 1); ctx.translate(-S/2, -S/2); ctx.scale(S/100, S/100);
+ const mir = rot === undefined && MIRROR;
+ const g = grow*100/S, a = (mir ? -1 : 1)*(rot ?? (+st.rot || 0))*Math.PI/180;
+ ctx.save(); ctx.translate(x + S/2, y + S/2); if (a) ctx.rotate(a); if (rot === undefined && st.flip !== mir) ctx.scale(-1, 1); ctx.translate(-S/2, -S/2); ctx.scale(S/100, S/100);
  for (const [p, r] of c.f){ ctx.fill(p); if (r + 2*g > 0){ ctx.lineWidth = r + 2*g; ctx.stroke(p); } }
  for (const [p, w] of c.s){ ctx.lineWidth = w + 2*g; ctx.stroke(p); }
  ctx.restore();
@@ -322,13 +330,13 @@ function drawCharm(ctx, kind, x, y, S, grow, rot){
 // the charm's detail lines kept inside its own outline: carved out (beside mode) or raised (badge mode)
 function charmDetails(ctx, kind, x, y, S, grow, mode, skip, rot){
  const c = charmDef(kind); if (!c || !(c.c.length || c.cf.length || c.fl.length)) return;
- const a = (rot ?? (+st.rot || 0))*Math.PI/180;
+ const mir = rot === undefined && MIRROR, a = (mir ? -1 : 1)*(rot ?? (+st.rot || 0))*Math.PI/180;
  const m = Math.ceil(grow + 4 + S*.25), t = document.createElement('canvas'); t.width = t.height = Math.ceil(S + 2*m);
  const q = t.getContext('2d'); q.fillStyle = q.strokeStyle = '#000'; q.lineJoin = q.lineCap = 'round';
  drawCharm(q, kind, m, m, S, grow, rot);
  const u = document.createElement('canvas'); u.width = u.height = t.width;
  const v = u.getContext('2d'); v.fillStyle = v.strokeStyle = '#000'; v.lineJoin = v.lineCap = 'round';
- v.translate(m + S/2, m + S/2); if (a) v.rotate(a); if (rot === undefined && st.flip) v.scale(-1, 1); v.translate(-S/2, -S/2); v.scale(S/100, S/100);
+ v.translate(m + S/2, m + S/2); if (a) v.rotate(a); if (rot === undefined && st.flip !== mir) v.scale(-1, 1); v.translate(-S/2, -S/2); v.scale(S/100, S/100);
  c.c.forEach(([p, w], i) => { if (!skip || !skip.has('c' + i)){ v.lineWidth = w; v.stroke(p); } });
  c.cf.forEach((p, i) => { if (!skip || !skip.has('f' + i)) v.fill(p); });
  c.fl.forEach(([p, w], i) => { if (skip && skip.has('l' + i)) return; if (w <= 0) v.fill(p); if (w){ v.lineWidth = Math.abs(w); v.stroke(p); } });
@@ -363,11 +371,13 @@ function syncUI(){
  for (const b of document.querySelectorAll('[data-font]')){ b.textContent = st.name.trim() || 'Name'; b.setAttribute('aria-pressed', b.dataset.font === st.font); }
  for (const b of document.querySelectorAll('[data-charm]')){ b.hidden = b.dataset.for !== sty; b.setAttribute('aria-pressed', b.dataset.charm === kind); }
  $('charmset').hidden = sty === 'tag';
- $('charmLegend').textContent = shape ? 'Shape' : sty === 'tall' ? 'Charm on top (holds the key ring)' : 'Charm on the first letter';
+ $('charmLegend').textContent = shape ? 'Shape' : sty === 'tall' ? 'Charm on top (holds the key ring)' : 'Charm on the name';
  $('fitrow').hidden = $('rims').hidden = !shape; $('fit').setAttribute('aria-pressed', !!st.fit);
  $('sides').hidden = sty !== 'topper'; $('flip').setAttribute('aria-pressed', !!st.flip); $('flip').disabled = kind === 'none';
  $('ringset').hidden = sty === 'shape' || sty === 'tall';
  for (const b of document.querySelectorAll('[data-ring]')) b.setAttribute('aria-pressed', b.dataset.ring === (st.ringpos || 'left'));
+ for (const b of document.querySelectorAll('[data-at]')){ b.setAttribute('aria-pressed', b.dataset.at === (st.at || 'first')); b.disabled = kind === 'none'; }
+ $('dragNote').hidden = st.ringpos !== 'free';
  for (const b of document.querySelectorAll('[data-rim]')) b.setAttribute('aria-pressed', b.dataset.rim === st.rim);
  $('csize').closest('.sl').hidden = !(sty === 'topper' || sty === 'tall') || kind === 'none';
  $('rot').closest('.sl').hidden = sty !== 'topper' || kind === 'none';
@@ -404,6 +414,7 @@ function inkCols(w, h, draw){
 }
 function layout(s){
  if (st.style === 'shape') return BADGE[st.shape] ? layoutBadge(s) : null;
+ MIRROR = false;
  if (st.style === 'tall') return layoutTall(s);
  const kind = st.style === 'topper' && CHARMS[st.top] ? st.top : 'none', cd = CHARMS[kind];
  const F = FONTS.find(f => f.id === st.font) || FONTS[0];
@@ -428,12 +439,15 @@ function layout(s){
  let xt = 0, xc = 0;                     // ink-left of text, box-left of the (rotated) charm
  if (perch){
   // the charm sits tilted on top of the first letter, its lower part covering the letter's top
-  const fm = pc.measureText(name[0]);
-  const fx = (abl + fm.actualBoundingBoxRight)/2, fa = fm.actualBoundingBoxAscent;
+  // on the last letter the sums are done in a mirror image (text flipped, charm as drawn), then flipped back
+  const last = st.at === 'last';
+  const fm = pc.measureText(last ? name[name.length - 1] : name[0]);
+  const fx = last ? (fm.actualBoundingBoxLeft + fm.actualBoundingBoxRight)/2 : (abl + fm.actualBoundingBoxRight)/2, fa = fm.actualBoundingBoxAscent;
+  const ink = x => { if (last){ x.translate(x.canvas.width, 0); x.scale(-1, 1); } x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } };
   xc = cd.ax !== undefined ? -E/2 + S*cd.ax - cap*.05 : fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*((cd.sit || 82) - 52)/100 - E/2;
   // rest the charm on the letters: slide it down until its lowest edge meets the ink, then sink in a little
   const mg = Math.ceil(bw + 2), ov = cap*(cd.ov ?? .12);
-  const tc = inkCols(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
+  const tc = inkCols(tw + 2*mg, asc + desc + 2*mg, ink);
   const hc = inkCols(E + 2*mg, E + 2*mg, x => drawCharm(x, kind, mg + off, mg + off, S, 0));
   let best = null;
   for (let j = 0; j < hc.B.length; j++){
@@ -448,7 +462,7 @@ function layout(s){
    // slid right until it almost touches the ink
    let bot = 0; for (const b of hc.B) if (b !== null && b > bot) bot = b;
    cTop = -cap*cd.pin - (bot - mg);
-   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
+   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, ink);
    const cr = inkRows(E + 2*mg, E + 2*mg, x => drawCharm(x, kind, mg + off, mg + off, S, 0));
    let lim = null;
    for (let y = 0; y < cr.R.length; y++){
@@ -469,6 +483,7 @@ function layout(s){
    // level with the tallest letters nearby (so it pokes above the outline), and never closer than 1.2 mm to the ink below
    tabAt = {x:tx, y:Math.min(topIn(2.6*R) - (cd.pin !== undefined ? 1.1*R : .2*hr), topIn(hr + 1.2*s) - hr - 1.2*s)};
   }
+  if (last){ xc = tw - xc - E; if (tabAt) tabAt.x = tw - tabAt.x; MIRROR = true; }
  } else if (m && S){
   const mg = Math.ceil(bw + 2), ov = Math.max(.7*s, cap*.05);
   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
@@ -487,21 +502,33 @@ function layout(s){
  const minX = Math.min(m ? xt : Infinity, S ? xc : Infinity);
  const maxX = Math.max(m ? xt + tw : -Infinity, S ? xc + E : -Infinity);
  const mid = m ? -cap/2 : cTop + E/2;
- const tab = st.ringpos === 'top' && !!m;
- // hanging tab: a ring above the name, right of any charm, its neck reaching down into the letters
- const rx = tabAt ? tabAt.x : tab ? xt + tw*.62 : 0, ry = tabAt ? tabAt.y : -asc - R*.15;
+ const free = st.ringpos === 'free' && !!st.holeAt && !!m;
+ const tab = (st.ringpos === 'top' || free) && !!m;
+ // hanging tab: a ring above the name, right of any charm, its neck reaching down into the letters;
+ // or, when dragged, a ring wherever the user put it (in letter heights from the text's left and baseline)
+ const rx = free ? xt + st.holeAt.x*cap : tabAt ? tabAt.x : tab ? xt + tw*.62 : 0, ry = free ? st.holeAt.y*cap : tabAt ? tabAt.y : -asc - R*.15;
  const mnX = tab ? Math.min(minX, rx - R) : minX, mxX = tab ? Math.max(maxX, rx + R) : maxX;
  const top = Math.min(-asc, S ? cTop : 0, tab ? ry - R : mid - R);
- const bot = Math.max(desc, S ? cTop + E : 0, tab ? 0 : mid + R);
+ const bot = Math.max(desc, S ? cTop + E : 0, tab ? ry + R : mid + R);
  const by = pad - top;
  const ringX = pad + R;
  const left = tab ? pad : ringX + Math.max(.35*R + bd, hr + 1.5*s);
  const tx = left + xt - mnX + abl, cx = left + xc - mnX + off, cy = by + cTop + off;
  const W = Math.ceil(left + mxX - mnX + pad), H = Math.ceil(by + bot + pad);
- const ring = tab ? {x:left + rx - mnX, y:by + ry, R, hr, inset:.8*s, bx:left + rx - mnX, by:by - cap*.3}
+ // the neck runs from the ring to the nearest part of the name (or of the charm), so the base follows the hole
+ let nx = rx, ny = -cap*.3;
+ if (free){
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  nx = cl(rx, xt + cap*.25, xt + tw - cap*.25); ny = cl(ry, -cap*.7, -cap*.2);
+  if (S){ const qx = cl(rx, xc + E*.3, xc + E*.7), qy = cl(ry, cTop + E*.3, cTop + E*.7);
+   if (Math.hypot(qx - rx, qy - ry) < Math.hypot(nx - rx, ny - ry)){ nx = qx; ny = qy; } }
+ }
+ const ring = tab ? {x:left + rx - mnX, y:by + ry, R, hr, inset:.8*s, bx:left + nx - mnX, by:by + ny}
                   : {x:ringX, y:by + mid, R, hr, inset:.8*s, bx:left + bd, by:by + mid};
  const text = (ctx, grow) => { ctx.font = font; ctx.fillText(name, tx, by); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, tx, by); } };
  const L = {W, H, s, ring,
+  // turn a point of this layout into the scale-free hole position kept in st.holeAt
+  toRel:(px, py) => ({x:(px - left + mnX - xt)/cap, y:(py - by)/cap}),
   draw(ctx, grow, carve){
    if (m) text(ctx, grow);
    if (S){ const cg = grow > bw + .01 ? Math.min(grow, (cd.flat ? .25 : .7)*s) : grow; drawCharm(ctx, kind, cx, cy, S, cg); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, cg); }
@@ -937,14 +964,38 @@ const ro = new ResizeObserver(() => {
  renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); render();
 });
 ro.observe(stage);
-let drag = null;
-stage.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); });
+let drag = null, holeDrag = false, marker = null;
+const holeMode = () => st.ringpos === 'free' && model && model.L && model.L.toRel && renderer;
+// where the pointer meets the top of the keychain, in layout pixels
+function pointAt(e){
+ const r = view.getBoundingClientRect();
+ const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1), camera);
+ group.updateMatrixWorld(); const inv = group.matrixWorld.clone().invert();
+ const o = ray.ray.origin.clone().applyMatrix4(inv), d = ray.ray.direction.clone().transformDirection(inv);
+ if (Math.abs(d.z) < 1e-6) return null;
+ const t = (model.top - o.z)/d.z; if (t < 0) return null;
+ const mx = o.x + d.x*t, my = o.y + d.y*t;
+ return {mx, my, px:(mx + model.cx)/model.res, py:model.L.H - (my + model.cy)/model.res};
+}
+function showMarker(p){
+ if (!marker){ marker = new THREE.Mesh(new THREE.TorusGeometry(1, .28, 10, 32), new THREE.MeshBasicMaterial({color:0xf3c34b})); group.add(marker); }
+ const r = model.L.ring.R*model.res; marker.scale.set(r, r, r); marker.position.set(p.mx, p.my, model.top + .3); marker.visible = true; render();
+}
+stage.addEventListener('pointerdown', e => {
+ stage.setPointerCapture(e.pointerId);
+ if (holeMode()){ const p = pointAt(e); if (p){ holeDrag = true; showMarker(p); return; } }
+ drag = [e.clientX, e.clientY];
+});
 stage.addEventListener('pointermove', e => {
+ if (holeDrag){ const p = pointAt(e); if (p) showMarker(p); return; }
  if (!drag) return;
  rotY += (e.clientX - drag[0])*.01; rotX = Math.max(-1.5, Math.min(1.5, rotX + (e.clientY - drag[1])*.01));
  drag = [e.clientX, e.clientY]; render();
 });
-stage.addEventListener('pointerup', () => drag = null);
+stage.addEventListener('pointerup', e => {
+ if (holeDrag){ holeDrag = false; const p = pointAt(e); if (p){ st.holeAt = model.L.toRel(p.px, p.py); changed(true); } if (marker) marker.visible = false; }
+ drag = null;
+});
 stage.addEventListener('pointercancel', () => drag = null);
 stage.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(20, Math.min(1200, dist*(1 + Math.sign(e.deltaY)*.1))); render(); }, {passive:false});
 
@@ -1005,7 +1056,7 @@ async function build(){
  if (rA) bT = bT.concat(extrude(shapes(rA, L.W, L.H, res), base - .2, top, []));
  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
  for (let i = 0; i < bT.length; i += 3){ x0 = Math.min(x0, bT[i]); x1 = Math.max(x1, bT[i]); y0 = Math.min(y0, bT[i+1]); y1 = Math.max(y1, bT[i+1]); }
- model = {bS, tS, bT, tT, base, top};
+ model = {bS, tS, bT, tT, base, top, L, res, cx:(x0 + x1)/2, cy:(y0 + y1)/2};
  $('dims').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${top.toFixed(1)} mm`;
  $('sizeNote').textContent = `Fits inside ${st.tw} × ${st.th} mm, keeping its proportions: ${(x1 - x0).toFixed(1)} mm wide and ${(y1 - y0).toFixed(1)} mm high.`;
  $('pauseTip').textContent = `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) so the letters print in a second colour.`;
@@ -1042,7 +1093,10 @@ $('form').addEventListener('click', e => {
  else if (b.id === 'join'){ st.join = !st.join; changed(true); }
  else if (b.dataset.rim){ st.rim = b.dataset.rim; changed(true); }
  else if (b.id === 'flip'){ st.flip = !st.flip; changed(true); }
- else if (b.dataset.ring){ st.ringpos = b.dataset.ring; changed(true); }
+ else if (b.dataset.ring){
+  if (b.dataset.ring === 'free'){ if (model && model.L && model.L.toRel) st.holeAt = model.L.toRel(model.L.ring.x, model.L.ring.y); rotX = 0; rotY = 0; }
+  st.ringpos = b.dataset.ring; changed(true); }
+ else if (b.dataset.at){ st.at = b.dataset.at; changed(true); }
  else if (b.dataset.pair){ [st.cBase, st.cText] = PAIRS[b.dataset.pair]; recolor(); }
 });
 function recolor(){
