@@ -195,9 +195,10 @@ const CHARMS = {
  // floppy Santa hat as in the reference photo: a curved white brim, the tail swooping down the left side to the pompom
  hat: {label:'Santa hat', rot:0, flip:false, flat:true, pin:.04, gap:.02, cs:1.1,
   // drawn as in the photo: a flat red hat with a notch where the floppy top folds down, a steep white brim and a pompom
-  f:[['M96 12C90 2 64 0 42 2C18 5 3 22 1 45L16 51L5 57C3 67 3 76 5 84L20 84L36 66Z', 0],
-     ['M90 12Q54 30 35 64', 18.5], [circ(13, 86, 13.5), 0]],
-  fl:[['M90 12Q54 30 35 64', 18.5], F0(circ(13, 86, 13.5))]},
+  // the slit between the floppy tail (left) and the brim is where the hat's top folds down
+  f:[['M90 10C80 2 60 -1 40 0C20 2 6 16 2 34C0 50 0 64 3 76L14 82L14 70L14 41L21 61L36 56Z', 0],
+     ['M81 16Q56 33 35 59', 28], [circ(13, 86, 13.5), 0], [circ(27, 77, 12.5), 0]],
+  fl:[['M81 16Q56 33 35 59', 28], F0(circ(13, 86, 13.5))]},
  crown: {label:'Crown', sit:80, rot:-10,
   f:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', 4], [circ(10, 32, 6.5), 0], [circ(50, 19, 6.5), 0], [circ(90, 32, 6.5), 0]],
   fl:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', -4], F0(circ(10, 32, 6.5)), F0(circ(50, 19, 6.5)), F0(circ(90, 32, 6.5))],
@@ -501,7 +502,7 @@ function layout(s){
  const L = {W, H, s, ring,
   draw(ctx, grow, carve){
    if (m) text(ctx, grow);
-   if (S){ const cg = grow > bw + .01 ? Math.min(grow, .7*s) : grow; drawCharm(ctx, kind, cx, cy, S, cg); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, cg); }
+   if (S){ const cg = grow > bw + .01 ? Math.min(grow, (cd.flat ? .25 : .7)*s) : grow; drawCharm(ctx, kind, cx, cy, S, cg); if (carve && !perch) carveCharm(ctx, kind, cx, cy, S, cg); }
   }};
  if (perch){
   // the charm body is raised in the base colour and covers the letter; its details are raised in the second colour
