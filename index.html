@@ -390,6 +390,16 @@ function inkRows(w, h, draw){
   for (let i = 0; i < c.width; i++) if (d[(y*c.width + i)*4 + 3] > 127){ if (L[y] === null) L[y] = i; R[y] = i + 1; } }
  return {L, R};
 }
+// per-column ink extents (top and bottom) of a small drawing
+function inkCols(w, h, draw){
+ const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h));
+ const x = c.getContext('2d', {willReadFrequently:true});
+ x.fillStyle = x.strokeStyle = '#000'; x.lineJoin = x.lineCap = 'round'; draw(x);
+ const d = x.getImageData(0, 0, c.width, c.height).data, T = [], B = [];
+ for (let i = 0; i < c.width; i++){ T[i] = B[i] = null;
+  for (let y = 0; y < c.height; y++) if (d[(y*c.width + i)*4 + 3] > 127){ if (T[i] === null) T[i] = y; B[i] = y + 1; } }
+ return {T, B};
+}
 function layout(s){
  if (st.style === 'shape') return BADGE[st.shape] ? layoutBadge(s) : null;
  if (st.style === 'tall') return layoutTall(s);
@@ -418,6 +428,18 @@ function layout(s){
   const fm = pc.measureText(name[0]);
   const fx = (abl + fm.actualBoundingBoxRight)/2, fa = fm.actualBoundingBoxAscent;
   xc = fx - E/2 - S*.04; cTop = -fa + cap*.06 - S*((cd.sit || 82) - 52)/100 - E/2;
+  // rest the charm on the letters: slide it down until its lowest edge meets the ink, then sink in a little
+  const mg = Math.ceil(bw + 2), ov = cap*.12;
+  const tc = inkCols(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
+  const hc = inkCols(E + 2*mg, E + 2*mg, x => drawCharm(x, kind, mg + off, mg + off, S, 0));
+  let best = null;
+  for (let j = 0; j < hc.B.length; j++){
+   if (hc.B[j] === null) continue;
+   const c = Math.round(j + xc); if (c < 0 || c >= tc.T.length || tc.T[c] === null) continue;
+   const v = -asc + tc.T[c] - hc.B[j] + ov;
+   if (best === null || v < best) best = v;
+  }
+  if (best !== null) cTop = best;
  } else if (m && S){
   const mg = Math.ceil(bw + 2), ov = Math.max(.7*s, cap*.05);
   const tr = inkRows(tw + 2*mg, asc + desc + 2*mg, x => { x.font = font; x.fillText(name, mg + abl, mg + asc); if (bw){ x.lineWidth = 2*bw; x.strokeText(name, mg + abl, mg + asc); } });
