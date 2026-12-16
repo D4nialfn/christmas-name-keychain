@@ -133,7 +133,7 @@ footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
   <li><b>Lay it flat</b><span>Import the STL as is: the flat back sits on the bed, no supports needed.</span></li>
   <li><b>Two colours, one nozzle</b><span id="pauseTip">Add a filament change at the top of the base so the letters print in a second colour.</span></li>
   <li><b>Printing the colours apart</b><span>With Join raised parts on, Letters only is a single connected piece, so it lines up on the base in one go.</span></li>
-  <li><b>Multi-colour printer</b><span>Download Base only and Letters only, import both together as parts of one object, and give each its own filament. Raised parts in the base colour, like the Santa hat body or the scribble tree's name, are in the base file.</span></li>
+  <li><b>Multi-colour printer</b><span>Download Base only and Letters only, import both together as parts of one object, and give each its own filament. Raised parts in the base colour, like the scribble tree's star and the name on top of it, are in the base file.</span></li>
   <li><b>Settings</b><span>0.2 mm layers, 3 walls and 20% infill make a sturdy tag. PLA or PETG both work.</span></li>
  </ul>
 </div></footer>
@@ -695,20 +695,22 @@ function layoutBadge(s){
  const inBox = (x, d) => { x.save(); x.translate(cx, cy); x.scale(S/100, S/100); x.fill(new Path2D(d)); x.restore(); };
  let lastT = null;
  return {W, H, s, ring,
-  // a name or star raised in the base colour (scribble tree): it prints with the base
-  raiseMask: B.nameBase || B.raise ? () => {
-   const Rm = paint(W, H, x => { if (B.nameBase) text(x, bw); (B.raise || []).forEach(d => inBox(x, d)); });
+  // a star raised in the base colour (scribble tree): it prints with the base
+  raiseMask: B.raise ? () => {
+   const Rm = paint(W, H, x => B.raise.forEach(d => inBox(x, d)));
    if (lastT) for (let i = 0; i < Rm.length; i++) Rm[i] = Rm[i] > .02 ? Math.min(1, Math.max(0, Rm[i] - lastT[i] + .15)) : 0;
    return Rm;
   } : null,
+  // the scribble tree's name sits on top of the second-colour layer, printed in the base colour
+  topMask: B.nameBase && m ? () => paint(W, H, x => text(x, bw)) : null,
   baseMask(){ return paint(W, H, x => { drawBadge(x, kind, B, cx, cy, S, bd); text(x, bd + bw); ringAndHole(x, ring, 'base'); }); },
   textMask(){
    const A = paint(W, H, x => drawBadge(x, kind, B, cx, cy, S, 0));
    const D = insideDist(A, W, H), gap = 1.2*s, lw = 1.1*s, band = st.rim === 'line' || st.rim === 'double';
-   const T = paint(W, H, x => { if (!B.nameBase) text(x, bw); ringAndHole(x, ring, 'raised'); });
+   const T = paint(W, H, x => { text(x, B.nameBase ? bw + .6*s : bw); ringAndHole(x, ring, 'raised'); });
    // decorations and the icing border run up to the name and stop 1 mm short of it, as if the name sits on top
    const Dc = paint(W, H, x => { charmDetails(x, kind, cx, cy, S, 0, 'raise', null, 0); rimDeco(x, A, W, H, s, st.rim, null, 1.2); });
-   const Hm = m ? paint(W, H, x => text(x, bw + s)) : null;
+   const Hm = m && !B.nameBase ? paint(W, H, x => text(x, bw + s)) : null;
    for (let i = 0; i < Dc.length; i++){
     const inner = Math.max(0, Math.min(1, D[i] - gap + .5));
     const r = Math.max(band ? inner*Math.max(0, Math.min(1, gap + lw + .5 - D[i])) : 0, Dc[i]*inner);
@@ -973,13 +975,13 @@ function pointAt(e){
  group.updateMatrixWorld(); const inv = group.matrixWorld.clone().invert();
  const o = ray.ray.origin.clone().applyMatrix4(inv), d = ray.ray.direction.clone().transformDirection(inv);
  if (Math.abs(d.z) < 1e-6) return null;
- const t = (model.top - o.z)/d.z; if (t < 0) return null;
+ const t = (model.peak - o.z)/d.z; if (t < 0) return null;
  const mx = o.x + d.x*t, my = o.y + d.y*t;
  return {mx, my, px:(mx + model.cx)/model.res, py:model.L.H - (my + model.cy)/model.res};
 }
 function showMarker(p){
  if (!marker){ marker = new THREE.Mesh(new THREE.TorusGeometry(1, .28, 10, 32), new THREE.MeshBasicMaterial({color:0xf3c34b})); group.add(marker); }
- const r = model.L.ring.R*model.res; marker.scale.set(r, r, r); marker.position.set(p.mx, p.my, model.top + .3); marker.visible = true; render();
+ const r = model.L.ring.R*model.res; marker.scale.set(r, r, r); marker.position.set(p.mx, p.my, model.peak + .3); marker.visible = true; render();
 }
 stage.addEventListener('pointerdown', e => {
  stage.setPointerCapture(e.pointerId);
@@ -1054,15 +1056,19 @@ async function build(){
  const tT = extrude(tS, base, top, []);
  // the raised charm body is base colour: it sinks 0.2 mm into the base so it slices as one solid with it
  if (rA) bT = bT.concat(extrude(shapes(rA, L.W, L.H, res), base - .2, top, []));
+ // a name printed on top of the second colour goes back to the base colour
+ let nA = L.topMask ? L.topMask() : null, peak = top;
+ if (nA){ for (let i = 0; i < nA.length; i++) nA[i] *= 1 - Hh[i]; peak = top + +st.raise; bT = bT.concat(extrude(shapes(nA, L.W, L.H, res), top, peak, [])); }
  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
  for (let i = 0; i < bT.length; i += 3){ x0 = Math.min(x0, bT[i]); x1 = Math.max(x1, bT[i]); y0 = Math.min(y0, bT[i+1]); y1 = Math.max(y1, bT[i+1]); }
- model = {bS, tS, bT, tT, base, top, L, res, cx:(x0 + x1)/2, cy:(y0 + y1)/2};
- $('dims').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${top.toFixed(1)} mm`;
+ model = {bS, tS, bT, tT, base, top, peak, L, res, cx:(x0 + x1)/2, cy:(y0 + y1)/2};
+ $('dims').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${peak.toFixed(1)} mm`;
  $('sizeNote').textContent = `Fits inside ${st.tw} × ${st.th} mm, keeping its proportions: ${(x1 - x0).toFixed(1)} mm wide and ${(y1 - y0).toFixed(1)} mm high.`;
- $('pauseTip').textContent = `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) so the letters print in a second colour.`;
+ $('pauseTip').textContent = nA ? `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) for the second colour, and another at Z = ${top.toFixed(1)} mm to go back to the base colour for the name on top.`
+  : `Add a filament change at Z = ${base.toFixed(1)} mm (the top of the base) so the letters print in a second colour.`;
  if (renderer){
   setGeom(baseMesh, bT, (x0 + x1)/2, (y0 + y1)/2); setGeom(textMesh, tT, (x0 + x1)/2, (y0 + y1)/2);
-  group.position.z = -top/2;
+  group.position.z = -peak/2;
   baseMesh.material.color.set(st.cBase); textMesh.material.color.set(st.cText);
   const fit = Math.max((x1 - x0)/(camera.aspect || 1), y1 - y0);
   dist = fit/(2*Math.tan(camera.fov*Math.PI/360))*1.3;
