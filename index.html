@@ -193,12 +193,12 @@ const CHARMS = {
  none: {label:'None'},
  // --- charms that sit on the first letter: the body is raised in the base colour, fl is the second colour
  // floppy Santa hat as in the reference photo: a curved white brim, the tail swooping down the left side to the pompom
- hat: {label:'Santa hat', rot:0, flip:false, flat:true, pin:.04, gap:.02, cs:1.1,
+ hat: {label:'Santa hat', rot:0, flip:false, flat:true, pin:.04, gap:.08, pinRow:.72, tuck:.16, cs:1.1,
   // drawn as in the photo: a flat red hat with a notch where the floppy top folds down, a steep white brim and a pompom
   // the slit between the floppy tail (left) and the brim is where the hat's top folds down
-  f:[['M90 10C80 2 60 -1 40 0C20 2 6 16 2 34C0 50 0 64 3 76L14 82L14 70L14 41L21 61L36 56Z', 0],
-     ['M81 16Q56 33 35 59', 28], [circ(13, 86, 13.5), 0], [circ(27, 77, 12.5), 0]],
-  fl:[['M81 16Q56 33 35 59', 28], F0(circ(13, 86, 13.5))]},
+  f:[['M90 10C80 2 60 -1 40 0C20 2 6 16 2 34C0 50 3 68 12 80L22 80L16 68L15 41L23 58L36 56Z', 0],
+     ['M81 16Q54 33 35 59', 28], [circ(25, 86, 13.5), 0]],
+  fl:[['M81 16Q54 33 35 59', 28], F0(circ(25, 86, 13.5))]},
  crown: {label:'Crown', sit:80, rot:-10,
   f:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', 4], [circ(10, 32, 6.5), 0], [circ(50, 19, 6.5), 0], [circ(90, 32, 6.5), 0]],
   fl:[['M14 82L10 36L31 56L50 24L69 56L90 36L86 82Z', -4], F0(circ(10, 32, 6.5)), F0(circ(50, 19, 6.5)), F0(circ(90, 32, 6.5))],
@@ -454,9 +454,11 @@ function layout(s){
    for (let y = 0; y < cr.R.length; y++){
     if (cr.R[y] === null) continue;
     const ty = Math.round(cTop + y + asc); if (ty < 0 || ty >= tr.L.length || tr.L[ty] === null) continue;
-    const v = tr.L[ty] - cr.R[y]; if (lim === null || v < lim) lim = v;
+    // the pompom rows keep a small gap; the brim may tuck over the letter's top a little
+    const low = y - mg - off >= S*(cd.pinRow || 0);
+    const v = tr.L[ty] - cr.R[y] + (low ? -cap*(cd.gap || .05) : cap*(cd.tuck || 0)); if (lim === null || v < lim) lim = v;
    }
-   xc = (lim === null ? -E : lim) - cap*(cd.gap || .05);
+   xc = lim === null ? -E : lim;
   }
   // the hanging tab: a small bump on the top edge just right of the charm, its hole clear of the letters
   if (st.ringpos === 'top'){
@@ -510,7 +512,11 @@ function layout(s){
   const det = () => paint(W, H, x => charmDetails(x, kind, cx, cy, S, 0, 'raise'));
   L.textMask = () => {
    const T = paint(W, H, x => { text(x, bw); ringAndHole(x, ring, 'raised'); }), C = sil(), D = det();
-   for (let i = 0; i < T.length; i++) T[i] = Math.max(T[i]*(1 - C[i]), D[i]);
+   if (cd.flat){
+    const G = paint(W, H, x => { const c = document.createElement('canvas'); c.width = W; c.height = H; charmDetails(c.getContext('2d'), kind, cx, cy, S, 0, 'raise');
+     const r = .7*s; for (let k = 0; k < 16; k++){ const a = k*Math.PI/8; x.drawImage(c, r*Math.cos(a), r*Math.sin(a)); } x.drawImage(c, 0, 0); });
+    for (let i = 0; i < T.length; i++) T[i] = Math.max(T[i]*(1 - G[i]), D[i]);
+   } else for (let i = 0; i < T.length; i++) T[i] = Math.max(T[i]*(1 - C[i]), D[i]);
    return T;
   };
   if (!cd.flat) L.raiseMask = () => { const C = sil(), D = det(); for (let i = 0; i < C.length; i++) C[i] = C[i] > .02 ? Math.min(1, Math.max(0, C[i] - D[i] + .15)) : 0; return C; };
