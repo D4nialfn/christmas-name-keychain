@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A designer for 3D-printable two-colour name keychains in four styles: a script name with a charm such as a Santa hat, crown, bow, party hat, heart, daisy, star or graduation cap perched on the first letter; a vertical bubble-letter name capped by a flower, heart, star, butterfly, bow or snowflake that carries the key ring; a name inside a shape such as a striped candy cane, gingerbread person, leafy bauble, scribble tree, heart or flower; and a bold outlined varsity name tag. Pick fonts and colours, tune sizes, preview in 3D and download print-ready STL files">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Graduate&family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&family=Leckerli+One&family=Kaushan+Script&family=Shrikhand&family=Oleo+Script:wght@700&family=Lily+Script+One&family=Norican&family=Grand+Hotel&family=Yellowtail&family=Chewy&family=Luckiest+Guy&family=Modak&family=Cherry+Bomb+One&family=Baloo+2:wght@800&family=Bungee&family=Alfa+Slab+One&family=Righteous&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Dancing+Script:wght@700&family=Fredoka:wght@700&family=Lobster&family=Graduate&family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&family=Sniglet:wght@800&family=Titan+One&family=Leckerli+One&family=Kaushan+Script&family=Shrikhand&family=Oleo+Script:wght@700&family=Lily+Script+One&family=Norican&family=Grand+Hotel&family=Yellowtail&family=Chewy&family=Luckiest+Guy&family=Modak&family=Cherry+Bomb+One&family=Baloo+2:wght@800&family=Bungee&family=Alfa+Slab+One&family=Righteous&family=Bagel+Fat+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1a26;--deep:#14121b;--card:#26222f;--ink:#fbf7ef;--soft:#cdc6d9;--red:#e2456b;--gold:#f3c34b;--line:#3b3549}
 *{box-sizing:border-box;min-width:0}
@@ -82,10 +82,6 @@ footer h2{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 14px}
   <fieldset>
    <label for="name">Name</label>
    <input type="text" id="name" maxlength="20" value="Debbie">
-   <div id="lines" hidden>
-    <label for="line1">Top line (engraved)</label><input type="text" id="line1" maxlength="40">
-    <label for="line2">Bottom line (engraved)</label><input type="text" id="line2" maxlength="40">
-   </div>
   </fieldset>
   <fieldset><legend>Lettering</legend><div class="chips fonts" id="fonts"></div></fieldset>
   <fieldset id="charmset"><legend id="charmLegend">Charm</legend>
@@ -170,6 +166,7 @@ const FONTS = [
  {id:'modak', fam:'Modak', w:400, g:'Bubble'},
  {id:'baloo', fam:'Baloo 2', w:800, g:'Bubble'},
  {id:'titan', fam:'Titan One', w:400, g:'Bubble'},
+ {id:'bagel', fam:'Bagel Fat One', w:400, g:'Bubble'},
  {id:'lilita', fam:'Lilita One', w:400, g:'Bold'},
  {id:'luckiest', fam:'Luckiest Guy', w:400, g:'Bold'},
  {id:'bungee', fam:'Bungee', w:400, g:'Bold'},
@@ -294,7 +291,7 @@ const STYLES = {
  tall:{tw:50, th:155, border:3, label:'Vertical name', list:['t_flower', 't_heart', 't_star', 't_butterfly', 't_bow', 't_flake', 'none'], font:'fredoka', pair:1},
  shape:{tw:50, th:155, border:.6, label:'Name in a shape', list:Object.keys(BADGE)},
  tag:{tw:155, th:50, border:3.5, label:'Bold name tag', list:[], font:'graduate', pair:2, ringpos:'left'},
- plaque:{tw:100, th:45, label:'Sign with bow', list:[], font:'baloo', pair:8}
+ plaque:{tw:100, th:45, label:'Sign with bow', list:[], font:'bagel', pair:8}
 };
 
 const charmCache = {};
@@ -320,7 +317,7 @@ const SLIDERS = [
 ];
 const PAIRS = [['#d0142f','#fbf7ef','Red and white'],['#fbf7ef','#f27aa5','White and pink'],['#1f4fa8','#fbf7ef','Blue and white'],['#c08a52','#fbf7ef','Ginger and icing'],
  ['#8fd3cf','#f6ecd8','Mint and cream'],['#f3e6c8','#6f8f5e','Cream and sage'],['#f7c948','#fbf7ef','Sunny and white'],['#2b2b2b','#f3c34b','Black and gold'],['#e8c597','#fbf7ef','Wood and white']];
-const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', at:'first', flip:false, rim:'none', join:false, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1], cCharm:'#d6336c', line1:'MOMMY, LOOK WHAT', line2:'MADE WITH LOVE FOR YOU!'};
+const DEF = {style:'topper', name:'Debbie', font:'pacifico', top:'hat', tall:'t_flower', shape:'cane', ringpos:'top', at:'first', flip:false, rim:'none', join:false, fit:true, cBase:PAIRS[0][0], cText:PAIRS[0][1], cCharm:'#d6336c'};
 SLIDERS.forEach(s => DEF[s.id] = s.def);
 DEF.border = 4;
 DEF.rot = 0;
@@ -396,7 +393,7 @@ function syncUI(){
  for (const b of document.querySelectorAll('[data-charm]')){ b.hidden = b.dataset.for !== sty; b.setAttribute('aria-pressed', b.dataset.charm === kind); }
  const plaque = sty === 'plaque';
  $('charmset').hidden = sty === 'tag' || plaque;
- $('lines').hidden = !plaque; $('line1').value = st.line1 || ''; $('line2').value = st.line2 || ''; $('cCharm').hidden = !plaque; $('cCharm').value = st.cCharm || '#d6336c';
+ $('cCharm').hidden = !plaque; $('cCharm').value = st.cCharm || '#d6336c';
  $('border').closest('.sl').hidden = $('hole').closest('.sl').hidden = plaque;
  $('charmLegend').textContent = shape ? 'Shape' : sty === 'tall' ? 'Charm on top (holds the key ring)' : 'Charm on the name';
  $('fitrow').hidden = $('rims').hidden = !shape; $('fit').setAttribute('aria-pressed', !!st.fit);
@@ -579,7 +576,7 @@ function layout(s){
  return L;
 }
 
-// sign with bow: a rounded plaque, a big raised name, two engraved lines and an outline bow on the top-left corner.
+// sign with bow: a rounded plaque, a big raised name (space left above and below for stickers) and an outline bow on the top-left corner.
 // The bow is full thickness in its own (third) colour, so the parts hanging past the plaque need no support.
 const BOW = ['M30 32C22 14 6 6 3 16C0 28 16 34 30 32', 'M30 32C38 12 56 4 60 14C63 24 46 33 30 32',
  'M28 35C22 48 14 56 8 70C5 78 10 84 15 79', 'M33 35C48 42 70 38 98 33'].map(d => new Path2D(d));
@@ -590,24 +587,20 @@ function layoutPlaque(s){
  const ox = p - Math.min(0, bl), oy = p - Math.min(0, bt);
  const W = Math.ceil(ox + Math.max(PW, bl + S) + p), H = Math.ceil(oy + Math.max(PH, bt + S) + p);
  const pc = document.createElement('canvas').getContext('2d');
- const fitFont = (fam, w, txt, cap, maxW) => {
-  pc.font = `${w} 200px "${fam}", sans-serif`; const ref = pc.measureText('H').actualBoundingBoxAscent || 140;
-  let px = cap*200/ref; pc.font = `${w} ${px}px "${fam}", sans-serif`;
-  const tw = pc.measureText(txt).width; if (tw > maxW) px *= maxW/tw;
-  return `${w} ${px}px "${fam}", sans-serif`;
- };
  const name = st.name.trim().toUpperCase(), bw = st.bold*s;
- const nf = fitFont(F.fam, F.w, name, .34*PH, .76*PW);
- const lf = t => fitFont('Gochi Hand', 400, t, .085*PH, .7*PW);
- const word = (x, txt, font, px, py, align, grow) => { if (!txt) return; x.font = font; x.textAlign = align; x.fillText(txt, ox + px, oy + py);
-  if (grow > 0){ x.lineWidth = 2*grow; x.strokeText(txt, ox + px, oy + py); } x.textAlign = 'left'; };
- const l1 = (st.line1 || '').trim(), l2 = (st.line2 || '').trim();
+ // tight spacing so the bubble letters touch, as on the reference sign
+ const sp = 'letterSpacing' in pc ? '-0.03em' : '0px';
+ pc.font = `${F.w} 200px "${F.fam}", sans-serif`; pc.letterSpacing = sp;
+ let px = .4*PH*200/(pc.measureText('H').actualBoundingBoxAscent || 140);
+ pc.font = `${F.w} ${px}px "${F.fam}", sans-serif`; const nw = pc.measureText(name).width; if (nw > .8*PW) px *= .8*PW/nw;
+ const nf = `${F.w} ${px}px "${F.fam}", sans-serif`;
+ const word = x => { if (!name) return; x.font = nf; x.letterSpacing = sp; x.textAlign = 'center'; x.fillText(name, ox + .57*PW, oy + .72*PH);
+  if (bw > 0){ x.lineWidth = 2*bw; x.strokeText(name, ox + .57*PW, oy + .72*PH); } };
  const bow = x => { x.save(); x.translate(ox + bl, oy + bt); x.scale(S/100, S/100); x.lineWidth = 6.5; x.lineCap = x.lineJoin = 'round';
   BOW.forEach(q => x.stroke(q)); x.beginPath(); x.arc(30, 33, 5.5, 0, TAU); x.fill(); x.restore(); };
  return {W, H, s, ring:{x:-1e4, y:-1e4, R:0, hr:0},
   baseMask: () => paint(W, H, x => { x.beginPath(); x.roundRect(ox, oy, PW, PH, .1*PH); x.fill(); }),
-  textMask: () => paint(W, H, x => word(x, name, nf, .56*PW, .70*PH, 'center', bw)),
-  engraveMask: () => paint(W, H, x => { word(x, l1, lf(l1), .91*PW, .22*PH, 'right', .15*s); word(x, l2, lf(l2), .56*PW, .9*PH, 'center', .15*s); }),
+  textMask: () => paint(W, H, word),
   charmMask: () => paint(W, H, bow)};
 }
 
@@ -1118,10 +1111,7 @@ async function build(){
  }
  const bS = shapes(bA, L.W, L.H, res), tS = shapes(tA, L.W, L.H, res);
  const base = +st.base, top = base + +st.raise;
- // engraved lines: the top 0.6 mm of the base has the words cut out of it
- const eA = L.engraveMask ? L.engraveMask() : null, dep = Math.min(.6, base/2);
- let bT = extrude(bS, 0, eA ? base - dep : base, []);
- if (eA){ const U = Float32Array.from(bA); for (let i = 0; i < U.length; i++) U[i] *= 1 - eA[i]; bT = bT.concat(extrude(shapes(U, L.W, L.H, res), base - dep - .2, base, [])); }  // overlaps 0.2 mm so it slices as one solid
+ let bT = extrude(bS, 0, base, []);
  const tT = extrude(tS, base, top, []);
  // the raised charm body is base colour: it sinks 0.2 mm into the base so it slices as one solid with it
  if (rA) bT = bT.concat(extrude(shapes(rA, L.W, L.H, res), base - .2, top, []));
@@ -1183,7 +1173,6 @@ function recolor(){
 $('cBase').addEventListener('input', e => { st.cBase = e.target.value; recolor(); });
 $('cText').addEventListener('input', e => { st.cText = e.target.value; recolor(); });
 $('cCharm').addEventListener('input', e => { st.cCharm = e.target.value; recolor(); });
-for (const id of ['line1', 'line2']) $(id).addEventListener('input', e => { st[id] = e.target.value; changed(); });
 $('reset').addEventListener('click', () => { st = {...DEF}; rotX = -.55; rotY = -.25; changed(true); });
 $('form').addEventListener('submit', e => e.preventDefault());
 
