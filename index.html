@@ -452,7 +452,7 @@ function layout(s){
  const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
  const cap = AUTO.h * s;
  const font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
- const solid = st.style === 'solid', sp = solid ? '-0.06em' : '0px';
+ const solid = st.style === 'solid', sp = solid ? '0.04em' : '0px';
  pc.font = font; pc.letterSpacing = sp;
  const name = solid ? st.name.trim().toUpperCase() : st.name.trim();
  const m = name ? pc.measureText(name) : null;
@@ -554,7 +554,7 @@ function layout(s){
    if (Math.hypot(qx - rx, qy - ry) < Math.hypot(nx - rx, ny - ry)){ nx = qx; ny = qy; } }
  }
  const ring = tab ? {x:left + rx - mnX, y:by + ry, R, hr, inset:.8*s, bx:left + nx - mnX, by:by + ny}
-                  : {x:ringX, y:by + mid, R, hr, inset:.8*s, bx:left + bd + (solid ? cap*.3 : 0), by:by + (solid ? -cap*.15 : mid)};
+                  : {x:ringX, y:by + mid, R, hr, inset:.8*s, bx:left + bd + (solid ? cap*.1 : 0), by:by + mid};
  const text = (ctx, grow) => { ctx.font = font; ctx.letterSpacing = sp; ctx.fillText(name, tx, by); if (grow > 0){ ctx.lineWidth = 2*grow; ctx.strokeText(name, tx, by); } };
  const L = {W, H, s, ring,
   // turn a point of this layout into the scale-free hole position kept in st.holeAt
@@ -794,11 +794,11 @@ function raster(L, grow, withRing){
 /* ---------- join raised islands into one piece ---------- */
 // Prim-style: from the biggest raised part, search across the base for the nearest separate part,
 // lay a 1 mm bridge along that shortest route, and repeat until every part is connected.
-function joinParts(T, Bm, W, H, s){
- const once = joinPass(T, Bm, W, H, s, 2);
- return once.left > 0 ? joinPass(once.out, Bm, W, H, s, 1).out : once.out;
+function joinParts(T, Bm, W, H, s, bw = 1.15){
+ const once = joinPass(T, Bm, W, H, s, 2, bw);
+ return once.left > 0 ? joinPass(once.out, Bm, W, H, s, 1, bw).out : once.out;
 }
-function joinPass(T, Bm, W, H, s, f){
+function joinPass(T, Bm, W, H, s, f, bw){
  const w = Math.floor(W/f), h = Math.floor(H/f), N = w*h;
  const inT = new Uint8Array(N), ok = new Uint8Array(N);
  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
@@ -832,7 +832,7 @@ function joinPass(T, Bm, W, H, s, f){
   for (const c of path) if (comp[c] < 0) comp[c] = root;
   paths.push(path.map(c => [(c % w)*f + f/2, Math.floor(c/w)*f + f/2]));
  }
- const Bg = paint(W, H, x => { x.lineWidth = 1.15*s; paths.forEach((P, k) => drawBridge(x, P, Bm, W, H, k, f)); });
+ const Bg = paint(W, H, x => { x.lineWidth = bw*s; paths.forEach((P, k) => drawBridge(x, P, Bm, W, H, k, f)); });
  const out = new Float32Array(T.length);
  for (let i = 0; i < T.length; i++) out[i] = Math.max(T[i], Math.min(Bg[i], Bm[i]));
  return {out, left: f > 1 ? 1 : unreached};
@@ -1115,7 +1115,6 @@ async function build(){
   tA = joinParts(tA, ok, L.W, L.H, L.s);
  }
  // solid letters: a small curved bridge joins any letters whose shapes don't meet (L-Y, F-A), so it's one piece
- if (st.style === 'solid'){ const J = joinParts(bA, new Float32Array(bA.length).fill(1), L.W, L.H, L.s); bA.set(J); }
  const bS = shapes(bA, L.W, L.H, res), tS = shapes(tA, L.W, L.H, res);
  const base = +st.base, top = base + +st.raise;
  const one = st.style === 'solid';   // a single solid colour: the whole name is the base, full height
@@ -1125,6 +1124,17 @@ async function build(){
  if (rA) bT = bT.concat(extrude(shapes(rA, L.W, L.H, res), base - .2, top, []));
  // a name printed on top of the second colour goes back to the base colour
  let nA = L.topMask ? L.topMask() : null, peak = top;
+ if (one){
+  // solid letters: letters at least 4 mm thick, standing apart; the ring tab and the small 2 mm-wide joints
+  // between letters are only 3 mm thick, so they sit below the letter tops
+  peak = Math.max(4, top); const lo = Math.min(3, peak);
+  const Tm = raster(L, st.bold*L.s, false), Rm = paint(L.W, L.H, x => ringAndHole(x, L.ring, 'base'));
+  for (let i = 0; i < Tm.length; i++){ Tm[i] *= 1 - Hh[i]; Rm[i] = Math.max(Rm[i], Tm[i]); }
+  const J = joinParts(Rm, new Float32Array(Rm.length).fill(1), L.W, L.H, L.s, 2);
+  // keep only the joints and tab, reaching half a pixel into the letters so the two overlap instead of sharing walls
+  for (let i = 0; i < J.length; i++) J[i] *= (1 - Hh[i])*(Tm[i] > .99 ? 0 : 1 - .5*Tm[i]);
+  bT = extrude(shapes(J, L.W, L.H, res), 0, lo, []).concat(extrude(shapes(Tm, L.W, L.H, res), 0, peak, []));
+ }
  if (nA){ for (let i = 0; i < nA.length; i++) nA[i] *= 1 - Hh[i]; peak = top + +st.raise; bT = bT.concat(extrude(shapes(nA, L.W, L.H, res), top, peak, [])); }
  const cT = cA ? extrude(shapes(cA, L.W, L.H, res), 0, top, []) : null;
  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
