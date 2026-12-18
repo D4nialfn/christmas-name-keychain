@@ -452,7 +452,7 @@ function layout(s){
  const capRef = pc.measureText('H').actualBoundingBoxAscent || 140;
  const cap = AUTO.h * s;
  const font = `${F.w} ${cap*200/capRef}px "${F.fam}", cursive`;
- const solid = st.style === 'solid', sp = solid ? '0.012em' : '0px';
+ const solid = st.style === 'solid', sp = solid ? '-0.012em' : '0px';
  pc.font = font; pc.letterSpacing = sp;
  const name = solid ? st.name.trim().toUpperCase() : st.name.trim();
  const m = name ? pc.measureText(name) : null;
